@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "zh", "auto": true, "key": "adminmrobo_structure_fir_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>先看结构的角色绘制实验室 第7部 — 实战练习场</title>
+<meta name="description" content="亲自经营拍摄棚（灯光）、服装间（布料）、提示词工坊（组装）、诊断台（判断失败）四个地方，一起练习第1–6部。">
+<meta property="og:type" content="article"><meta property="og:title" content="先看结构的角色绘制实验室 第7部 — 实战练习场"><meta property="og:description" content="亲自经营拍摄棚（灯光）、服装间（布料）、提示词工坊（组装）、诊断台（判断失败）四个地方，一起练习第1–6部。">
+<meta property="og:image" content="https://adminmrobo.github.io/adminmrobo-structure_first_drawing_lab/assets/og/og_07.jpg"><meta property="og:url" content="https://adminmrobo.github.io/adminmrobo-structure_first_drawing_lab/practice/index.html"><meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Ahn Sangsun">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/lab.css">
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body data-root="../">
+<div id="prog"></div>
+<nav class="top"><div class="row"><a class="logo" href="../index.html">先看结构 <i>绘制实验室</i></a><div class="links"><a href="#studio">拍摄棚</a><a href="#wardrobe">服装间</a><a href="#workshop">工坊</a><a href="#desk">诊断台</a><a href="#wrap">总结</a></div></div></nav>
+<div class="cover"><div class="frame" data-img="cover_07"><img class="art" src="../assets/img/cover_07.webp" alt="实验室操作台 · 实战练习场" width="1600" height="900" fetchpriority="high" decoding="async"></div></div>
+<header class="hero"><div class="wrap"><span class="kicker">第7部 · 最后一章</span><h1>实战练习场</h1>
+<p class="lead">亲自经营四个工作区。<span style="color:var(--green)">绿色操作板</span>是给定的环境，<span style="color:var(--blue)">蓝色操作板</span>是你的决定。任务必须亲自操作才能判定。</p>
+<p class="byline">文 · 安尚善（M-Robo 公司 CEO） · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">作者介绍</a> · 2026-11-22 · v1.0</p></div></header>
+<section id="practice"><div class="wrap">
+<div class="tabs" role="tablist"><button type="button" data-t="studio">拍摄棚</button><button type="button" data-t="wardrobe">服装间</button><button type="button" data-t="workshop">提示词工坊</button><button type="button" data-t="desk">诊断台</button></div>
+<div class="scene" id="studio"><h2>拍摄棚 — 布置灯光</h2><div class="box"><b>情境</b> — 用灯光拍一个模特球。确定光源方位、高度和大小，使阴影方向和柔和度相符。</div>
+<div class="panel"><div class="ph"><b>操作板</b><small>绿色 = 环境 · 蓝色 = 你的决定</small></div>
+<div class="ctrl ctl-env"><label>地面亮度 <input type="range" name="floor" min="0" max="100" step="10" value="60"></label><label>模特悬浮的高度（cm） <input type="range" name="hgt" min="0" max="80" step="5" value="20"></label></div><div class="ctrl ctl-me"><label>光源方位 <input type="range" name="az" min="0" max="180" step="5" value="90"></label><label>光源高度 <input type="range" name="elev" min="-40" max="80" step="5" value="30"></label><label>光源直径(cm) <input type="range" name="size" min="5" max="60" step="5" value="20"></label></div>
+<div class="board" aria-live="polite"></div>
+<div class="pair"><div class="g1"></div><div class="g2"></div></div>
+<div class="talk"></div>
+<h4>任务</h4><ol class="missions"><li>打造左上方灯光：方位 120–150°，高度 35–60°</li><li>柔和阴影：模糊宽度调到 3–5 cm</li><li>打开下方灯光（高度低于 0）看阴影向上延伸</li></ol></div>
+<p class="muted">复习：<a href="../02_light.html#s1">第2部 第1步 亮度</a> · <a href="../02_light.html#s4">第2部 第4步 阴影距离</a></p></div>
+<div class="scene" id="wardrobe"><h2>服装间 — 挂布料</h2><div class="box"><b>情境</b> — 把一块布挂在挂钩上，做出想要的褶皱。布料重量和风是给定的，固定点和硬度由你决定。</div>
+<div class="panel"><div class="ph"><b>操作板</b><small>绿色 = 环境 · 蓝色 = 你的决定</small></div>
+<div class="ctrl ctl-env"><label>布料重量 <input type="range" name="wt" min="10" max="100" step="10" value="50"></label><label>风 <input type="range" name="wind" min="0" max="100" step="10" value="0"></label></div><div class="ctrl ctl-me"><label>固定点间距 <input type="range" name="gap" min="40" max="100" step="10" value="70"></label><label>高度差 <input type="range" name="dh" min="0" max="8" step="1" value="0"></label><label>挺括度 <input type="range" name="stiff" min="0" max="100" step="10" value="20"></label><label><input type="checkbox" name="gather"> 两侧聚拢</label></div>
+<div class="board" aria-live="polite"></div>
+<div class="pair"><div class="g1"></div><div class="g2"></div></div>
+<div class="talk"></div>
+<h4>任务</h4><ol class="missions"><li>用两点挂起，制造中间下垂 4 以上</li><li>高度差设到 6 以上，做出斜向拉扯的褶皱</li><li>用聚拢做出 3 处以上的褶皱弯曲</li></ol></div>
+<p class="muted">复习：<a href="../03_folds.html#s1">第3部 第1步 三种褶皱</a> · <a href="../03_folds.html#s5">第3部 第5步 布料模拟</a></p></div>
+<div class="scene" id="workshop"><h2>提示词工坊 — 组装请求单</h2><div class="box"><b>情境</b> — 根据请求情境组装绘图请求提示词。填写检查表的 6 项，并放入该情境必需的项目。</div>
+<div class="panel"><div class="ph"><b>操作板</b><small>绿色 = 环境 · 蓝色 = 你的决定</small></div>
+<div class="ctrl ctl-env"><label>请求情境 <select name="job"><option value="poster">宣传海报（光和画风很重要）</option><option value="sheet">设定图（姿势和固定值很重要）</option><option value="goods">周边图（画风和禁止列表很重要）</option></select></label></div><div class="ctrl ctl-me"><label>人物 <select name="who"><option value="">（选择）</option><option value="haru">Haru</option><option value="sia">西娅</option><option value="moa">茉雅</option></select></label><label>姿势 <select name="pose"><option value="">（选择）</option><option value="hip">站立单手叉腰</option><option value="up">双臂举起</option><option value="sit">坐在长椅上</option><option value="walk">走路</option></select></label><label>光 <select name="light"><option value="">（选择）</option><option value="ul">左上方</option><option value="ur">右上方</option><option value="below">从下方</option><option value="back">从背后</option></select></label><label>材质 <select name="fab"><option value="none">（不指定）</option><option value="crisp">挺括的布料</option><option value="soft">柔软的布料</option></select></label><label>画风 <select name="sty"><option value="">（选择）</option><option value="pixel">像素</option><option value="anime">动漫风</option><option value="semireal">半写实</option><option value="photo">写实风</option></select></label><label><input type="checkbox" name="neg"> 禁止列表</label></div>
+<div class="board" aria-live="polite"></div>
+<div class="pair"><div class="g1"><div class="promptbox"><b>组装好的提示词</b><pre aria-live="polite"></pre><button type="button" class="btn copy">复制</button><p class="hint" style="margin-top:8px"><b>实际做一次</b> — ① 复制 ② 粘贴到绘图工具，并附上角色设定图 ③ 按结构 → 光 → 布料 → 固定值 → 强度·画风的顺序，在<a href="#desk">诊断台</a>检查结果。每部末尾的“用提示词亲自做一次”附有实际结果示例。</p></div></div><div class="g2"></div></div>
+<div class="talk"></div>
+<h4>任务</h4><ol class="missions"><li>检查表 6 / 6 全部填写</li><li>同时加入写实风和禁止列表</li><li>모아로 바꿔도 &#x27;리본 왼쪽 귀 위&#x27;가 문장에 남는지 확인</li></ol></div>
+<p class="muted">复习：<a href="../05_pixel_to_real.html#s1">第5部 第1步 固定句子</a> · <a href="../05_pixel_to_real.html#s5">第5部 第5步 组装</a></p></div>
+<div class="scene" id="desk"><h2>诊断台 — 判断原因</h2><div class="box"><b>情境</b> — 失败图片的症状会一个接一个进来。请选出原因。从大到小：结构 → 光 → 布料 → 固定值 → 强度·画风。</div>
+<div class="panel"><div class="ph"><b>操作板</b><small>绿色 = 环境 · 蓝色 = 你的决定</small></div>
+<div class="ctrl ctl-env"><span class="hint">环境：症状随机出现。</span></div><div class="ctrl ctl-me"><div style="width:100%"><p class="sym" style="font-weight:600"></p><div class="opts deskopts"></div></div></div>
+<div class="board" aria-live="polite"></div>
+<div class="pair"><div class="g1"></div><div class="g2"></div></div>
+<div class="talk"></div>
+<h4>任务</h4><ol class="missions"><li>连续答对 3 次</li><li>8 种原因每种至少猜中一次</li><li>不出错，猜中 5 次</li></ol></div>
+<p class="muted">复习：<a href="../06_failure_lab.html#s1">第6部 诊断顺序</a> · <a href="../06_failure_lab.html#fails">第6部 8 种失败</a></p></div>
+</div></section>
+<section id="wrap"><div class="wrap"><h2>总结 — 用一个问题串起四个工作区</h2>
+<div class="box"><p>在拍摄棚定下的光方向，会变成工坊提示词里的“阴影方向”句子；在服装间做出的褶皱，会变成“接触点与重力”句子。诊断台判错的原因，大多是前面三处之一漏掉了。最终贯穿的问题是：<b>“结构、光、布料是否先定好了，并且把它说出来了？”</b></p>
+<p class="hint">限制：本练习场中的灯光、布料计算为了展示原理做了大幅简化。数字只是教学示例，与实际绘图工具或渲染器的数值不同。</p></div>
+<div class="next"><a href="../06_failure_lab.html">← 第6部 失败案例实验室</a><a href="../index.html">回到目录</a></div></div></section>
+<section id="kg"><div class="wrap"><h2>知识索引 — 在本页查找</h2>
+<p class="muted">汇集本页出现的概念、方法、比喻和用途。可以搜索，点击“查看说明”返回正文。</p><div id="kg-mount"></div></div></section>
+<section id="export"><div class="wrap"><h2>本体·文献包——把本页内容下载为文件</h2>
+<p class="muted">将知识索引连同出处下载为文件。文献管理用 BibTeX·RIS，本体编辑用 Turtle，图工具用 CSV，合并多页用 kg.json。</p><div id="export-mount"></div></div></section>
+<script type="application/json" id="kg-raw">{"version": "1.3", "page": "practice_index", "series": "구조 먼저 보는 캐릭터 그리기 연구실", "nodes": [{"id": "lab:application/practice", "type": "Application", "label": {"ko": "실전 연습장", "en": "Practice simulator", "zh": "实战练习场"}, "page": "practice/index.html", "anchor": "#studio", "definition": {"ko": "조명·천·프롬프트·진단을 직접 운영해 본다", "zh": "亲自经营灯光、布料、提示词和诊断"}, "source": "lab:work/structure_first_drawing", "domain": ["art"]}], "edges": []}</script>
+<script type="application/ld+json" id="kg-ld">{"@context": {"@vocab": "urn:lab:", "skos": "http://www.w3.org/2004/02/skos/core#", "schema": "https://schema.org/"}, "@graph": [{"@id": "urn:lab:application/practice", "@type": "Application", "skos:prefLabel": [{"@value": "실전 연습장", "@language": "ko"}, {"@value": "Practice simulator", "@language": "en"}], "skos:definition": "조명·천·프롬프트·진단을 직접 운영해 본다", "schema:url": "https://adminmrobo.github.io/adminmrobo-structure_first_drawing_lab/practice/index.html#studio"}]}</script>
+<script type="application/json" id="refs-csl">[{"id": "date_2018_wrinkles", "title": "デジタルツールで描く！服のシワと影の描き方", "author": "ダテナオト", "year": 2018, "note": "マイナビ出版. 1장 기본편의 원리(접점·힘·중력, 주름 형태, 그림자 종류)를 참고. 그림·문장·도식은 옮기지 않고 연구실 캐릭터와 실험으로 새로 구성"}, {"id": "lambert_1760", "title": "Photometria (Lambert's cosine law)", "author": "Johann Heinrich Lambert", "year": 1760, "note": "면의 밝기 = cos θ. https://en.wikipedia.org/wiki/Lambert%27s_cosine_law"}, {"id": "ho_2020_ddpm", "title": "Denoising Diffusion Probabilistic Models", "author": "Jonathan Ho, Ajay Jain, Pieter Abbeel", "year": 2020, "note": "NeurIPS 2020. arXiv:2006.11239 — 잡음 섞기 식"}, {"id": "ho_2022_cfg", "title": "Classifier-Free Diffusion Guidance", "author": "Jonathan Ho, Tim Salimans", "year": 2022, "note": "arXiv:2207.12598 — 안내 강도 식"}, {"id": "meng_2021_sdedit", "title": "SDEdit: Guided Image Synthesis and Editing with Stochastic Differential Equations", "author": "Chenlin Meng et al.", "year": 2021, "note": "arXiv:2108.01073 — 원본 그림에 잡음을 넣고 다시 그리는 방식(강도)"}, {"id": "zhang_2023_controlnet", "title": "Adding Conditional Control to Text-to-Image Diffusion Models", "author": "Lvmin Zhang, Anyi Rao, Maneesh Agrawala", "year": 2023, "note": "ICCV 2023. arXiv:2302.05543 — 포즈·선화·깊이 가이드"}, {"id": "jakobsen_2001_verlet", "title": "Advanced Character Physics", "author": "Thomas Jakobsen", "year": 2001, "note": "GDC 2001 — 점과 막대(베를레) 천 계산"}, {"id": "macqueen_1967_kmeans", "title": "Some Methods for Classification and Analysis of Multivariate Observations", "author": "J. MacQueen", "year": 1967, "note": "K-평균 묶기"}]</script>
+<script type="application/json" id="page-meta">{"title": "practice_index", "series": "先看结构的角色绘制实验室", "creator": [{"name": "안상선", "role": "author", "affiliation": "(주)M-Robo"}], "date": "2026-11-22", "version": "v1.0", "license": "캐릭터·그림 무단 사용 금지", "series_ko": "구조 먼저 보는 캐릭터 그리기 연구실", "language": ["zh"], "translationOf": "index.html"}</script>
+<footer><div class="wrap">
+<h3>出处·参考</h3>
+<div class="tbl"><table><thead><tr><th>#</th><th>资料</th><th>本系列用到的地方</th></tr></thead><tbody><tr><td>[1]</td><td>ダテナオト (2018). デジタルツールで描く！服のシワと影の描き方</td><td>Mynavi Publishing. 参考第1卷基础篇的原理（接点·力·重力、褶皱形态、阴影种类）。图片、文句、示意图未直接搬用，而是用实验室角色和实验重新编写。</td></tr><tr><td>[2]</td><td>Johann Heinrich Lambert (1760). Photometria (Lambert&#x27;s cosine law)</td><td>面的亮度 = cos θ。https://en.wikipedia.org/wiki/Lambert%27s_cosine_law</td></tr><tr><td>[3]</td><td>Jonathan Ho, Ajay Jain, Pieter Abbeel (2020). Denoising Diffusion Probabilistic Models</td><td>NeurIPS 2020. arXiv:2006.11239 — 加噪公式</td></tr><tr><td>[4]</td><td>Jonathan Ho, Tim Salimans (2022). Classifier-Free Diffusion Guidance</td><td>arXiv:2207.12598 — 引导强度公式</td></tr><tr><td>[5]</td><td>Chenlin Meng et al. (2021). SDEdit: Guided Image Synthesis and Editing with Stochastic Differential Equations</td><td>arXiv:2108.01073 — 在原图加噪后重绘的方式（强度）</td></tr><tr><td>[6]</td><td>Lvmin Zhang, Anyi Rao, Maneesh Agrawala (2023). Adding Conditional Control to Text-to-Image Diffusion Models</td><td>ICCV 2023. arXiv:2302.05543 — 姿势·线稿·深度引导</td></tr><tr><td>[7]</td><td>Thomas Jakobsen (2001). Advanced Character Physics</td><td>GDC 2001 — 点与棒（Verlet）布料计算</td></tr><tr><td>[8]</td><td>J. MacQueen (1967). Some Methods for Classification and Analysis of Multivariate Observations</td><td>K-means 聚类</td></tr></tbody></table></div>
+<h3>关于数字与图片的说明</h3>
+<p>袖子半径、光源大小、强度区间、引导强度值、评委团分数，都是为说明原理而设的示例值。实际工具中的合适数值因模型和工具而异。</p>
+<p>写实风图片是以角色扮演的虚构成年模特制作的，并非真实存在的人物。不制作与其他作品角色相似的图片。</p>
+<p>角色名称·设定·图片未经著作权人安相善（Ahn Sangsun）许可不得使用。角色图片：<a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a>。</p>
+<p>文 · 安尚善（M-Robo 公司 CEO） · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">作者介绍</a> · 2026-11-22 · v1.0</p>
+<p><a href="../index.html">目录</a> · <a href="../01_structure.html">第1部</a> · <a href="../02_light.html">第2部</a> · <a href="../03_folds.html">第3部</a> · <a href="../04_ai_learns.html">第4部</a> · <a href="../05_pixel_to_real.html">第5部</a> · <a href="../06_failure_lab.html">第6部</a> · <a href="../practice/index.html">第7部 实战练习场</a> · <a href="https://github.com/adminmrobo/adminmrobo-structure_first_drawing_lab">代码库</a></p>
+</div></footer>
+<script src="../assets/panels.zh.js"></script>
+</body></html>

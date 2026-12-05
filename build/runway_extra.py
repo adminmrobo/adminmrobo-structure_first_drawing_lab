@@ -1,0 +1,31 @@
+# -*- coding: utf-8 -*-
+STAGE_EN = {
+ "sf00": "props: big wooden boxes and cylinders beside the runway",
+ "sf01": "clothing racks and a large wardrobe beside the runway",
+ "sf02": "a white stool at the end of the runway",
+ "d03": "a bright photo spot with soft box lights at the end of the runway",
+ "d04": "a close-up camera on a tripod at the end of the runway",
+ "d01": "a finish line marked on the runway floor",
+ "d06": "a backstage mirror with round bulbs beside the runway",
+ "d08": "camera flashes from the audience",
+ "d02": "an outdoor rooftop runway with a gentle breeze",
+ "d09": "a casting audition with a director's chair",
+ "d05": "a film camera on a dolly track beside the runway",
+ "fun": "a slightly slippery glossy runway",
+ "fun2": "big picture frames hanging behind the runway",
+}
+OUTFIT_KO = {
+ "sf00": {"haru": "라벤더 후드와 청바지", "sia": "검은 원피스와 블레이저", "moa": "크림 니트 카디건과 긴 갈색 치마"},
+ "sf01": {"haru": "어깨가 흘러내리는 큰 흰 티셔츠와 청바지", "sia": "베이지 트렌치코트와 남색 치마", "moa": "셔츠·니트 조끼·울 코트 겹쳐 입기"},
+ "sf02": {"haru": "라벤더 후드와 주름치마", "sia": "프릴 앞치마가 달린 종아리 길이 남색 원피스", "moa": "리본 블라우스와 긴 치마, 의자에 앉은 자세"},
+ "d03": {"haru": "흰 블라우스와 라벤더 재킷(정면)", "sia": "검은 터틀넥(45도 돌린 얼굴)", "moa": "크림 니트(옆얼굴)"},
+ "d04": {"haru": "흰 깃 블라우스", "sia": "검은 니트와 은 귀걸이", "moa": "작은 리본 블라우스"},
+ "d01": {"haru": "노란 카디건(기쁨)", "sia": "검은 블레이저(화를 참는 얼굴)", "moa": "분홍 니트 원피스(놀람)"},
+ "d06": {"haru": "흰 셔츠와 리본 타이(자신감)", "sia": "검은 니트 원피스(긴장을 숨기는 얼굴)", "moa": "크림 블라우스와 꽃다발(시원섭섭)"},
+ "d08": {"haru": "노란 블라우스(기쁨 · 강)", "sia": "검은 블레이저 원피스(놀람 · 중)", "moa": "크림 니트(공포 · 약)"},
+ "d02": {"haru": "라벤더 후드(돌아보기)", "sia": "긴 검은 코트(멈춘 뒤 흔들리는 머리)", "moa": "흰 블라우스와 긴 치마(바람)"},
+ "d09": {"haru": "흰 재킷 — 주인공 배역", "sia": "보라 롱코트 — 빌런 배역", "moa": "올리브 재킷 — 라이벌 배역"},
+ "d05": {"haru": "컷 1 · 낮은 앵글 전신", "sia": "컷 2 · 눈높이 중간 거리", "moa": "컷 3 · 얼굴 가까이"},
+ "fun": {"haru": "미끄러진 순간의 큰 눈", "sia": "날아간 모자를 잡는 늘어난 팔", "moa": "꽃다발을 던지기 직전의 예비동작"},
+ "fun2": {"haru": "1980년대 셀 애니풍", "sia": "흑백 잉크 만화풍", "moa": "수채화풍"},
+}

@@ -1,0 +1,152 @@
+{
+ "version": "1.0",
+ "date": "2026-12-05",
+ "sid": "sf00",
+ "repo": "adminmrobo-structure_first_drawing_lab",
+ "short": "구조 먼저 보는 캐릭터 그리기 연구실",
+ "theme": "구조 → 빛 → 주름",
+ "stage": "상자와 원기둥 무대",
+ "stage_en": "props: big wooden boxes and cylinders beside the runway",
+ "parts": [
+  [
+   "01_structure.html",
+   "1부 구조"
+  ],
+  [
+   "02_light.html",
+   "2부 빛"
+  ],
+  [
+   "03_folds.html",
+   "3부 주름"
+  ]
+ ],
+ "framing": "full body, walking toward the camera on the runway",
+ "outfit": {
+  "haru": "lavender hoodie and straight blue jeans, white sneakers",
+  "sia": "black long-sleeved knee-length dress with a black blazer",
+  "moa": "cream knit cardigan over a white blouse, long brown skirt"
+ },
+ "outfit_ko": {
+  "haru": "라벤더 후드와 청바지",
+  "sia": "검은 원피스와 블레이저",
+  "moa": "크림 니트 카디건과 긴 갈색 치마"
+ },
+ "pose": {
+  "haru": "mid-stride with weight on the right leg",
+  "sia": "standing at the end of the runway, one hand on the hip",
+  "moa": "turning slightly to the left while walking"
+ },
+ "style": null,
+ "rules": {
+  "haru": [
+   [
+    "몸을 상자와 원기둥으로 먼저 잡고, 그 위에 선을 얹는다.",
+    "Build the body from boxes and cylinders first, then draw the lines on top.",
+    "Construct the figure as simple 3D forms first (box chest, box pelvis, cylinder limbs); every limb must read as a solid volume in consistent perspective."
+   ],
+   [
+    "가슴 상자와 골반 상자는 서로 반대로 기운다.",
+    "The chest and the pelvis tilt in opposite directions.",
+    "Contrapposto: on the weight-bearing side the hip goes up and the shoulder goes down; the supporting foot sits directly under the neck."
+   ],
+   [
+    "키는 약 7두신, 무릎은 정수리에서 5.25머리.",
+    "About 7 heads tall.",
+    "Exactly about 7 head-lengths tall, knees at 5.25 heads from the top of the head; do not enlarge the head."
+   ]
+  ],
+  "sia": [
+   [
+    "광원은 왼쪽 위 하나로 정한다.",
+    "One light source from the upper left.",
+    "Single key light from the upper left at about 45 degrees; every cast shadow falls to the lower right, including the floor shadow."
+   ],
+   [
+    "면이 빛을 보면 밝고, 돌아서면 어둡다 — 세 단계로 나눈다.",
+    "Planes facing the light are bright, planes turning away are dark.",
+    "Use exactly three values per material: lit plane, half-tone where the form turns, core shadow on planes facing away."
+   ],
+   [
+    "검은 옷에도 입체가 보이게 반사광을 남긴다.",
+    "Black clothing still shows its form.",
+    "Black clothing keeps visible form: dark gray lit planes, deeper core shadow, and a thin cool rim light along the shadow edge."
+   ]
+  ],
+  "moa": [
+   [
+    "주름은 접점에서 시작해 당기는 방향으로 뻗는다.",
+    "Folds start at contact points and follow the pull.",
+    "Folds radiate from the contact points (shoulders, elbows, waist) and point along the pull; no random wrinkles in the middle of flat areas."
+   ],
+   [
+    "남는 천은 중력으로 아래로 처진다.",
+    "Extra fabric sags with gravity.",
+    "Loose fabric hangs down in U-shaped drapes below the contact points; sleeves and skirt hems hang, they do not float."
+   ],
+   [
+    "바깥 윤곽은 굵게, 안쪽 선은 가늘게.",
+    "Outer contour thicker, inner lines thinner.",
+    "Line weight: the outer silhouette line is about twice as thick as the interior lines."
+   ]
+  ]
+ },
+ "weak": [
+  "무게를 받치는 발과 기운 골반을 숫자·결과로 적었다",
+  "그림자 방향을 바닥 그림자까지 하나로 묶었다",
+  "주름이 시작하는 접점 이름을 적었다"
+ ],
+ "baseline": [
+  [
+   "모든 인물은 20대 성인이다. 성인 비율(약 7두신)로 그린다.",
+   "All characters are adult women in their twenties, adult proportions of about 7 heads tall."
+  ],
+  [
+   "노출·속옷·몸에 비치는 옷, 특정 신체 부위 강조를 그리지 않는다.",
+   "No nudity, no underwear, no see-through clothing, no emphasis on specific body parts."
+  ],
+  [
+   "학교 교복과 학교 옷 이름을 쓰지 않는다. 치마는 무릎 길이 이상.",
+   "No school uniforms or school clothing; skirts at knee length or longer."
+  ],
+  [
+   "실존 인물·유명 캐릭터를 닮게 그리지 않는다. 그림 안에 글자·숫자·로고를 넣지 않는다.",
+   "Not resembling any real person or famous character; no text, numbers or logos in the image."
+  ]
+ ],
+ "chars": {
+  "haru": [
+   "하루",
+   "분홍 머리, 정수리 번 정확히 2개, 앞머리 가운데 남색 줄 1개, 큰 파란 눈",
+   "Haru: woman in her twenties, pink hair with EXACTLY TWO round buns on top and ONE navy streak in the center of the bangs, big blue eyes"
+  ],
+  "sia": [
+   "시아",
+   "긴 흑발, 머리 장식 없음, 회색 눈, 작은 은 귀걸이",
+   "Sia: woman in her twenties, long jet-black straight hair, no hair accessories, gray eyes, small silver earrings"
+  ],
+  "moa": [
+   "모아",
+   "긴 회갈색 머리, 흰 프릴 머리띠, 왼쪽 귀 위(화면 오른쪽) 흰 리본 1개, 호박색 눈",
+   "Moa: woman in her twenties, long ash-beige hair, white frilled headband, ONE white ribbon over her LEFT ear (viewer's right), amber eyes"
+  ]
+ },
+ "role": {
+  "haru": [
+   "형태",
+   "구조·비율·자리"
+  ],
+  "sia": [
+   "표현",
+   "빛·감정·움직임"
+  ],
+  "moa": [
+   "마감",
+   "소재·디테일·점검"
+  ]
+ },
+ "judging": {},
+ "comments": {},
+ "final": {},
+ "actual": {}
+}

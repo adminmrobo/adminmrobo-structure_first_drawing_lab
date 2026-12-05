@@ -1,0 +1,792 @@
+{
+ "title": "1관 통합 드로잉 규칙서",
+ "version": "1.0",
+ "baseline": [
+  {
+   "ko": "모든 인물은 20대 성인이다. 성인 비율(약 7두신)로 그린다.",
+   "en": "All characters are adult women in their twenties, adult proportions of about 7 heads tall."
+  },
+  {
+   "ko": "노출·속옷·몸에 비치는 옷, 특정 신체 부위 강조를 그리지 않는다.",
+   "en": "No nudity, no underwear, no see-through clothing, no emphasis on specific body parts."
+  },
+  {
+   "ko": "학교 교복과 학교 옷 이름을 쓰지 않는다. 치마는 무릎 길이 이상.",
+   "en": "No school uniforms or school clothing; skirts at knee length or longer."
+  },
+  {
+   "ko": "실존 인물·유명 캐릭터를 닮게 그리지 않는다. 그림 안에 글자·숫자·로고를 넣지 않는다.",
+   "en": "Not resembling any real person or famous character; no text, numbers or logos in the image."
+  }
+ ],
+ "characters": {
+  "haru": {
+   "ko": "분홍 머리, 정수리 번 정확히 2개, 앞머리 가운데 남색 줄 1개, 큰 파란 눈",
+   "en": "Haru: woman in her twenties, pink hair with EXACTLY TWO round buns on top and ONE navy streak in the center of the bangs, big blue eyes"
+  },
+  "sia": {
+   "ko": "긴 흑발, 머리 장식 없음, 회색 눈, 작은 은 귀걸이",
+   "en": "Sia: woman in her twenties, long jet-black straight hair, no hair accessories, gray eyes, small silver earrings"
+  },
+  "moa": {
+   "ko": "긴 회갈색 머리, 흰 프릴 머리띠, 왼쪽 귀 위(화면 오른쪽) 흰 리본 1개, 호박색 눈",
+   "en": "Moa: woman in her twenties, long ash-beige hair, white frilled headband, ONE white ribbon over her LEFT ear (viewer's right), amber eyes"
+  }
+ },
+ "series": [
+  {
+   "title": "구조 먼저 보는 캐릭터 그리기 연구실",
+   "url": "https://adminmrobo.github.io/adminmrobo-structure_first_drawing_lab/runway.html",
+   "cards": {
+    "haru": [
+     {
+      "ko": "몸을 상자와 원기둥으로 먼저 잡고, 그 위에 선을 얹는다.",
+      "en": "Build the body from boxes and cylinders first, then draw the lines on top.",
+      "en_reinforced": "Construct the figure as simple 3D forms first (box chest, box pelvis, cylinder limbs); every limb must read as a solid volume in consistent perspective."
+     },
+     {
+      "ko": "가슴 상자와 골반 상자는 서로 반대로 기운다.",
+      "en": "The chest and the pelvis tilt in opposite directions.",
+      "en_reinforced": "Contrapposto: on the weight-bearing side the hip goes up and the shoulder goes down; the supporting foot sits directly under the neck."
+     },
+     {
+      "ko": "키는 약 7두신, 무릎은 정수리에서 5.25머리.",
+      "en": "About 7 heads tall.",
+      "en_reinforced": "Exactly about 7 head-lengths tall, knees at 5.25 heads from the top of the head; do not enlarge the head."
+     }
+    ],
+    "sia": [
+     {
+      "ko": "광원은 왼쪽 위 하나로 정한다.",
+      "en": "One light source from the upper left.",
+      "en_reinforced": "Single key light from the upper left at about 45 degrees; every cast shadow falls to the lower right, including the floor shadow."
+     },
+     {
+      "ko": "면이 빛을 보면 밝고, 돌아서면 어둡다 — 세 단계로 나눈다.",
+      "en": "Planes facing the light are bright, planes turning away are dark.",
+      "en_reinforced": "Use exactly three values per material: lit plane, half-tone where the form turns, core shadow on planes facing away."
+     },
+     {
+      "ko": "검은 옷에도 입체가 보이게 반사광을 남긴다.",
+      "en": "Black clothing still shows its form.",
+      "en_reinforced": "Black clothing keeps visible form: dark gray lit planes, deeper core shadow, and a thin cool rim light along the shadow edge."
+     }
+    ],
+    "moa": [
+     {
+      "ko": "주름은 접점에서 시작해 당기는 방향으로 뻗는다.",
+      "en": "Folds start at contact points and follow the pull.",
+      "en_reinforced": "Folds radiate from the contact points (shoulders, elbows, waist) and point along the pull; no random wrinkles in the middle of flat areas."
+     },
+     {
+      "ko": "남는 천은 중력으로 아래로 처진다.",
+      "en": "Extra fabric sags with gravity.",
+      "en_reinforced": "Loose fabric hangs down in U-shaped drapes below the contact points; sleeves and skirt hems hang, they do not float."
+     },
+     {
+      "ko": "바깥 윤곽은 굵게, 안쪽 선은 가늘게.",
+      "en": "Outer contour thicker, inner lines thinner.",
+      "en_reinforced": "Line weight: the outer silhouette line is about twice as thick as the interior lines."
+     }
+    ]
+   },
+   "final": {}
+  },
+  {
+   "title": "구조 먼저 그리기 연구실 01 · 옷장 편",
+   "url": "https://adminmrobo.github.io/structure_first_drawing_lab_01/runway.html",
+   "cards": {
+    "haru": [
+     {
+      "ko": "헐렁한 옷은 남는 천만큼 주름이 생긴다.",
+      "en": "Loose clothes fold by the amount of extra fabric.",
+      "en_reinforced": "Fit decides the fold count: an oversized top shows a few large drapes hanging from the shoulders; a fitted top would show only 2-3 folds at the joints."
+     },
+     {
+      "ko": "천이 걸리는 접점(어깨·팔꿈치·허리)부터 정한다.",
+      "en": "Decide where the fabric hangs first: shoulders, elbows, waist.",
+      "en_reinforced": "Mark the contact points first — shoulder line, elbow, waistband — and let every fold start from one of them."
+     },
+     {
+      "ko": "밑단은 몸의 볼륨을 따라 휘게 그린다.",
+      "en": "The hem curves around the body.",
+      "en_reinforced": "The hem wraps around the hips and thighs as a curved ellipse, never a straight horizontal line."
+     }
+    ],
+    "sia": [
+     {
+      "ko": "걷는 방향 반대로 옷자락이 끌린다.",
+      "en": "The clothes trail behind the walking direction.",
+      "en_reinforced": "She walks forward, so the coat and skirt hems trail backward and the folds stream from the front leg toward the back."
+     },
+     {
+      "ko": "굽힌 관절 안쪽에 주름이 모인다.",
+      "en": "Folds gather on the inside of bent joints.",
+      "en_reinforced": "At every bent elbow or knee: 3-4 tight folds on the inner side, smooth stretched fabric on the outer side."
+     },
+     {
+      "ko": "큰 그림자 먼저, 잔주름은 마지막에 조금만.",
+      "en": "Big shadows first, small wrinkles last.",
+      "en_reinforced": "Shadow order: large form shadows first, then fold shadows, then at most 5 small wrinkles per garment."
+     }
+    ],
+    "moa": [
+     {
+      "ko": "두꺼운 천은 주름이 굵고 적게, 얇은 천은 가늘고 많게.",
+      "en": "Thick fabric makes fewer, rounder folds; thin fabric makes more, finer folds.",
+      "en_reinforced": "Wool coat: 2-4 thick rounded folds; cotton shirt: many fine sharp folds; the difference must be obvious at a glance."
+     },
+     {
+      "ko": "니트는 마름모 그림자로 보인다.",
+      "en": "Knit shows soft diamond shadows.",
+      "en_reinforced": "The knit vest shows soft diamond-shaped shadow patches and ribbed edges, no sharp creases."
+     },
+     {
+      "ko": "겹쳐 입기는 안쪽부터 — 셔츠, 조끼, 코트 순.",
+      "en": "Layer from the inside out: shirt, vest, coat.",
+      "en_reinforced": "Layering order from the inside: shirt, then knit vest, then coat; the shirt collar sits on top of the vest, and the coat lies on top of both."
+     }
+    ]
+   },
+   "final": {}
+  },
+  {
+   "title": "구조 먼저 그리기 연구실 02 · 실천편",
+   "url": "https://adminmrobo.github.io/structure_first_drawing_lab_02/runway.html",
+   "cards": {
+    "haru": [
+     {
+      "ko": "접점 → 주름 → 그림자 순서로 쌓는다.",
+      "en": "Order: contact points, then folds, then shadows.",
+      "en_reinforced": "Work in order: contact points first (shoulders, chest, elbows), then the main folds from them, then the shadows that sit on those folds."
+     },
+     {
+      "ko": "무게를 실은 다리 쪽으로 옷이 당겨진다.",
+      "en": "Clothes pull toward the weight-bearing leg.",
+      "en_reinforced": "Weight on the right leg: the skirt and hoodie pull diagonally toward the right hip, folds point there."
+     },
+     {
+      "ko": "후드는 어깨와 목뒤에 걸리고, 끈은 중력으로 곧게 내려온다.",
+      "en": "The hood rests on the shoulders; the strings hang straight.",
+      "en_reinforced": "The hood rests on the shoulders and the back of the neck in 2-3 soft folds; both drawstrings hang straight down with gravity."
+     }
+    ],
+    "sia": [
+     {
+      "ko": "프릴은 덩어리 먼저, 물결은 바깥 가장자리에만.",
+      "en": "Frills: block in the mass first, waves only at the outer edge.",
+      "en_reinforced": "Draw each frill as one ruffled band: wavy only along the outer border, the inner edge stays gathered and straight."
+     },
+     {
+      "ko": "리본은 매듭 하나, 고리 둘, 꼬리 둘.",
+      "en": "A ribbon has one knot, two loops and two tails.",
+      "en_reinforced": "Every ribbon: one center knot, exactly two loops, two tails hanging down with gravity."
+     },
+     {
+      "ko": "프릴은 꿰맨 선에서 바깥쪽으로 벌어진다.",
+      "en": "Frills open outward from the seam.",
+      "en_reinforced": "Ruffles open away from the seam; they never fold back inward toward the body."
+     }
+    ],
+    "moa": [
+     {
+      "ko": "이번 광원은 오른쪽 위 — 모든 그림자를 함께 옮긴다.",
+      "en": "The light comes from the upper right this time.",
+      "en_reinforced": "Light from the upper right: every shadow — face, folds, frills, floor — falls to the lower left. No shadow may point another way."
+     },
+     {
+      "ko": "겹친 천은 위 천이 아래 천에 그림자를 드리운다.",
+      "en": "The upper layer casts a shadow on the lower one.",
+      "en_reinforced": "Seated: fabric bunches in 2-3 folds at the front of the hips and across the knees; wherever layers overlap (cardigan over blouse, skirt over the stool) the upper layer casts a thin shadow on the one below."
+     },
+     {
+      "ko": "발과 의자 아래에 닿는 그림자를 넣어 바닥에 붙인다.",
+      "en": "Add contact shadows under the feet and the stool.",
+      "en_reinforced": "Add a small dark contact shadow directly under the feet and the stool legs so the figure sits on the floor."
+     }
+    ]
+   },
+   "final": {}
+  },
+  {
+   "title": "구조 먼저 그리기 연구실 03 · 얼굴 편",
+   "url": "https://adminmrobo.github.io/drawing_lab_03/runway.html",
+   "cards": {
+    "haru": [
+     {
+      "ko": "머리는 원과 십자 기준선부터 잡는다.",
+      "en": "Start the head from a circle and a cross guideline.",
+      "en_reinforced": "Construct the head from a circle with a vertical center line and a horizontal eye line; every feature sits on those lines."
+     },
+     {
+      "ko": "눈은 머리 높이의 가운데쯤, 두 눈 사이는 눈 하나만큼.",
+      "en": "Eyes at about half the head height, one eye-width apart.",
+      "en_reinforced": "Eyes sit at about half of the head height; the gap between the eyes equals one eye width; both eyes the same size."
+     },
+     {
+      "ko": "윤곽은 원에서 깎아 낸 부드러운 턱으로.",
+      "en": "A soft jaw carved from the circle.",
+      "en_reinforced": "A soft adult jaw carved from the circle, a defined chin, a neck about as wide as the jaw corners."
+     }
+    ],
+    "sia": [
+     {
+      "ko": "고개를 돌리면 중심선도 얼굴 곡면을 따라 휜다.",
+      "en": "When the head turns, the center line curves around it.",
+      "en_reinforced": "Head turned 45 degrees: the center line curves around the face, the far eye is narrower than the near eye, both eyes look the same way."
+     },
+     {
+      "ko": "옆얼굴에서 귀는 머리 가운데보다 뒤, 코끝과 턱은 앞으로.",
+      "en": "In profile the ear sits behind the middle, nose and chin forward.",
+      "en_reinforced": "In profile the ear sits just behind the middle of the head at eye-to-nose height; the nose tip and chin stick out in front of the face plane."
+     },
+     {
+      "ko": "두 눈은 같은 곳을 본다.",
+      "en": "Both eyes look at the same point.",
+      "en_reinforced": "Both pupils point at the same spot; check the eyes last."
+     }
+    ],
+    "moa": [
+     {
+      "ko": "각도가 바뀌어도 같은 사람 — 고정값을 지킨다.",
+      "en": "Same person at every angle.",
+      "en_reinforced": "The same person at every angle: same eye color, same hair color, the headband and the ribbon on her LEFT side stay visible."
+     },
+     {
+      "ko": "표정을 더해도 눈·코·입 기준선은 움직이지 않는다.",
+      "en": "Expressions do not move the guidelines.",
+      "en_reinforced": "A gentle smile changes only the mouth corners and lower eyelids; eye line and nose position stay where they were."
+     },
+     {
+      "ko": "성인 얼굴 신호: 가로로 긴 눈, 또렷한 콧대.",
+      "en": "Adult face cues: longer eyes, a clear nose bridge.",
+      "en_reinforced": "Adult face cues: horizontally longer eyes, a visible nose bridge and nose tip, no oversized round eyes."
+     }
+    ]
+   },
+   "final": {}
+  },
+  {
+   "title": "구조 먼저 그리기 연구실 04 · 디테일 편",
+   "url": "https://adminmrobo.github.io/drawing_lab_04/runway.html",
+   "cards": {
+    "haru": [
+     {
+      "ko": "눈은 육각형 틀에서 시작한다.",
+      "en": "Shape the eye from a hexagon.",
+      "en_reinforced": "Shape each eye from a hexagon outline: flat top lid, angled corners, a shorter lower lid."
+     },
+     {
+      "ko": "윗눈꺼풀 선이 가장 굵다.",
+      "en": "The upper lid line is the thickest.",
+      "en_reinforced": "The upper eyelid line is the darkest and thickest line on the face; the lower lid is a light short line."
+     },
+     {
+      "ko": "하이라이트는 두 눈 모두 광원 쪽 같은 자리에.",
+      "en": "Highlights on the same side in both eyes.",
+      "en_reinforced": "Light from the upper left: one main highlight in the upper left of BOTH irises, in the same position."
+     }
+    ],
+    "sia": [
+     {
+      "ko": "흰자 위쪽에는 윗눈꺼풀 그늘이 진다.",
+      "en": "The white of the eye is shaded under the upper lid.",
+      "en_reinforced": "The white of the eye is not pure white: a soft gray shadow under the upper lid across the top of the eye."
+     },
+     {
+      "ko": "귀는 눈과 코 사이 높이, 코는 그림자 한 점.",
+      "en": "Ears between eye and nose height; the nose as one small shadow.",
+      "en_reinforced": "Ears from eye level down to nose level; the nose is one small shadow plus a tiny tip highlight."
+     },
+     {
+      "ko": "입은 작게, 입꼬리로 표정을 만든다.",
+      "en": "A small mouth; expression lives in the corners.",
+      "en_reinforced": "Small mouth; expression comes from the mouth corners only — slight upturn, closed lips."
+     }
+    ],
+    "moa": [
+     {
+      "ko": "머리카락은 큰 덩어리 몇 개로 먼저 나눈다.",
+      "en": "Hair starts as a few big masses.",
+      "en_reinforced": "Hair is first 4-6 large clumps growing from the whole scalp, then a few strands; no uniform thin lines."
+     },
+     {
+      "ko": "정보량은 얼굴 > 머리 > 옷 순서로.",
+      "en": "Most detail on the face, less on hair, least on clothes.",
+      "en_reinforced": "Information density: the face has the most detail, the hair less, the clothes the least and simplest."
+     },
+     {
+      "ko": "칠은 밑색 → 그림자 → 하이라이트 순서.",
+      "en": "Paint base color, then shadow, then highlight.",
+      "en_reinforced": "Coloring order: flat base color, one shadow layer, then a few highlights; no more than three steps per material."
+     }
+    ]
+   },
+   "final": {}
+  },
+  {
+   "title": "그리기 연구실 01 · 기분 편",
+   "url": "https://adminmrobo.github.io/drawing_lab_01/runway.html",
+   "cards": {
+    "haru": [
+     {
+      "ko": "기분은 머리·목·어깨 각도에서 먼저 보인다.",
+      "en": "Mood shows first in the head, neck and shoulders.",
+      "en_reinforced": "Joy shows in the body first: chin up about 10 degrees, chest open, shoulders level and relaxed."
+     },
+     {
+      "ko": "팔이 몸 밖으로 나갈수록 감정이 크다.",
+      "en": "The further the arms leave the body, the bigger the feeling.",
+      "en_reinforced": "Big joy: both arms move well away from the body, hands above shoulder height."
+     },
+     {
+      "ko": "얼굴이 안 보여도 실루엣만으로 기분이 읽힌다.",
+      "en": "The mood reads from the silhouette alone.",
+      "en_reinforced": "The pose must read from the black silhouette alone, even without the face."
+     }
+    ],
+    "sia": [
+     {
+      "ko": "눈은 공 위에 그린다 — 시선 쪽으로 눈동자가 함께 움직인다.",
+      "en": "Draw the eyes on a ball.",
+      "en_reinforced": "The eyes sit on a sphere: both irises move together toward the gaze direction and look slightly narrower on the far side of the curve."
+     },
+     {
+      "ko": "윗눈꺼풀이 눈동자를 덮는 정도로 기분을 바꾼다.",
+      "en": "The upper lid coverage changes the mood.",
+      "en_reinforced": "Held anger: the upper lids are lowered to cover the top third of the iris; both irises look straight at the camera."
+     },
+     {
+      "ko": "화를 참을 때는 입을 다물고 눈썹만 움직인다.",
+      "en": "Held anger: closed mouth, only the brows move.",
+      "en_reinforced": "Held-back anger: mouth firmly closed, brows pulled down and together, no open shouting mouth."
+     }
+    ],
+    "moa": [
+     {
+      "ko": "기분에 맞는 빛 하나 — 섞지 않는다.",
+      "en": "One light per mood.",
+      "en_reinforced": "Surprise gets one light only: a cool white camera flash from the front. Do not mix other colored lights."
+     },
+     {
+      "ko": "감정이 셀수록 그림자 대비도 키운다.",
+      "en": "Stronger feelings, stronger shadow contrast.",
+      "en_reinforced": "Surprise is a strong feeling: crisp contrast, a sharp shadow behind her on the backdrop."
+     },
+     {
+      "ko": "감정이 바뀌어도 고정값은 그대로.",
+      "en": "Fixed features stay with every mood.",
+      "en_reinforced": "Even when surprised, her headband and the ribbon on her LEFT side stay in place."
+     }
+    ]
+   },
+   "final": {}
+  },
+  {
+   "title": "구조 먼저 그리기 연구실 06 · 표정 편",
+   "url": "https://adminmrobo.github.io/drawing_lab_06/runway.html",
+   "cards": {
+    "haru": [
+     {
+      "ko": "감정 낱말 대신 부품 네 개(눈썹·눈·입·기호)를 적는다.",
+      "en": "Describe four parts instead of an emotion word.",
+      "en_reinforced": "Describe the face part by part: eyebrows, eyes, mouth, and one symbol; never rely on a single emotion word."
+     },
+     {
+      "ko": "눈썹 머리의 높이와 기울기를 정한다.",
+      "en": "Set the height and tilt of the inner eyebrows.",
+      "en_reinforced": "Confidence: eyebrows relaxed and level, inner ends neither raised nor lowered."
+     },
+     {
+      "ko": "입꼬리 방향과 입 모양을 정한다.",
+      "en": "Set the mouth corners and the mouth shape.",
+      "en_reinforced": "Confident smile: mouth corners up, lips closed or slightly open showing the upper teeth."
+     }
+    ],
+    "sia": [
+     {
+      "ko": "섞인 감정은 부품을 나눠 쓴다.",
+      "en": "Mixed feelings split the parts.",
+      "en_reinforced": "Mixed feeling: the mouth smiles while the eyebrows and eyes show worry — each part from a different emotion."
+     },
+     {
+      "ko": "숨기는 마음은 시선과 고개에서 들킨다.",
+      "en": "Hidden feelings leak through the gaze and the head.",
+      "en_reinforced": "Hidden nerves: eyes glance sideways away from the camera, head lowered about 10 degrees, even though the mouth smiles."
+     },
+     {
+      "ko": "몸 상태(긴장·추위)도 얼굴을 바꾼다.",
+      "en": "Body state changes the face too.",
+      "en_reinforced": "Nervous body: shoulders slightly raised, fingers fidgeting with the sleeve."
+     }
+    ],
+    "moa": [
+     {
+      "ko": "만화 기호는 한두 개만.",
+      "en": "Only one or two manga symbols.",
+      "en_reinforced": "At most two symbols (for example a small sweat drop, light blush lines); no clutter of marks."
+     },
+     {
+      "ko": "눈썹은 슬픔, 입은 웃음 — 시원섭섭한 얼굴.",
+      "en": "Sad brows, smiling mouth.",
+      "en_reinforced": "Bittersweet: inner eyebrow ends raised (sad), mouth corners gently up (smile), eyes slightly moist with one highlight."
+     },
+     {
+      "ko": "같은 조명·같은 크기로 그려야 표정을 비교할 수 있다.",
+      "en": "Same light and size to compare expressions.",
+      "en_reinforced": "Keep the same soft front light and the same head size as the character sheet so expressions can be compared."
+     }
+    ]
+   },
+   "final": {}
+  },
+  {
+   "title": "구조 먼저 그리기 연구실 08 · 감정 세기 편",
+   "url": "https://adminmrobo.github.io/drawing_lab_08/runway.html",
+   "cards": {
+    "haru": [
+     {
+      "ko": "감정마다 열쇠 신호 하나를 먼저 넣는다 — 기쁨은 눈 아래 볼이 올라간다.",
+      "en": "Joy's key signal: cheeks pushed up under the eyes.",
+      "en_reinforced": "Key signal of joy first: cheeks pushed up under the eyes; then the rest of the face follows."
+     },
+     {
+      "ko": "세기는 손잡이 하나 — 같은 신호의 크기만 키운다.",
+      "en": "Intensity is one dial: enlarge the same signal.",
+      "en_reinforced": "Strong intensity (1.0, example value) = the SAME joy signal at maximum: eyes squeezed into upward arcs, mouth wide open laughing; never switch to another emotion."
+     },
+     {
+      "ko": "강한 감정은 얼굴 밖(어깨·손)으로 번진다.",
+      "en": "Strong emotion spreads beyond the face.",
+      "en_reinforced": "At strong intensity joy spreads to the body: shoulders up, both fists raised above the shoulders."
+     }
+    ],
+    "sia": [
+     {
+      "ko": "놀람은 세 개의 산과 내려가는 턱.",
+      "en": "Surprise: three arches and a dropping jaw.",
+      "en_reinforced": "Surprise key signal: both eyebrows raised into arches, upper lids fully open showing white above the iris, jaw dropped."
+     },
+     {
+      "ko": "중간 세기는 또렷하되 최대는 아니다.",
+      "en": "Medium intensity is clear but not maximum.",
+      "en_reinforced": "Medium intensity (0.6, example value): jaw dropped about one finger width only, one hand raised to chest height, body otherwise still."
+     },
+     {
+      "ko": "세기에 맞춰 그림자 대비를 정한다.",
+      "en": "Match the shadow contrast to the intensity.",
+      "en_reinforced": "Medium intensity = normal contrast: clear but soft shadows under the brows and chin."
+     }
+    ],
+    "moa": [
+     {
+      "ko": "공포는 놀람의 눈에 슬픔의 눈썹.",
+      "en": "Fear: surprised eyes with sad eyebrows.",
+      "en_reinforced": "Fear key signal: eyes a little wider than normal, inner eyebrow ends raised and pulled together, lips tense."
+     },
+     {
+      "ko": "약한 세기는 몸이 거의 움직이지 않는다.",
+      "en": "At light intensity the body barely moves.",
+      "en_reinforced": "Light intensity (0.3, example value): only a small step back and hands together at the chest; soft flat light, no dramatic shadows."
+     },
+     {
+      "ko": "감정을 바꿔도 얼굴형과 고정값은 그대로.",
+      "en": "Face shape and fixed features stay the same.",
+      "en_reinforced": "The face shape, amber eyes, headband and the ribbon on her LEFT side stay identical to the character sheet."
+     }
+    ]
+   },
+   "final": {}
+  },
+  {
+   "title": "그리기 연구실 02 · 머리카락 편",
+   "url": "https://adminmrobo.github.io/drawing_lab_02/runway.html",
+   "cards": {
+    "haru": [
+     {
+      "ko": "머리카락은 두피 위에 부피를 두고 얹는다.",
+      "en": "Hair sits on top of the skull with volume.",
+      "en_reinforced": "Hair sits on top of the skull with clear volume above the scalp; the head shape under the hair stays round."
+     },
+     {
+      "ko": "이마 선과 가르마를 먼저 정한다.",
+      "en": "Hairline and parting first.",
+      "en_reinforced": "Set the hairline and the parting first; bangs grow from the hairline, not from the forehead."
+     },
+     {
+      "ko": "큰 다발 3~5개로 나누고 잔가닥은 마지막.",
+      "en": "3-5 big bundles first, strands last.",
+      "en_reinforced": "Divide the hair into 3-5 large bundles first, then add a few fine strands only at the edges."
+     }
+    ],
+    "sia": [
+     {
+      "ko": "바람은 한 방향 — 뿌리는 붙고 끝이 흔들린다.",
+      "en": "One wind direction: roots stay, tips move.",
+      "en_reinforced": "Wind from the left only: hair roots stay on the scalp, tips fly to the right; coat hem and hair move the same way."
+     },
+     {
+      "ko": "몸이 멈춰도 머리끝은 늦게 따라온다.",
+      "en": "Hair tips lag behind when the body stops.",
+      "en_reinforced": "She has just stopped: the body is still, but the hair tips are still swinging forward past the shoulders."
+     },
+     {
+      "ko": "긴 머리는 어깨에서 갈라져 앞뒤로 나뉜다.",
+      "en": "Long hair splits at the shoulders.",
+      "en_reinforced": "Her long black hair splits at the shoulders: some bundles fall in front, the rest falls behind, never one flat sheet."
+     }
+    ],
+    "moa": [
+     {
+      "ko": "윤기 띠는 머리의 둥근 면을 따라 한 줄.",
+      "en": "One shine band following the round head.",
+      "en_reinforced": "One shine band that curves around the round shape of the head, broken by the bundles, at the same height on both sides."
+     },
+     {
+      "ko": "어두운 머리는 진하게, 밝은 머리는 선 위주로.",
+      "en": "Dark hair as mass, light hair as lines.",
+      "en_reinforced": "Dark hair is painted as a dark mass with a highlight band; light hair is drawn mostly with lines and soft shading."
+     },
+     {
+      "ko": "소품의 좌우를 지킨다.",
+      "en": "Keep accessories on the correct side.",
+      "en_reinforced": "Moa's white ribbon stays over her LEFT ear (viewer's right); headband on top."
+     }
+    ]
+   },
+   "final": {}
+  },
+  {
+   "title": "구조 먼저 그리기 연구실 09 · 헤어 캐스팅 편",
+   "url": "https://adminmrobo.github.io/drawing_lab_09/runway.html",
+   "cards": {
+    "haru": [
+     {
+      "ko": "헤어를 다섯 축(길이·묶음·정돈·대칭·실루엣)으로 적는다.",
+      "en": "Describe the hair on five axes.",
+      "en_reinforced": "Describe the hair on five axes, each 0 to 1 (example values): length, tied, neatness, symmetry, silhouette size. Hero Haru: length 0.5, tied 0.9, neatness 0.8, symmetry 1.0, silhouette 0.7."
+     },
+     {
+      "ko": "주인공은 군중 평균에서 한두 축을 멀리 둔다.",
+      "en": "The hero stands far from the crowd average on one or two axes.",
+      "en_reinforced": "The hero's hair is far from an average hairstyle on one or two axes (here: the two round buns make the silhouette instantly readable)."
+     },
+     {
+      "ko": "실루엣만 봐도 누군지 알아본다.",
+      "en": "Recognizable from the silhouette.",
+      "en_reinforced": "Fill the figure in black: the head silhouette alone must identify her."
+     }
+    ],
+    "sia": [
+     {
+      "ko": "빌런은 주인공의 축 하나를 뒤집는다.",
+      "en": "The villain flips one of the hero's axes.",
+      "en_reinforced": "Villain Sia flips symmetry: her black hair is swept to one side, covering part of one eye (symmetry 0.2), neatness 0.9, length 1.0."
+     },
+     {
+      "ko": "빛도 역할을 따른다 — 빌런은 아래쪽 차가운 빛.",
+      "en": "Light follows the role.",
+      "en_reinforced": "Villain light: cool light from below and behind, deep shadows on the face; the hero would be lit warmly from above."
+     },
+     {
+      "ko": "윤곽은 날카롭게.",
+      "en": "Sharp outline.",
+      "en_reinforced": "Hair tips end in sharp points; the coat collar makes angular shapes."
+     }
+    ],
+    "moa": [
+     {
+      "ko": "라이벌은 주인공과 가깝되 한 축만 다르게.",
+      "en": "The rival is close to the hero, with one axis different.",
+      "en_reinforced": "Rival Moa: close to the hero on four axes, different only in being tied: a high side ponytail (tied 0.8, side placement), neatness 0.8."
+     },
+     {
+      "ko": "고정 표지는 배역이 바뀌어도 남긴다.",
+      "en": "Signature marks stay in every role.",
+      "en_reinforced": "Every role keeps the signature marks: Moa's white frilled headband and the ribbon on her LEFT side."
+     },
+     {
+      "ko": "배역 차이는 헤어와 옷의 한두 곳으로만.",
+      "en": "Change only one or two things per role.",
+      "en_reinforced": "Each role changes only the hair styling and the jacket; face, eye color and height stay the same."
+     }
+    ]
+   },
+   "final": {}
+  },
+  {
+   "title": "구조 먼저 그리기 연구실 05 · 콘티 편",
+   "url": "https://adminmrobo.github.io/drawing_lab_05/runway.html",
+   "cards": {
+    "haru": [
+     {
+      "ko": "컷마다 카메라 거리 하나를 정한다.",
+      "en": "One camera distance per cut.",
+      "en_reinforced": "Cut 1 = full shot from a low angle, camera at her knee height, her whole body in frame."
+     },
+     {
+      "ko": "낮게 보면 당당하고, 높게 보면 작아 보인다.",
+      "en": "Low camera looks strong, high camera looks small.",
+      "en_reinforced": "Low angle makes the walker look confident: horizon line at her knees, slight upward view."
+     },
+     {
+      "ko": "인물이 향하는 쪽에 여백을 둔다.",
+      "en": "Leave space in front of the character.",
+      "en_reinforced": "Leave empty space on the side she is moving or looking toward (lead room)."
+     }
+    ],
+    "sia": [
+     {
+      "ko": "진행 방향은 컷끼리 이어진다(왼쪽 → 오른쪽).",
+      "en": "Keep the screen direction across cuts.",
+      "en_reinforced": "Screen direction: the walk always goes from screen left to screen right across all cuts."
+     },
+     {
+      "ko": "포즈는 몸 한가운데를 흐르는 선 하나로.",
+      "en": "One line of action through the body.",
+      "en_reinforced": "One clear curved line of action from head to the supporting foot; the coat follows that curve."
+     },
+     {
+      "ko": "동작은 가장 큰 순간을 고른다.",
+      "en": "Pick the biggest moment of the movement.",
+      "en_reinforced": "Show the peak of the turn: coat hem at its widest swing."
+     }
+    ],
+    "moa": [
+     {
+      "ko": "한 컷 = 문장 한 묶음(누가·어디·카메라·동작·표정·빛).",
+      "en": "One cut = one bundle of sentences.",
+      "en_reinforced": "Each cut is described in six items: who, where, camera, action, expression, light."
+     },
+     {
+      "ko": "컷끼리 의상·빛·배경을 바꾸지 않는다.",
+      "en": "Costume, light and background stay the same across cuts.",
+      "en_reinforced": "Across cuts keep the same costume, the same warm stage light from the upper left, the same runway background."
+     },
+     {
+      "ko": "배경 소품은 두세 개만.",
+      "en": "Only two or three background props.",
+      "en_reinforced": "Background: a white runway, stage lights, one row of audience silhouettes — nothing else."
+     }
+    ]
+   },
+   "final": {}
+  },
+  {
+   "title": "구조 먼저 그리기 연구실 · 웃음 편",
+   "url": "https://adminmrobo.github.io/drawing_lab_fun/runway.html",
+   "cards": {
+    "haru": [
+     {
+      "ko": "과장은 한 곳만 — 눈이나 손 하나.",
+      "en": "Exaggerate only one spot.",
+      "en_reinforced": "Exaggerate only ONE feature: Haru's eyes become huge and round; everything else stays normal."
+     },
+     {
+      "ko": "데포르메해도 고정값은 남긴다.",
+      "en": "Keep the fixed features when deforming.",
+      "en_reinforced": "Even when deformed, keep exactly two buns and the navy streak."
+     },
+     {
+      "ko": "등신을 줄여도 성인이라고 문장으로 밝힌다.",
+      "en": "Say she is an adult even when stylized.",
+      "en_reinforced": "Comedy style, but she is an adult woman in her twenties with adult proportions."
+     }
+    ],
+    "sia": [
+     {
+      "ko": "예비동작 → 동작 → 여운 중 가장 극적인 순간을 고른다.",
+      "en": "Pick the most dramatic moment.",
+      "en_reinforced": "Show the peak moment of the catch, arm fully stretched, hat just reached."
+     },
+     {
+      "ko": "늘어남과 찌그러짐으로 속도를 보인다.",
+      "en": "Stretch and squash show speed.",
+      "en_reinforced": "Stretch the reaching arm to about 1.5 times its length (comic stretch); add 2-3 speed lines behind it."
+     },
+     {
+      "ko": "리액션은 올려다보는 구도로.",
+      "en": "Reactions look up.",
+      "en_reinforced": "Camera slightly low, she looks up at the hat."
+     }
+    ],
+    "moa": [
+     {
+      "ko": "웃음은 상황에서 — 생김새를 놀리지 않는다.",
+      "en": "Comedy comes from the situation, not appearance.",
+      "en_reinforced": "The joke is the situation (wind, slip, throw), never anyone's looks."
+     },
+     {
+      "ko": "기대를 만들고 한 번 뒤집는다.",
+      "en": "Build expectation, then flip it once.",
+      "en_reinforced": "Anticipation: Moa leans far back with the bouquet behind her head, about to throw — the audience expects a big throw."
+     },
+     {
+      "ko": "만화 기호·효과선은 한두 개.",
+      "en": "One or two comic marks only.",
+      "en_reinforced": "At most two comic marks per image (sweat drop, motion lines)."
+     }
+    ]
+   },
+   "final": {}
+  },
+  {
+   "title": "구조 먼저 그리기 연구실 · 웃음 편 2 · 베리에이션",
+   "url": "https://adminmrobo.github.io/drawing_lab_fun_02/runway.html",
+   "cards": {
+    "haru": [
+     {
+      "ko": "고정값은 붙잡고 축 하나만 돌린다.",
+      "en": "Keep the fixed features, turn one axis.",
+      "en_reinforced": "Change only ONE axis (the era/style); face, hair marks, eye color and outfit stay the same as the character sheet."
+     },
+     {
+      "ko": "그림체는 작품 이름 대신 특징으로 적는다.",
+      "en": "Describe the style by features, not by titles.",
+      "en_reinforced": "Describe the style only by features (shadow steps, color count, line weight, material); never name an existing work or artist."
+     },
+     {
+      "ko": "시대는 그림자 단계와 색 수로 정한다.",
+      "en": "Era by shadow steps and color count.",
+      "en_reinforced": "1980s cel look: exactly two shadow tones, about 8 flat colors, no gradients."
+     }
+    ],
+    "sia": [
+     {
+      "ko": "흑백에서는 회색값 차이로 인물을 가른다.",
+      "en": "In monochrome, separate by gray values.",
+      "en_reinforced": "Black-and-white: her black hair is solid black, the coat is a darker screentone, the background stays white — at least 40 levels of gray difference between neighbors (example value)."
+     },
+     {
+      "ko": "선 굵기 비로 화풍이 갈린다.",
+      "en": "Line weight ratio defines the style.",
+      "en_reinforced": "Ink style: outer lines about 3 times thicker than inner lines, brush-like tapering."
+     },
+     {
+      "ko": "등신을 바꿔도 성인 신호 하나 이상.",
+      "en": "At least one adult cue when proportions change.",
+      "en_reinforced": "Keep adult cues: longer eyes, a defined nose, about 7 heads tall."
+     }
+    ],
+    "moa": [
+     {
+      "ko": "재료의 특징을 그린다.",
+      "en": "Draw the medium's features.",
+      "en_reinforced": "Watercolor: soft wet edges, color pooling at the edges, white paper showing through, no hard black outlines."
+     },
+     {
+      "ko": "한 그림에 축 하나.",
+      "en": "One axis per image.",
+      "en_reinforced": "Only the medium changes; pose, outfit and fixed features follow the character sheet."
+     },
+     {
+      "ko": "마지막에 같은 사람으로 보이는지 확인한다.",
+      "en": "Check it is still the same person.",
+      "en_reinforced": "Final check: headband, ribbon on her LEFT side, amber eyes, ash-beige hair are all visible."
+     }
+    ]
+   },
+   "final": {}
+  }
+ ]
+}

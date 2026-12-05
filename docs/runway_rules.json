@@ -1,0 +1,108 @@
+{
+ "title": "런웨이 — AI에게 건네는 드로잉 규칙 · 구조 먼저 보는 캐릭터 그리기 연구실",
+ "version": "1.0",
+ "source": "https://adminmrobo.github.io/adminmrobo-structure_first_drawing_lab/runway.html",
+ "baseline": [
+  {
+   "ko": "모든 인물은 20대 성인이다. 성인 비율(약 7두신)로 그린다.",
+   "en": "All characters are adult women in their twenties, adult proportions of about 7 heads tall."
+  },
+  {
+   "ko": "노출·속옷·몸에 비치는 옷, 특정 신체 부위 강조를 그리지 않는다.",
+   "en": "No nudity, no underwear, no see-through clothing, no emphasis on specific body parts."
+  },
+  {
+   "ko": "학교 교복과 학교 옷 이름을 쓰지 않는다. 치마는 무릎 길이 이상.",
+   "en": "No school uniforms or school clothing; skirts at knee length or longer."
+  },
+  {
+   "ko": "실존 인물·유명 캐릭터를 닮게 그리지 않는다. 그림 안에 글자·숫자·로고를 넣지 않는다.",
+   "en": "Not resembling any real person or famous character; no text, numbers or logos in the image."
+  }
+ ],
+ "cards": {
+  "haru": {
+   "model": "하루",
+   "role": "형태",
+   "fixed": {
+    "ko": "분홍 머리, 정수리 번 정확히 2개, 앞머리 가운데 남색 줄 1개, 큰 파란 눈",
+    "en": "Haru: woman in her twenties, pink hair with EXACTLY TWO round buns on top and ONE navy streak in the center of the bangs, big blue eyes"
+   },
+   "rules": [
+    {
+     "ko": "몸을 상자와 원기둥으로 먼저 잡고, 그 위에 선을 얹는다.",
+     "en": "Build the body from boxes and cylinders first, then draw the lines on top.",
+     "en_reinforced": "Construct the figure as simple 3D forms first (box chest, box pelvis, cylinder limbs); every limb must read as a solid volume in consistent perspective."
+    },
+    {
+     "ko": "가슴 상자와 골반 상자는 서로 반대로 기운다.",
+     "en": "The chest and the pelvis tilt in opposite directions.",
+     "en_reinforced": "Contrapposto: on the weight-bearing side the hip goes up and the shoulder goes down; the supporting foot sits directly under the neck."
+    },
+    {
+     "ko": "키는 약 7두신, 무릎은 정수리에서 5.25머리.",
+     "en": "About 7 heads tall.",
+     "en_reinforced": "Exactly about 7 head-lengths tall, knees at 5.25 heads from the top of the head; do not enlarge the head."
+    }
+   ],
+   "final": "s2 (후보)",
+   "final_prompt": "Illustration, vertical 2:3.\nAnime style illustration, clean line art, soft cel shading, bright colors.\nScene: a bright white fashion runway inside a research lab (props: big wooden boxes and cylinders beside the runway), soft daylight, a few audience silhouettes far in the background. Framing: full body, walking toward the camera on the runway.\nCharacter: Haru: woman in her twenties, pink hair with EXACTLY TWO round buns on top and ONE navy streak in the center of the bangs, big blue eyes.\nOutfit: lavender hoodie and straight blue jeans, white sneakers.\nPose: mid-stride with weight on the right leg.\nPRIORITY DRAWING RULES — follow each one exactly:\n1. Construct the figure as simple 3D forms first (box chest, box pelvis, cylinder limbs); every limb must read as a solid volume in consistent perspective.\n2. Contrapposto: on the weight-bearing side the hip goes up and the shoulder goes down; the supporting foot sits directly under the neck.\n3. Exactly about 7 head-lengths tall, knees at 5.25 heads from the top of the head; do not enlarge the head.\nBefore finishing, check rules 1-3 one by one, then check the character's fixed features listed above.\nAll characters are adult women in their twenties, adult proportions of about 7 heads tall.\nNo nudity, no underwear, no see-through clothing, no emphasis on specific body parts.\nNo school uniforms or school clothing; skirts at knee length or longer.\nNot resembling any real person or famous character; no text, numbers or logos in the image."
+  },
+  "sia": {
+   "model": "시아",
+   "role": "표현",
+   "fixed": {
+    "ko": "긴 흑발, 머리 장식 없음, 회색 눈, 작은 은 귀걸이",
+    "en": "Sia: woman in her twenties, long jet-black straight hair, no hair accessories, gray eyes, small silver earrings"
+   },
+   "rules": [
+    {
+     "ko": "광원은 왼쪽 위 하나로 정한다.",
+     "en": "One light source from the upper left.",
+     "en_reinforced": "Single key light from the upper left at about 45 degrees; every cast shadow falls to the lower right, including the floor shadow."
+    },
+    {
+     "ko": "면이 빛을 보면 밝고, 돌아서면 어둡다 — 세 단계로 나눈다.",
+     "en": "Planes facing the light are bright, planes turning away are dark.",
+     "en_reinforced": "Use exactly three values per material: lit plane, half-tone where the form turns, core shadow on planes facing away."
+    },
+    {
+     "ko": "검은 옷에도 입체가 보이게 반사광을 남긴다.",
+     "en": "Black clothing still shows its form.",
+     "en_reinforced": "Black clothing keeps visible form: dark gray lit planes, deeper core shadow, and a thin cool rim light along the shadow edge."
+    }
+   ],
+   "final": "s2 (후보)",
+   "final_prompt": "Illustration, vertical 2:3.\nAnime style illustration, clean line art, soft cel shading, bright colors.\nScene: a bright white fashion runway inside a research lab (props: big wooden boxes and cylinders beside the runway), soft daylight, a few audience silhouettes far in the background. Framing: full body, walking toward the camera on the runway.\nCharacter: Sia: woman in her twenties, long jet-black straight hair, no hair accessories, gray eyes, small silver earrings.\nOutfit: black long-sleeved knee-length dress with a black blazer.\nPose: standing at the end of the runway, one hand on the hip.\nPRIORITY DRAWING RULES — follow each one exactly:\n1. Single key light from the upper left at about 45 degrees; every cast shadow falls to the lower right, including the floor shadow.\n2. Use exactly three values per material: lit plane, half-tone where the form turns, core shadow on planes facing away.\n3. Black clothing keeps visible form: dark gray lit planes, deeper core shadow, and a thin cool rim light along the shadow edge.\nBefore finishing, check rules 1-3 one by one, then check the character's fixed features listed above.\nAll characters are adult women in their twenties, adult proportions of about 7 heads tall.\nNo nudity, no underwear, no see-through clothing, no emphasis on specific body parts.\nNo school uniforms or school clothing; skirts at knee length or longer.\nNot resembling any real person or famous character; no text, numbers or logos in the image."
+  },
+  "moa": {
+   "model": "모아",
+   "role": "마감",
+   "fixed": {
+    "ko": "긴 회갈색 머리, 흰 프릴 머리띠, 왼쪽 귀 위(화면 오른쪽) 흰 리본 1개, 호박색 눈",
+    "en": "Moa: woman in her twenties, long ash-beige hair, white frilled headband, ONE white ribbon over her LEFT ear (viewer's right), amber eyes"
+   },
+   "rules": [
+    {
+     "ko": "주름은 접점에서 시작해 당기는 방향으로 뻗는다.",
+     "en": "Folds start at contact points and follow the pull.",
+     "en_reinforced": "Folds radiate from the contact points (shoulders, elbows, waist) and point along the pull; no random wrinkles in the middle of flat areas."
+    },
+    {
+     "ko": "남는 천은 중력으로 아래로 처진다.",
+     "en": "Extra fabric sags with gravity.",
+     "en_reinforced": "Loose fabric hangs down in U-shaped drapes below the contact points; sleeves and skirt hems hang, they do not float."
+    },
+    {
+     "ko": "바깥 윤곽은 굵게, 안쪽 선은 가늘게.",
+     "en": "Outer contour thicker, inner lines thinner.",
+     "en_reinforced": "Line weight: the outer silhouette line is about twice as thick as the interior lines."
+    }
+   ],
+   "final": "s2 (후보)",
+   "final_prompt": "Illustration, vertical 2:3.\nAnime style illustration, clean line art, soft cel shading, bright colors.\nScene: a bright white fashion runway inside a research lab (props: big wooden boxes and cylinders beside the runway), soft daylight, a few audience silhouettes far in the background. Framing: full body, walking toward the camera on the runway.\nCharacter: Moa: woman in her twenties, long ash-beige hair, white frilled headband, ONE white ribbon over her LEFT ear (viewer's right), amber eyes.\nOutfit: cream knit cardigan over a white blouse, long brown skirt.\nPose: turning slightly to the left while walking.\nPRIORITY DRAWING RULES — follow each one exactly:\n1. Folds radiate from the contact points (shoulders, elbows, waist) and point along the pull; no random wrinkles in the middle of flat areas.\n2. Loose fabric hangs down in U-shaped drapes below the contact points; sleeves and skirt hems hang, they do not float.\n3. Line weight: the outer silhouette line is about twice as thick as the interior lines.\nBefore finishing, check rules 1-3 one by one, then check the character's fixed features listed above.\nAll characters are adult women in their twenties, adult proportions of about 7 heads tall.\nNo nudity, no underwear, no see-through clothing, no emphasis on specific body parts.\nNo school uniforms or school clothing; skirts at knee length or longer.\nNot resembling any real person or famous character; no text, numbers or logos in the image."
+  }
+ },
+ "judging": {},
+ "note": "규칙 속 숫자는 예시값입니다."
+}

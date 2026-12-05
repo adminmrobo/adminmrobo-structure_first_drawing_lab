@@ -22,7 +22,7 @@ def data_for(s, old=None):
                 d[k] = old[k]
     return d
 
-if __name__ == "__main__":
+if __name__ == "__main__" and "--all-only" not in sys.argv:
     only = sys.argv[1:]
     for s in SERIES:
         if only and s["sid"] not in only:
@@ -45,7 +45,8 @@ if __name__ == "__main__":
 def build_all():
     R = os.path.join(W, "adminmrobo-structure_first_drawing_lab")
     ser = [json.load(open(os.path.join(W, s["repo"], "build", "runway_series.json"), encoding="utf-8")) for s in SERIES]
-    data = dict(version="1.0", date="2026-12-05", baseline=BASELINE, chars={k: list(v) for k, v in CHARS.items()}, series=ser)
+    from judging_lessons import LESSONS
+    data = dict(version="1.1", date="2026-12-05", baseline=BASELINE, chars={k: list(v) for k, v in CHARS.items()}, series=ser, lessons=LESSONS)
     json.dump(data, open(os.path.join(R, "build", "runway_all_data.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     shutil.copy(os.path.join(HERE, "runway_all.py"), os.path.join(R, "build", "runway_all.py"))
     r = subprocess.run([sys.executable, "build/runway_all.py"], cwd=R, capture_output=True, text=True)

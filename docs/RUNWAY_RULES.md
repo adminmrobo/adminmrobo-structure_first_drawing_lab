@@ -1,4 +1,4 @@
-# 런웨이 — AI에게 건네는 드로잉 규칙 v1.0
+# 런웨이 — AI에게 건네는 드로잉 규칙 v1.1
 
 > 구조 먼저 보는 캐릭터 그리기 연구실 · 1관 마지막 장. 페이지: https://adminmrobo.github.io/adminmrobo-structure_first_drawing_lab/runway.html
 
@@ -27,7 +27,7 @@
    1세트: `About 7 heads tall.`  
    2세트: `Exactly about 7 head-lengths tall, knees at 5.25 heads from the top of the head; do not enlarge the head.`
 
-### 최종 프롬프트 (심사 대기 · 보강판 후보)
+### 최종 프롬프트 (2세트)
 
 ```
 Illustration, vertical 2:3.
@@ -61,7 +61,7 @@ Not resembling any real person or famous character; no text, numbers or logos in
    1세트: `Black clothing still shows its form.`  
    2세트: `Black clothing keeps visible form: dark gray lit planes, deeper core shadow, and a thin cool rim light along the shadow edge.`
 
-### 최종 프롬프트 (심사 대기 · 보강판 후보)
+### 최종 프롬프트 (2세트)
 
 ```
 Illustration, vertical 2:3.
@@ -95,7 +95,7 @@ Not resembling any real person or famous character; no text, numbers or logos in
    1세트: `Outer contour thicker, inner lines thinner.`  
    2세트: `Line weight: the outer silhouette line is about twice as thick as the interior lines.`
 
-### 최종 프롬프트 (심사 대기 · 보강판 후보)
+### 최종 프롬프트 (2세트)
 
 ```
 Illustration, vertical 2:3.

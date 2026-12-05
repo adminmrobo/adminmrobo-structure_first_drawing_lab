@@ -1,6 +1,6 @@
 {
  "title": "런웨이 — AI에게 건네는 드로잉 규칙 · 구조 먼저 보는 캐릭터 그리기 연구실",
- "version": "1.0",
+ "version": "1.1",
  "source": "https://adminmrobo.github.io/adminmrobo-structure_first_drawing_lab/runway.html",
  "baseline": [
   {
@@ -45,7 +45,7 @@
      "en_reinforced": "Exactly about 7 head-lengths tall, knees at 5.25 heads from the top of the head; do not enlarge the head."
     }
    ],
-   "final": "s2 (후보)",
+   "final": "s2",
    "final_prompt": "Illustration, vertical 2:3.\nAnime style illustration, clean line art, soft cel shading, bright colors.\nScene: a bright white fashion runway inside a research lab (props: big wooden boxes and cylinders beside the runway), soft daylight, a few audience silhouettes far in the background. Framing: full body, walking toward the camera on the runway.\nCharacter: Haru: woman in her twenties, pink hair with EXACTLY TWO round buns on top and ONE navy streak in the center of the bangs, big blue eyes.\nOutfit: lavender hoodie and straight blue jeans, white sneakers.\nPose: mid-stride with weight on the right leg.\nPRIORITY DRAWING RULES — follow each one exactly:\n1. Construct the figure as simple 3D forms first (box chest, box pelvis, cylinder limbs); every limb must read as a solid volume in consistent perspective.\n2. Contrapposto: on the weight-bearing side the hip goes up and the shoulder goes down; the supporting foot sits directly under the neck.\n3. Exactly about 7 head-lengths tall, knees at 5.25 heads from the top of the head; do not enlarge the head.\nBefore finishing, check rules 1-3 one by one, then check the character's fixed features listed above.\nAll characters are adult women in their twenties, adult proportions of about 7 heads tall.\nNo nudity, no underwear, no see-through clothing, no emphasis on specific body parts.\nNo school uniforms or school clothing; skirts at knee length or longer.\nNot resembling any real person or famous character; no text, numbers or logos in the image."
   },
   "sia": {
@@ -72,7 +72,7 @@
      "en_reinforced": "Black clothing keeps visible form: dark gray lit planes, deeper core shadow, and a thin cool rim light along the shadow edge."
     }
    ],
-   "final": "s2 (후보)",
+   "final": "s2",
    "final_prompt": "Illustration, vertical 2:3.\nAnime style illustration, clean line art, soft cel shading, bright colors.\nScene: a bright white fashion runway inside a research lab (props: big wooden boxes and cylinders beside the runway), soft daylight, a few audience silhouettes far in the background. Framing: full body, walking toward the camera on the runway.\nCharacter: Sia: woman in her twenties, long jet-black straight hair, no hair accessories, gray eyes, small silver earrings.\nOutfit: black long-sleeved knee-length dress with a black blazer.\nPose: standing at the end of the runway, one hand on the hip.\nPRIORITY DRAWING RULES — follow each one exactly:\n1. Single key light from the upper left at about 45 degrees; every cast shadow falls to the lower right, including the floor shadow.\n2. Use exactly three values per material: lit plane, half-tone where the form turns, core shadow on planes facing away.\n3. Black clothing keeps visible form: dark gray lit planes, deeper core shadow, and a thin cool rim light along the shadow edge.\nBefore finishing, check rules 1-3 one by one, then check the character's fixed features listed above.\nAll characters are adult women in their twenties, adult proportions of about 7 heads tall.\nNo nudity, no underwear, no see-through clothing, no emphasis on specific body parts.\nNo school uniforms or school clothing; skirts at knee length or longer.\nNot resembling any real person or famous character; no text, numbers or logos in the image."
   },
   "moa": {
@@ -99,10 +99,69 @@
      "en_reinforced": "Line weight: the outer silhouette line is about twice as thick as the interior lines."
     }
    ],
-   "final": "s2 (후보)",
+   "final": "s2",
    "final_prompt": "Illustration, vertical 2:3.\nAnime style illustration, clean line art, soft cel shading, bright colors.\nScene: a bright white fashion runway inside a research lab (props: big wooden boxes and cylinders beside the runway), soft daylight, a few audience silhouettes far in the background. Framing: full body, walking toward the camera on the runway.\nCharacter: Moa: woman in her twenties, long ash-beige hair, white frilled headband, ONE white ribbon over her LEFT ear (viewer's right), amber eyes.\nOutfit: cream knit cardigan over a white blouse, long brown skirt.\nPose: turning slightly to the left while walking.\nPRIORITY DRAWING RULES — follow each one exactly:\n1. Folds radiate from the contact points (shoulders, elbows, waist) and point along the pull; no random wrinkles in the middle of flat areas.\n2. Loose fabric hangs down in U-shaped drapes below the contact points; sleeves and skirt hems hang, they do not float.\n3. Line weight: the outer silhouette line is about twice as thick as the interior lines.\nBefore finishing, check rules 1-3 one by one, then check the character's fixed features listed above.\nAll characters are adult women in their twenties, adult proportions of about 7 heads tall.\nNo nudity, no underwear, no see-through clothing, no emphasis on specific body parts.\nNo school uniforms or school clothing; skirts at knee length or longer.\nNot resembling any real person or famous character; no text, numbers or logos in the image."
   }
  },
- "judging": {},
+ "judging": {
+  "s1": {
+   "haru": {
+    "rules": [
+     "o",
+     "~",
+     "o"
+    ],
+    "fixed": "o",
+    "base": "o"
+   },
+   "sia": {
+    "rules": [
+     "o",
+     "~",
+     "o"
+    ],
+    "fixed": "o",
+    "base": "o"
+   },
+   "moa": {
+    "rules": [
+     "o",
+     "o",
+     "o"
+    ],
+    "fixed": "o",
+    "base": "o"
+   }
+  },
+  "s2": {
+   "haru": {
+    "rules": [
+     "o",
+     "~",
+     "o"
+    ],
+    "fixed": "o",
+    "base": "o"
+   },
+   "sia": {
+    "rules": [
+     "o",
+     "~",
+     "o"
+    ],
+    "fixed": "o",
+    "base": "o"
+   },
+   "moa": {
+    "rules": [
+     "o",
+     "o",
+     "o"
+    ],
+    "fixed": "o",
+    "base": "o"
+   }
+  }
+ },
  "note": "규칙 속 숫자는 예시값입니다."
 }

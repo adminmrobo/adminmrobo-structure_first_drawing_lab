@@ -52,10 +52,13 @@ def main():
             v = x.get("rules", []) + [x.get("fixed"), x.get("base")]
             tot[st][0] += sum(MARK.get(a, 0) for a in v)
             tot[st][1] += 2 * len(v)
-        res = (f"<p>심사를 마친 {done}편 기준 — 1세트 {tot['s1'][0]}/{tot['s1'][1]}점, 2세트 {tot['s2'][0]}/{tot['s2'][1]}점.</p>")
+        res = (f"<p>심사를 마친 {done}편 기준 — 1세트(규칙 그대로) {tot['s1'][0]}/{tot['s1'][1]}점, 2세트(보강판) {tot['s2'][0]}/{tot['s2'][1]}점. "
+               f"모델 39명 가운데 1세트가 이긴 경우는 {sum(1 for s in S for m in MODELS if (s.get('final') or {}).get(m) == 's1')}번입니다.</p>")
     else:
         res = "<p class='muted'>각 편의 심사가 끝나면 여기에 편별 결과와 AI가 자주 놓친 줄을 모읍니다. 지금은 13편 모두 그림을 기다리는 중입니다.</p>"
 
+    L = A.get("lessons") or []
+    lessons = ("<h3>13편에서 되풀이된 것</h3><ol>" + "".join(f"<li><b>{E(a)}</b> — {E(b)}</li>" for a, b in L) + "</ol>") if L else ""
     trs = []
     for s in S:
         cells = []
@@ -103,7 +106,7 @@ footer{{border-top:1px solid var(--rule);padding:24px 0 40px;font-size:14px;colo
 <section id="all"><div class="wrap"><h2>13편의 규칙 카드</h2><p>편 이름을 누르면 그 편의 런웨이(1·2세트 그림, 심사표, 최종 프롬프트)로 갑니다.</p>
 <div class="tbl"><table><thead><tr><th>편</th><th class="haru">하루 · 형태</th><th class="sia">시아 · 표현</th><th class="moa">모아 · 마감</th></tr></thead><tbody>{''.join(trs)}</tbody></table></div>
 <p>내려받기: <a href="docs/runway_all.json" download>runway_all.json</a> (13편 규칙·영어 문장·보강판 포함)</p></div></section>
-<section id="result"><div class="wrap"><h2>심사 모음 — AI는 어떤 줄을 놓쳤나</h2>{res}
+<section id="result"><div class="wrap"><h2>심사 모음 — AI는 어떤 줄을 놓쳤나</h2>{res}{lessons}
 <p>규칙은 출발점이지 정답이 아닙니다. 이 이야기는 2관 「AI로 그리는 캐릭터」에서 이어집니다.</p></div></section>
 <footer><div class="wrap"><p>각 편의 원리 출처는 그 편의 목차 '원리와 출처'에 있습니다. 규칙 속 숫자는 모두 예시값입니다. 등장인물은 모두 성인이며, 캐릭터 이름·설정·그림은 저작권자 안상선의 허락 없이 사용할 수 없습니다.</p>
 <p>글 · 안상선 ((주)M-Robo 대표) · {A['date']} · v{A['version']}</p></div></footer></body></html>"""

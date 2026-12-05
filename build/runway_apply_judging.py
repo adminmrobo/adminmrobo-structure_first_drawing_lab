@@ -1,7 +1,7 @@
 import json, os, sys, subprocess
 sys.path.insert(0, os.path.dirname(__file__))
-from judging import J
-from series import SERIES
+from runway_judging import J
+from runway_series_all import SERIES
 W = "/home/claude/w"
 V = {"o": 2, "~": 1, "x": 0}
 summary = []

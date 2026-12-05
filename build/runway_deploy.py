@@ -2,8 +2,8 @@
 """13개 저장소에 runway 장을 넣는다: build/runway.py, build/runway_series.json, 작화선생 얼굴, 참고 그림, 빌드."""
 import json, os, shutil, subprocess, sys
 sys.path.insert(0, os.path.dirname(__file__))
-from series import SERIES, BASELINE, CHARS, ROLE
-from extra import STAGE_EN, OUTFIT_KO
+from runway_series_all import SERIES, BASELINE, CHARS, ROLE
+from runway_extra import STAGE_EN, OUTFIT_KO
 
 W = "/home/claude/w"
 HERE = os.path.dirname(os.path.abspath(__file__))

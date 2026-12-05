@@ -1,12 +1,12 @@
 import json, os, sys, importlib.util, shutil, subprocess
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from series import SERIES
+from runway_series_all import SERIES
 W = "/home/claude/w"
 HERE = os.path.dirname(os.path.abspath(__file__))
-langs = [l for l in ("en", "zh", "ja", "ru", "uz", "vi") if os.path.exists(f"{HERE}/tr/{l}.py")]
+langs = [l for l in ("en", "zh", "ja", "ru", "uz", "vi") if os.path.exists(f"{HERE}/runway_tr/{l}.py")]
 TR = {}
 for l in langs:
-    sp = importlib.util.spec_from_file_location(l, f"{HERE}/tr/{l}.py"); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); TR[l] = m.TR
+    sp = importlib.util.spec_from_file_location(l, f"{HERE}/runway_tr/{l}.py"); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); TR[l] = m.TR
 for s in SERIES:
     out = {}
     for l in langs:

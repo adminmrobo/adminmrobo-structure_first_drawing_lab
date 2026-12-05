@@ -1,0 +1,308 @@
+{
+ "en": {
+  "short": "Structure-First Character Drawing Lab",
+  "theme": "structure → light → folds",
+  "stage": "a runway lined with boxes and cylinders",
+  "parts": [
+   "Part 1 Structure",
+   "Part 2 Light",
+   "Part 3 Folds"
+  ],
+  "rules": {
+   "haru": [
+    "Build the body from boxes and cylinders first, then put the lines on top.",
+    "The chest box and the pelvis box tilt in opposite directions.",
+    "About 7 heads tall; knees 5.25 heads down from the top of the head."
+   ],
+   "sia": [
+    "Set one light source, at the upper left.",
+    "Planes facing the light are bright, planes turning away are dark — split into three values.",
+    "Keep a rim light so even black clothing shows its form."
+   ],
+   "moa": [
+    "Folds start at contact points and run in the direction of the pull.",
+    "Extra fabric sags downward with gravity.",
+    "Thick outer contour, thin inner lines."
+   ]
+  },
+  "weak": [
+   "wrote the weight-bearing foot and tilted pelvis as numbers and results",
+   "tied the shadow direction into one line, including the floor shadow",
+   "named the contact points where folds start"
+  ],
+  "outfit": {
+   "haru": "lavender hoodie and jeans",
+   "sia": "black dress and blazer",
+   "moa": "cream knit cardigan and long brown skirt"
+  },
+  "comments": {
+   "x1": "All three kept their fixed features exactly — Haru's two buns and navy streak, and Moa's ribbon on the left.",
+   "x2": "The chest and pelvis tilting in opposite directions (rule 2) is buried in the walking pose in both sets.",
+   "x3": "Both sets look natural. But Set 2 is almost the same picture as Set 1.",
+   "teacher": "Rewriting a rule the AI already follows does not change the picture. The one miss is contrapposto — it only shows in a standing pose, not a walking one."
+  },
+  "actual": {
+   "s1_haru": "Walks in a lavender hoodie and jeans. The pelvis and shoulders tilting opposite ways is not clear",
+   "s1_sia": "Black dress and blazer. Shadows fall to the lower right, but the value steps are smoothed out",
+   "s1_moa": "Cardigan and long skirt. Skirt folds start at the waist and sag down",
+   "s2_haru": "Almost the same walk as Set 1. The hip rising on the weight leg is still weak",
+   "s2_sia": "Hand on hip. Almost no difference in shading from Set 1",
+   "s2_moa": "Almost the same as Set 1. Skirt folds sag in U shapes"
+  }
+ },
+ "zh": {
+  "short": "先看结构的角色绘制实验室",
+  "theme": "结构 → 光 → 褶皱",
+  "stage": "摆着方块和圆柱的T台",
+  "parts": [
+   "第1部 结构",
+   "第2部 光",
+   "第3部 褶皱"
+  ],
+  "rules": {
+   "haru": [
+    "先用方块和圆柱搭出身体，再在上面加线。",
+    "胸腔方块和骨盆方块朝相反方向倾斜。",
+    "身高约7头身，膝盖在头顶往下5.25个头处。"
+   ],
+   "sia": [
+    "光源只定一个：左上方。",
+    "面朝光就亮，转开就暗 — 分成三个明度。",
+    "留出反光，让黑色衣服也看得出体积。"
+   ],
+   "moa": [
+    "褶皱从接触点开始，沿拉扯方向延伸。",
+    "多余的布料受重力向下垂。",
+    "外轮廓粗，内部线细。"
+   ]
+  },
+  "weak": [
+   "把承重的脚和倾斜的骨盆写成数字和结果",
+   "把阴影方向连同地面阴影写成一句",
+   "写出褶皱起始的接触点名称"
+  ],
+  "outfit": {
+   "haru": "淡紫色连帽衫和牛仔裤",
+   "sia": "黑色连衣裙和西装外套",
+   "moa": "奶油色针织开衫和棕色长裙"
+  },
+  "comments": {
+   "x1": "三人的固定特征都很准确 — Haru的两个发髻和藏青挑染、Moa左侧的蝴蝶结都对。",
+   "x2": "胸腔和骨盆反向倾斜（规则2）在两组里都被走路姿势掩盖，看不太出来。",
+   "x3": "两组都很自然。只是第2组和第1组几乎是同一张图。",
+   "teacher": "AI本来就会遵守的规则，改写了图也不会变。漏掉的只有对立式平衡 — 要换成站姿而不是走姿才看得出来。"
+  },
+  "actual": {
+   "s1_haru": "穿淡紫连帽衫和牛仔裤走路。骨盆和肩膀反向倾斜不明显",
+   "s1_sia": "黑裙配西装外套。阴影落在右下，但明度层次被抹平了",
+   "s1_moa": "开衫配长裙。裙褶从腰部开始向下垂",
+   "s2_haru": "和第1组几乎一样的走姿。承重腿一侧的胯部抬高依然很弱",
+   "s2_sia": "手叉腰的姿势。明暗和第1组几乎没差别",
+   "s2_moa": "和第1组几乎一样。裙褶呈U形下垂"
+  }
+ },
+ "ja": {
+  "short": "構造から描くキャラクター描画研究室",
+  "theme": "構造 → 光 → しわ",
+  "stage": "箱と円柱が並ぶランウェイ",
+  "parts": [
+   "第1部 構造",
+   "第2部 光",
+   "第3部 しわ"
+  ],
+  "rules": {
+   "haru": [
+    "体を箱と円柱でまず組み、その上に線を乗せる。",
+    "胸の箱と骨盤の箱は互いに逆へ傾く。",
+    "身長は約7頭身、ひざは頭頂から5.25頭分。"
+   ],
+   "sia": [
+    "光源は左上に一つと決める。",
+    "面が光を向けば明るく、背を向ければ暗い — 3段階に分ける。",
+    "黒い服にも立体が見えるよう反射光を残す。"
+   ],
+   "moa": [
+    "しわは接点から始まり、引っぱる方向へ伸びる。",
+    "余った布は重力で下に垂れる。",
+    "外側の輪郭は太く、内側の線は細く。"
+   ]
+  },
+  "weak": [
+   "重心の足と傾いた骨盤を数字と結果で書いた",
+   "影の向きを床の影まで一文にまとめた",
+   "しわが始まる接点の名前を書いた"
+  ],
+  "outfit": {
+   "haru": "ラベンダーのパーカーとジーンズ",
+   "sia": "黒いワンピースとブレザー",
+   "moa": "クリーム色のニットカーディガンと茶色のロングスカート"
+  },
+  "comments": {
+   "x1": "3人とも固定値が正確です。ハルのお団子2つと紺のメッシュ、モアの左のリボンまで合っています。",
+   "x2": "胸と骨盤が逆に傾く姿勢（ルール2）は、両セットとも歩くポーズに埋もれてよく見えません。",
+   "x3": "両セットとも自然です。ただ第2セットも第1セットとほぼ同じ絵です。",
+   "teacher": "もう守れているルールは書き直しても絵が変わりません。見落としはコントラポストひとつ — 歩くポーズではなく立ちポーズにしないと見えません。"
+  },
+  "actual": {
+   "s1_haru": "ラベンダーのパーカーとジーンズで歩く。骨盤と肩が逆に傾く様子ははっきりしない",
+   "s1_sia": "黒いワンピースにブレザー。影は右下に落ちるが、明暗の段階はなめらかにつぶれた",
+   "s1_moa": "カーディガンとロングスカート。スカートのしわが腰から始まって下に垂れる",
+   "s2_haru": "第1セットとほぼ同じ歩き。重心側の腰が上がる様子はまだ弱い",
+   "s2_sia": "腰に手を当てたポーズ。明暗は第1セットとほとんど差がない",
+   "s2_moa": "第1セットとほぼ同じ。スカートのしわがU字に垂れる"
+  }
+ },
+ "ru": {
+  "short": "Лаборатория: рисование персонажа с опорой на структуру",
+  "theme": "структура → свет → складки",
+  "stage": "подиум с коробками и цилиндрами",
+  "parts": [
+   "Часть 1 Структура",
+   "Часть 2 Свет",
+   "Часть 3 Складки"
+  ],
+  "rules": {
+   "haru": [
+    "Сначала собрать тело из коробок и цилиндров, потом наложить линии.",
+    "Коробка груди и коробка таза наклоняются в разные стороны.",
+    "Рост около 7 голов, колени на 5,25 головы от макушки."
+   ],
+   "sia": [
+    "Источник света один — слева сверху.",
+    "Плоскости к свету светлые, от света тёмные — три ступени тона.",
+    "Оставить рефлекс, чтобы и чёрная одежда была объёмной."
+   ],
+   "moa": [
+    "Складки начинаются в точках опоры и идут по направлению натяжения.",
+    "Лишняя ткань провисает вниз под тяжестью.",
+    "Внешний контур толще, внутренние линии тоньше."
+   ]
+  },
+  "weak": [
+   "опорная нога и наклон таза записаны числами и результатом",
+   "направление тени вместе с тенью на полу сведено в одну строку",
+   "названы точки опоры, где начинаются складки"
+  ],
+  "outfit": {
+   "haru": "лавандовое худи и джинсы",
+   "sia": "чёрное платье и блейзер",
+   "moa": "кремовый вязаный кардиган и длинная коричневая юбка"
+  },
+  "comments": {
+   "x1": "У всех трёх постоянные черты точные — два пучка и синяя прядь Хару, бант Моа слева.",
+   "x2": "Наклон груди и таза в разные стороны (правило 2) в обоих наборах теряется в позе ходьбы.",
+   "x3": "Оба набора естественны. Но набор 2 почти тот же рисунок, что и набор 1.",
+   "teacher": "Если ИИ уже выполняет правило, переписывание не меняет рисунок. Пропущен только контрапост — его видно в позе стоя, а не в ходьбе."
+  },
+  "actual": {
+   "s1_haru": "Идёт в лавандовом худи и джинсах. Встречный наклон таза и плеч неясен",
+   "s1_sia": "Чёрное платье и блейзер. Тени падают вправо вниз, но ступени тона сглажены",
+   "s1_moa": "Кардиган и длинная юбка. Складки юбки идут от талии и провисают",
+   "s2_haru": "Почти та же походка. Подъём бедра со стороны опорной ноги по-прежнему слаб",
+   "s2_sia": "Рука на бедре. По светотени почти нет разницы с набором 1",
+   "s2_moa": "Почти как набор 1. Складки юбки провисают дугой"
+  }
+ },
+ "uz": {
+  "short": "Tuzilma avval ko‘riladigan personaj chizish laboratoriyasi",
+  "theme": "tuzilma → yorug‘lik → burmalar",
+  "stage": "qutilar va silindrlar qo‘yilgan podium",
+  "parts": [
+   "1-qism Tuzilma",
+   "2-qism Yorug‘lik",
+   "3-qism Burmalar"
+  ],
+  "rules": {
+   "haru": [
+    "Avval tanani quti va silindrlardan quring, keyin ustiga chiziq qo‘ying.",
+    "Ko‘krak qutisi va tos qutisi qarama-qarshi tomonga egiladi.",
+    "Bo‘y taxminan 7 bosh, tizza tepadan 5,25 bosh pastda."
+   ],
+   "sia": [
+    "Yorug‘lik manbai bitta — chap yuqorida.",
+    "Yorug‘likka qaragan yuza yorug‘, burilgani qorong‘i — uch pog‘onaga bo‘ling.",
+    "Qora kiyimda ham hajm ko‘rinishi uchun aks yorug‘likni qoldiring."
+   ],
+   "moa": [
+    "Burmalar tayanch nuqtalaridan boshlanib, tortilish yo‘nalishida cho‘ziladi.",
+    "Ortiqcha mato og‘irlikdan pastga osiladi.",
+    "Tashqi kontur qalin, ichki chiziqlar ingichka."
+   ]
+  },
+  "weak": [
+   "tayanch oyoq va egilgan tosni raqam va natija bilan yozdik",
+   "soya yo‘nalishini poldagi soya bilan birga bitta qatorga jamladik",
+   "burmalar boshlanadigan tayanch nuqtalarini nomladik"
+  ],
+  "outfit": {
+   "haru": "lavanda rang xudi va jinsi",
+   "sia": "qora ko‘ylak va blazer",
+   "moa": "krem rang to‘qilgan kardigan va uzun jigarrang yubka"
+  },
+  "comments": {
+   "x1": "Uchalasining o‘zgarmas belgilari aniq — Haruning ikki tugunchasi va to‘q ko‘k tolasi, Moaning chapdagi lentasi ham to‘g‘ri.",
+   "x2": "Ko‘krak va tosning qarama-qarshi egilishi (2-qoida) ikkala to‘plamda ham yurish pozasida ko‘rinmay qoldi.",
+   "x3": "Ikkala to‘plam ham tabiiy. Faqat 2-to‘plam 1-to‘plam bilan deyarli bir xil rasm.",
+   "teacher": "AI allaqachon bajaradigan qoidani qayta yozsangiz ham rasm o‘zgarmaydi. O‘tkazib yuborilgani faqat kontrapost — u yurishda emas, tik turgan pozada ko‘rinadi."
+  },
+  "actual": {
+   "s1_haru": "Lavanda xudi va jinsida yuradi. Tos va yelkaning qarama-qarshi egilishi aniq emas",
+   "s1_sia": "Qora ko‘ylak va blazer. Soya o‘ng pastga tushadi, lekin ton pog‘onalari silliqlashib ketgan",
+   "s1_moa": "Kardigan va uzun yubka. Yubka burmalari beldan boshlanib pastga osiladi",
+   "s2_haru": "1-to‘plam bilan deyarli bir xil yurish. Tayanch oyoq tomonda son ko‘tarilishi hamon zaif",
+   "s2_sia": "Qo‘l belda. Yorug‘-soyada 1-to‘plamdan deyarli farq yo‘q",
+   "s2_moa": "1-to‘plam bilan deyarli bir xil. Yubka burmalari U shaklida osiladi"
+  }
+ },
+ "vi": {
+  "short": "Xưởng vẽ nhân vật từ cấu trúc",
+  "theme": "cấu trúc → ánh sáng → nếp gấp",
+  "stage": "sàn diễn bày hộp và khối trụ",
+  "parts": [
+   "Phần 1 Cấu trúc",
+   "Phần 2 Ánh sáng",
+   "Phần 3 Nếp gấp"
+  ],
+  "rules": {
+   "haru": [
+    "Dựng cơ thể bằng khối hộp và khối trụ trước, rồi mới đặt nét lên trên.",
+    "Khối ngực và khối hông nghiêng ngược chiều nhau.",
+    "Cao khoảng 7 đầu, đầu gối cách đỉnh đầu 5,25 đầu."
+   ],
+   "sia": [
+    "Chỉ đặt một nguồn sáng, ở phía trên bên trái.",
+    "Mặt hướng về sáng thì sáng, quay đi thì tối — chia làm ba mức.",
+    "Giữ ánh phản quang để áo đen vẫn thấy khối."
+   ],
+   "moa": [
+    "Nếp gấp bắt đầu từ điểm tựa và chạy theo hướng kéo.",
+    "Vải thừa rủ xuống theo trọng lực.",
+    "Đường viền ngoài đậm, nét bên trong mảnh."
+   ]
+  },
+  "weak": [
+   "viết chân trụ và hông nghiêng bằng con số và kết quả",
+   "gom hướng bóng cùng bóng trên sàn vào một dòng",
+   "gọi tên các điểm tựa nơi nếp gấp bắt đầu"
+  ],
+  "outfit": {
+   "haru": "áo hoodie tím oải hương và quần jean",
+   "sia": "váy đen và áo blazer",
+   "moa": "áo cardigan len kem và váy dài nâu"
+  },
+  "comments": {
+   "x1": "Đặc điểm cố định của cả ba đều chính xác — hai búi tóc và lọn xanh navy của Haru, cả nơ bên trái của Moa.",
+   "x2": "Ngực và hông nghiêng ngược chiều (quy tắc 2) bị tư thế đi che mất ở cả hai bộ.",
+   "x3": "Cả hai bộ đều tự nhiên. Có điều bộ 2 gần như là cùng một bức với bộ 1.",
+   "teacher": "Quy tắc AI vốn đã làm theo thì viết lại cũng không đổi tranh. Chỉ sót tư thế contrapposto — phải đổi sang tư thế đứng chứ không phải đi mới thấy."
+  },
+  "actual": {
+   "s1_haru": "Bước đi trong hoodie tím và quần jean. Hông và vai nghiêng ngược chiều chưa rõ",
+   "s1_sia": "Váy đen và blazer. Bóng đổ về dưới bên phải nhưng các mức sáng tối bị làm mịn mất",
+   "s1_moa": "Cardigan và váy dài. Nếp váy bắt đầu từ eo và rủ xuống",
+   "s2_haru": "Dáng đi gần như bộ 1. Hông bên chân trụ nhô lên vẫn còn yếu",
+   "s2_sia": "Tay chống hông. Sáng tối gần như không khác bộ 1",
+   "s2_moa": "Gần như bộ 1. Nếp váy rủ hình chữ U"
+  }
+ }
+}

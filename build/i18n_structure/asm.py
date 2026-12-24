@@ -1,10 +1,10 @@
 """번역 조각 → 언어팩 번역 기록 → 언어판 HTML → 20편 저장소. python3 asm.py [언어…]"""
 import json,re,os,sys,glob,subprocess
 LS=[a for a in sys.argv[1:] if len(a)==2] or ['en','zh','ja','ru','uz','vi']
-os.chdir('/home/claude/w/tr'); import atoms; sys.argv=['x']; sys.path.insert(0,'langpack'); import langpack as P
+os.chdir('./work'); import atoms; sys.argv=['x']; sys.path.insert(0,'langpack'); import langpack as P
 U=atoms.units(); by={u['id']:u for u in U}
 S={}; [S.update({a:(k,i) for i,a in json.load(open(f't/src_{k}.json')).items()}) for k in range(1,9)]
-H=re.compile('[가-힣]'); HOME='/home/claude/'
+H=re.compile('[가-힣]'); HOME='./repos/'
 for L in LS:
     O={k:json.load(open(f't/out_{L}_{k}.json')) for k in range(1,9)}; T={}
     for u in U:
@@ -13,7 +13,7 @@ for L in LS:
     bad=P.absorb(L,T,set(by),by); print(L,'통과',len(by)-len(bad),'/',len(by))
     for k,v in list(bad.items())[:12]: print('  ',v,by[k]['t'][:90],'→',T.get(k,'')[:120])
 rep=[r for r in P.merge('all') if r[0] in LS]; print('번역 없음',sum(r[2] for r in rep),'남은 한글',sum(r[3] for r in rep),[r for r in rep if r[2] or r[3]][:6])
-WRAP=re.search(r'<style id="i18n-wrap">.*?</style>',open('/home/claude/drawing_lab_12/index.en.html').read(),re.S).group(0)
+WRAP=re.search(r'<style id="i18n-wrap">.*?</style>',open('./repos/drawing_lab_12/index.en.html').read(),re.S).group(0)
 FX='<style id="i18n-structure">nav.top .links a{flex:none!important;white-space:nowrap}@media(max-width:860px){.cat summary{grid-template-columns:1fr!important}.cat summary>*{min-width:0}.cat .bar{grid-row:auto!important}.rec{text-align:left!important}}</style>'
 rs=sorted({f.split('__')[0] for f in os.listdir('.') if '__s.html' in f}); FIRST='adminmrobo-structure_first_drawing_lab'
 def has(r,f): return os.path.exists(HOME+r+'/'+f)

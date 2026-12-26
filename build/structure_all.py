@@ -1,7 +1,9 @@
 # -*- coding: utf-8 -*-
-"""1관 20편의 구조 분해 결과를 한 장으로 묶는다. python3 build/structure_all.py → structure_all.html
+"""1관 각 편의 구조 분해 결과를 한 장으로 묶는다. python3 build/structure_all.py → structure_all.html + structure_all_summary.json
+python3 build/structure_all.py --summary → 요약(structure_all_summary.json)만. ahnboat.xyz 캐릭터 디자인 첫 화면의 안내가 이 요약을 읽는다.
+새 편을 더할 때: build/structure_all.json에 그 편의 그림을 넣고 다시 돌리면 편 수·쌍 수·결과가 모두 새로 세어진다.
 자료는 build/structure_all.json (120장의 갈래·판정·해설). 숫자는 모두 이 자료에서 센다."""
-import json, os, html
+import json, os, html, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); E = html.escape
 D = json.load(open(os.path.join(ROOT, "build", "structure_all.json"), encoding="utf-8"))
 C = [
@@ -19,6 +21,17 @@ C = [
 V = {"B": ("구조도를 넣은 쪽이 나음", "v-b"), "=": ("둘이 비슷함", "v-e"), "A": ("문장만 넣은 쪽이 나음", "v-a")}
 cnt = lambda X: {v: sum(i["v"] == v for i in X) for v in "B=A"}
 T = cnt(D); N = len(D)
+REPOS = list(dict.fromkeys(re.search(r"github\.io/([^/]+)/", i["url"]).group(1) for i in D)); K = len(REPOS)   # 담긴 편
+def summary():
+    """첫 화면 안내용 요약: 편 수·쌍 수·결과별 수와 예시 한 장씩(갈래가 겹치지 않게, 세로 그림만)"""
+    ex, used = {}, set()
+    for v in "B=A":
+        i = next((i for i in D if i["v"] == v and i["h"] == 300 and i["cat"] not in used), None)
+        if i: used.add(i["cat"]); ex[v] = {"img": f"assets/all/{i['key']}.webp", "name": i["name"], "url": i["url"]}
+    o = {"pairs": N, "volumes": K, "repos": REPOS, "result": T, "examples": ex}
+    json.dump(o, open(os.path.join(ROOT, "structure_all_summary.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1); print("요약:", K, "편", N, "쌍", T)
+summary()
+if "--summary" in sys.argv: sys.exit()
 TRAP = [
  ("try_frame", "구도를 한 줄로 적습니다", "상반신만 그린 구조도를 넣었는데 온몸이 나오고 다리까지 벌어졌습니다. ‘머리부터 허리까지, 온몸이 아님’이라고 적자 고쳐졌습니다."),
  ("try_glass", "구조도에 그린 것만 설명합니다", "설명에 ‘초록은 안경’이라고 적었더니, 안경을 그리지 않았는데도 인물이 안경을 썼습니다."),
@@ -69,7 +82,7 @@ H = f"""<!DOCTYPE html>
 <meta property="og:type" content="article"><meta property="og:title" content="구조도를 그릴까, 문장으로 충분할까"><meta property="og:description" content="{desc}"><meta property="og:image" content="{url}assets/og/og_index.jpg"><meta property="og:url" content="{url}structure_all.html"><meta name="twitter:card" content="summary_large_image"><meta name="author" content="안상선">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/lab.css"><style>{CSS}</style></head>
 <body><nav class="top"><div class="row"><a class="logo" href="index.html">구조 먼저 그리기 <i>· 통합 정리</i></a><div class="links"><a href="#ask">세 가지 질문</a><a href="#cats">갈래별 결과</a><a href="#trap">실패에서 배운 것</a><a href="#write">요청문 틀</a><a href="#all">그림 {N}쌍</a></div></div></nav>
-<header class="hero"><div class="wrap"><span class="kicker">1관 20편 통합 정리</span><h1>구조도를 그릴까,<br>문장으로 충분할까</h1><p class="lead">같은 요청을 한 번은 문장만으로, 한 번은 구조도까지 넣어 만들었습니다. 그렇게 만든 그림 {N}쌍의 답은 간단합니다. <b>자리는 구조도에, 느낌과 화풍은 문장에</b> 맡기면 됩니다.</p>
+<header class="hero"><div class="wrap"><span class="kicker">1관 {K}편 통합 정리</span><h1>구조도를 그릴까,<br>문장으로 충분할까</h1><p class="lead">같은 요청을 한 번은 문장만으로, 한 번은 구조도까지 넣어 만들었습니다. 그렇게 만든 그림 {N}쌍의 답은 간단합니다. <b>자리는 구조도에, 느낌과 화풍은 문장에</b> 맡기면 됩니다.</p>
 <div class="big">{"".join(f'<div class="{V[v][1]}"><b>{T[v]}쌍</b><span>{V[v][0]}</span></div>' for v in "B=A")}</div>
 <p class="byline">글 · 안상선 ((주)M-Robo 대표) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a> · 2026-12-25 · v1.0</p></div></header>
 <section id="ask"><div class="wrap"><h2>그리기 전에 세 가지만 묻습니다</h2><ol class="ask"><li><b>손가락으로 짚을 수 있나요?</b>“창틀은 여기, 손은 여기”처럼 자리를 짚어야 한다면 <strong>구조도</strong>를 그립니다.</li><li><b>부르는 이름이 있나요?</b>기쁨, 단발, 역광, 먹붓처럼 이름이 있으면 <strong>문장</strong>으로 충분합니다.</li><li><b>더 크게, 더 흐트러지게 하고 싶나요?</b>자유로움은 <strong>문장</strong>에 맡깁니다. 구조도를 쓴다면 선부터 더 비틀어 그립니다.</li></ol></div></section>
@@ -82,7 +95,7 @@ H = f"""<!DOCTYPE html>
 <div class="fl" role="group" aria-label="결과로 고르기"><button type="button" data-fv="all" aria-pressed="true">모든 결과</button>{"".join(f'<button type="button" data-fv="{V[v][1]}" aria-pressed="false">{V[v][0]}</button>' for v in "B=A")}</div>
 <div class="fl" role="group" aria-label="갈래로 고르기"><button type="button" data-fc="all" aria-pressed="true">모든 갈래</button>{"".join(f'<button type="button" data-fc="{c[0]}" aria-pressed="false">{E(c[1])}</button>' for c in C)}</div>
 <p class="muted" aria-live="polite">지금 보이는 그림: <b id="cnt">{N}</b>쌍</p><div class="gal">{"".join(card(i) for i in D)}</div><button type="button" class="go more" id="more">나머지 그림도 모두 보기</button></div></section>
-<section id="limit"><div class="wrap"><h2>이 결과를 읽을 때 조심할 점</h2><ul><li>요청문 하나에 그림을 한 번씩만 만들었습니다. 다시 만들면 결과가 달라질 수 있습니다.</li><li>그림 240장 가운데 50장은 요청문의 잘못을 고쳐 다시 만든 것입니다.</li><li>얼굴 편, 몸 부품 편, 옷장 편은 두 그림의 요청문 조건이 조금 다릅니다. 얼굴 편은 문장만 넣은 쪽에만 구도 문장이 들어 있습니다.</li><li>어느 쪽이 나은지는 그림을 나란히 놓고 구조도를 겹쳐 보며 정했습니다. 판정에는 AI의 도움을 받았고, 보는 사람에 따라 다를 수 있습니다.</li><li>갈래마다 그림의 수가 3쌍에서 18쌍으로 다릅니다. 비율보다 경향으로 보는 것이 좋습니다.</li><li>챗GPT의 그림 생성 기능으로 만들었습니다. 다른 도구에서는 다를 수 있습니다.</li></ul></div></section>
+<section id="limit"><div class="wrap"><h2>이 결과를 읽을 때 조심할 점</h2><ul><li>요청문 하나에 그림을 한 번씩만 만들었습니다. 다시 만들면 결과가 달라질 수 있습니다.</li><li>그림 {N * 2}장 가운데 50장은 요청문의 잘못을 고쳐 다시 만든 것입니다.</li><li>얼굴 편, 몸 부품 편, 옷장 편은 두 그림의 요청문 조건이 조금 다릅니다. 얼굴 편은 문장만 넣은 쪽에만 구도 문장이 들어 있습니다.</li><li>어느 쪽이 나은지는 그림을 나란히 놓고 구조도를 겹쳐 보며 정했습니다. 판정에는 AI의 도움을 받았고, 보는 사람에 따라 다를 수 있습니다.</li><li>갈래마다 그림의 수가 3쌍에서 18쌍으로 다릅니다. 비율보다 경향으로 보는 것이 좋습니다.</li><li>챗GPT의 그림 생성 기능으로 만들었습니다. 다른 도구에서는 다를 수 있습니다.</li></ul></div></section>
 <footer><div class="wrap"><p>등장인물은 모두 성인입니다. 캐릭터 이름·설정·그림은 저작권자 안상선의 허락 없이 사용할 수 없습니다.</p><p><a href="index.html">첫 편 목차</a> · <a href="runway_all.html">1관 통합 드로잉 규칙서</a> · <a href="https://adminmrobo.github.io/drawing_lab_18/poses.html">18편 포즈 구조도</a></p></div></footer>
 <script>{JS}</script></body></html>"""
 open(os.path.join(ROOT, "structure_all.html"), "w", encoding="utf-8").write(H); print(N, T, [(c[1], cnt([i for i in D if i["cat"] == c[0]])) for c in C])

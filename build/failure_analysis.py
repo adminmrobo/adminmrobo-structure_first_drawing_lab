@@ -33,7 +33,7 @@ F = [
      (505,350,"같은 자리, 같은 굵기","두 눈썹의 자리와 길이가 구조도의 빨간 선과 거의 겹칩니다. 자리를 따르면서 색까지 가져왔습니다."),
      (300,615,"짧아진 턱","구조도의 턱끝은 660인데 그림에서는 600쯤입니다. 입도 구조도보다 위에 있습니다.")],
   good_pts="먼 쪽 눈이 좁아지고 고개가 돌아간 정도는 구조도를 잘 따랐습니다. 눈동자의 파란색은 하루의 원래 색과 구조도의 색이 우연히 같아 문제가 드러나지 않습니다.",
-  a="(눈썹의 색을 적은 줄이 없음)", b="The guide colors only label the parts: eyebrows, eyes and hair keep the character's own natural colors."),
+  a="(눈썹의 색을 적은 줄이 없음)", b="The guide colors only label the parts: eyebrows, eyes and hair keep the character's own natural colors. (구조도의 눈썹도 빨강에서 분홍빛으로 바꾼다)"),
  dict(k="line", t="윤기가 하얀 머리띠가 됐다", kind="잘못 적은 말", src=("머리카락 편", W+"drawing_lab_02/structure.html#shine"), used=1, st="ok", good="문장만 넣은 그림",
   m=[(172,112,"끊기지 않는 하얀 띠","한쪽 끝에서 반대쪽 끝까지 거의 하얀색으로 이어집니다. 머리카락의 윤기는 보통 군데군데 끊기고 머리색이 비칩니다."),
      (440,135,"구조도보다 위","구조도의 띠는 가운데가 118~137인데 그림의 띠는 95~107쯤입니다. 자리도 굵기도 구조도와 같지 않습니다.")],

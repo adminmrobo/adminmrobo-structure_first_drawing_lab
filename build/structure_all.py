@@ -2,7 +2,7 @@
 """1관 각 편의 구조 분해 결과를 한 장으로 묶는다. python3 build/structure_all.py → structure_all.html + structure_all_summary.json
 python3 build/structure_all.py --summary → 요약(structure_all_summary.json)만. ahnboat.xyz 캐릭터 디자인 첫 화면의 안내가 이 요약을 읽는다.
 새 편을 더할 때: build/structure_all.json에 그 편의 그림을 넣고 다시 돌리면 편 수·쌍 수·결과가 모두 새로 세어진다.
-자료는 build/structure_all.json (120장의 갈래·판정·해설). 숫자는 모두 이 자료에서 센다."""
+자료는 build/structure_all.json (쌍마다 갈래·판정·해설). 숫자는 모두 이 자료에서 센다."""
 import json, os, html, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); E = html.escape
 D = json.load(open(os.path.join(ROOT, "build", "structure_all.json"), encoding="utf-8"))
@@ -13,7 +13,7 @@ C = [
  ("move", "움직임과 과장", "구조도를 먼저 비튼다", "몸을 지나는 흐름선은 구조도로 잘 옮겨집니다. 하지만 구조도는 원래 그림보다 더 크게 과장해 주지 않습니다.", "더 웃기거나 더 세게 만들고 싶으면 구조도의 선부터 더 크게 휘게 합니다."),
  ("cloth", "의상과 옷 주름", "자리는 구조도, 정도는 문장", "방패, 목도리, 망토의 자리는 구조도가 정확합니다. 프릴의 풍성함이나 주름의 세기는 문장이 더 잘 통합니다.", "겉선이 겹치면 앞치마나 다른 옷으로 읽힐 수 있으니 옷마다 선을 나눕니다."),
  ("hair", "머리 모양", "이름이 있으면 문장", "단발, 포니테일, 땋은 머리는 이름만 적어도 나옵니다. 번의 정확한 자리나 어깨에서 꺾이는 자리는 구조도가 필요합니다.", "흐트러진 머리는 문장에 맡깁니다. 구조도의 선이 가닥을 얌전하게 붙잡습니다."),
- ("pose", "자세와 팔다리", "보통은 문장으로 충분", "서기, 앉기, 걷기, 숙이기는 문장만으로도 비슷했습니다. 굳은 몸을 고치거나 발판의 높이를 맞출 때는 구조도가 나았습니다.", "좌우를 꼭 적습니다. ‘오른손, 화면 왼쪽’처럼 두 번 적으면 잘 지켜집니다."),
+ ("pose", "자세와 팔다리", "보통은 문장으로 충분", "서기, 앉기, 걷기, 숙이기는 문장만으로도 비슷했습니다. 굳은 몸을 고치거나 발판의 높이를 맞출 때, 두 사람이 맞붙어 싸울 때는 구조도가 나은 일이 많았습니다.", "좌우를 꼭 적습니다. ‘오른손, 화면 왼쪽’처럼 두 번 적으면 잘 지켜집니다."),
  ("light", "빛과 그림자", "문장으로 충분", "역광, 가장자리 빛, 창가의 빛은 이름이 분명해 AI가 잘 알아듣습니다.", "배경을 밝게 하라는 문장이 남아 있으면 어두운 장면과 부딪힙니다. 먼저 지웁니다."),
  ("expr", "표정", "문장으로 충분", "기쁨, 분노, 슬픔처럼 널리 알려진 표정은 문장만으로도 같은 세기로 나왔습니다. 눈동자를 점처럼 줄이거나 입을 비트는 일은 구조도가 나았습니다.", "눈썹, 눈, 입을 한 줄씩 나누어 적습니다."),
  ("style", "화풍", "문장으로 충분", "셀화, 펜 선, 먹붓은 모두 문장만으로 바뀌었습니다. 다만 세 쌍뿐이라 참고만 하는 것이 좋습니다.", "화풍 문장은 요청문의 마지막에 한 줄로 모아 적습니다."),
@@ -95,7 +95,13 @@ H = f"""<!DOCTYPE html>
 <div class="fl" role="group" aria-label="결과로 고르기"><button type="button" data-fv="all" aria-pressed="true">모든 결과</button>{"".join(f'<button type="button" data-fv="{V[v][1]}" aria-pressed="false">{V[v][0]}</button>' for v in "B=A")}</div>
 <div class="fl" role="group" aria-label="갈래로 고르기"><button type="button" data-fc="all" aria-pressed="true">모든 갈래</button>{"".join(f'<button type="button" data-fc="{c[0]}" aria-pressed="false">{E(c[1])}</button>' for c in C)}</div>
 <p class="muted" aria-live="polite">지금 보이는 그림: <b id="cnt">{N}</b>쌍</p><div class="gal">{"".join(card(i) for i in D)}</div><button type="button" class="go more" id="more">나머지 그림도 모두 보기</button></div></section>
-<section id="limit"><div class="wrap"><h2>이 결과를 읽을 때 조심할 점</h2><ul><li>요청문 하나에 그림을 한 번씩만 만들었습니다. 다시 만들면 결과가 달라질 수 있습니다.</li><li>그림 {N * 2}장 가운데 50장은 요청문의 잘못을 고쳐 다시 만든 것입니다.</li><li>얼굴 편, 몸 부품 편, 옷장 편은 두 그림의 요청문 조건이 조금 다릅니다. 얼굴 편은 문장만 넣은 쪽에만 구도 문장이 들어 있습니다.</li><li>어느 쪽이 나은지는 그림을 나란히 놓고 구조도를 겹쳐 보며 정했습니다. 판정에는 AI의 도움을 받았고, 보는 사람에 따라 다를 수 있습니다.</li><li>갈래마다 그림의 수가 3쌍에서 18쌍으로 다릅니다. 비율보다 경향으로 보는 것이 좋습니다.</li><li>챗GPT의 그림 생성 기능으로 만들었습니다. 다른 도구에서는 다를 수 있습니다.</li></ul></div></section>
+<section id="limit"><div class="wrap"><h2>이 결과를 읽을 때 조심할 점</h2><ul><li>요청문 하나에 그림을 한 번씩만 만들었습니다. 다시 만들면 결과가 달라질 수 있습니다.</li><li>그림 {N * 2}장 가운데 50장은 요청문의 잘못을 고쳐 다시 만든 것입니다.</li><li>얼굴 편, 몸 부품 편, 옷장 편은 두 그림의 요청문 조건이 조금 다릅니다. 얼굴 편은 문장만 넣은 쪽에만 구도 문장이 들어 있습니다.</li><li>어느 쪽이 나은지는 그림을 나란히 놓고 구조도를 겹쳐 보며 정했습니다. 판정에는 AI의 도움을 받았고, 보는 사람에 따라 다를 수 있습니다.</li><li>갈래마다 그림의 수가 {min(sum(cnt([i for i in D if i["cat"] == c[0]]).values()) for c in C)}쌍에서 {max(sum(cnt([i for i in D if i["cat"] == c[0]]).values()) for c in C)}쌍으로 다릅니다. 비율보다 경향으로 보는 것이 좋습니다.</li><li>챗GPT의 그림 생성 기능으로 만들었습니다. 다른 도구에서는 다를 수 있습니다.</li></ul></div></section>
 <footer><div class="wrap"><p>등장인물은 모두 성인입니다. 캐릭터 이름·설정·그림은 저작권자 안상선의 허락 없이 사용할 수 없습니다.</p><p><a href="index.html">첫 편 목차</a> · <a href="runway_all.html">1관 통합 드로잉 규칙서</a> · <a href="https://adminmrobo.github.io/drawing_lab_18/poses.html">18편 포즈 구조도</a></p></div></footer>
 <script>{JS}</script></body></html>"""
-open(os.path.join(ROOT, "structure_all.html"), "w", encoding="utf-8").write(H); print(N, T, [(c[1], cnt([i for i in D if i["cat"] == c[0]])) for c in C])
+OUT = os.path.join(ROOT, "structure_all.html")
+if os.path.exists(OUT):   # 언어 선택 메뉴와 그림 픽셀 보정 코드는 앞 파일의 것을 그대로 옮긴다
+    old = open(OUT, encoding="utf-8").read()
+    m = re.search(r"<!-- i18n:switcher -->.*?<!-- /i18n:switcher -->", old, re.S); g = re.search(r"<!-- px-fix v1 -->.*?</script>(<!-- /px-fix -->)?", old, re.S)
+    if m: H = H.replace('<meta charset="utf-8">', '<meta charset="utf-8">' + m.group(0), 1)
+    if g: H = H.replace("</head>", g.group(0) + "</head>", 1)
+open(OUT, "w", encoding="utf-8").write(H); print(N, T, [(c[1], cnt([i for i in D if i["cat"] == c[0]])) for c in C])

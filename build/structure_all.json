@@ -1318,5 +1318,71 @@
   "url": "https://adminmrobo.github.io/drawing_lab_fun_02/structure.html#ink",
   "h": 300,
   "txt": "물결치는 머리도 몇 번의 붓질과 빈자리로 줄었습니다. 거의 흰 부분은 68%로 원래 그림(67%)과 비슷합니다. 머리색이 밝은 인물이라 짙은 먹은 8%뿐이고, 원래 그림의 22%보다 가벼운 느낌입니다."
+ },
+ {
+  "key": "st19_kick",
+  "cat": "pose",
+  "v": "B",
+  "name": "옆차기",
+  "to": "하루가 차고 시아가 막기",
+  "short": "격투·전투 편",
+  "url": "https://adminmrobo.github.io/drawing_lab_19/structure.html#kick",
+  "h": 113,
+  "txt": "두 그림 모두 발이 시아의 팔에 닿아 찬 것으로 읽힙니다. 자세는 B가 구조도에 더 가깝습니다. 하루의 뒤로 내린 팔과 시아의 뻗은 뒷다리가 구조도와 거의 겹칩니다. A는 하루의 두 팔이 가슴 앞에 있고, 시아가 두 무릎을 벌려 낮게 버팁니다."
+ },
+ {
+  "key": "st19_punch",
+  "cat": "pose",
+  "v": "=",
+  "name": "실린 주먹",
+  "to": "작화선생이 치고 X2가 막기",
+  "short": "격투·전투 편",
+  "url": "https://adminmrobo.github.io/drawing_lab_19/structure.html#punch",
+  "h": 113,
+  "txt": "주먹이 닿은 자리, 앞무릎, 뒷다리가 두 그림에서 거의 같습니다. 작화선생으로 바꾸어도 닿는 곳이 지켜졌습니다. 널리 알려진 자세는 문장만으로도 충분했습니다."
+ },
+ {
+  "key": "st19_fold",
+  "cat": "pose",
+  "v": "A",
+  "name": "말리는 몸",
+  "to": "시아가 치고 X2가 접히기",
+  "short": "격투·전투 편",
+  "url": "https://adminmrobo.github.io/drawing_lab_19/structure.html#fold",
+  "h": 113,
+  "txt": "A의 등이 더 둥글게 말렸습니다. B는 구조도보다 등이 작게 굽었고, 옷 위에 구조도의 등선이 옅은 곡선으로 남았습니다. 두 그림 모두 주먹이 배까지 가지 못하고 늘어진 팔 앞에서 멈춘 것처럼 보입니다."
+ },
+ {
+  "key": "st19_throw",
+  "cat": "pose",
+  "v": "B",
+  "name": "메치기",
+  "to": "하루가 X2를 메치기",
+  "short": "격투·전투 편",
+  "url": "https://adminmrobo.github.io/drawing_lab_19/structure.html#throw",
+  "h": 113,
+  "txt": "B는 하루의 두 팔이 모두 보입니다. 한 팔은 X2의 다리를 받치고 다른 팔은 X2의 팔을 잡습니다. 대신 하루의 긴 머리가 사라져 짧은 머리처럼 보입니다. A는 한 팔이 긴 머리 뒤로 숨어 어디를 잡았는지 알 수 없습니다. 두 그림 모두 팔 색은 섞이지 않았습니다."
+ },
+ {
+  "key": "st19_staff",
+  "cat": "pose",
+  "v": "B",
+  "name": "봉 찌르기",
+  "to": "작화선생이 찌르고 하루가 막기",
+  "short": "격투·전투 편",
+  "url": "https://adminmrobo.github.io/drawing_lab_19/structure.html#staff",
+  "h": 113,
+  "txt": "B의 봉 끝은 위아래로 벌린 두 손바닥 사이를 가리킵니다. A는 두 손이 나란히 붙고 봉 끝이 손바닥보다 조금 아래에 있습니다. 봉은 두 그림 모두 거의 수평입니다. B의 하루 옷에는 구조도의 몸통 선이 옅게 남았습니다."
+ },
+ {
+  "key": "st19_near",
+  "cat": "cam",
+  "v": "B",
+  "name": "앞에 크게",
+  "to": "작화선생 앞, 시아 뒤",
+  "short": "격투·전투 편",
+  "url": "https://adminmrobo.github.io/drawing_lab_19/structure.html#near",
+  "h": 113,
+  "txt": "두 그림 모두 주먹이 뒷사람 키의 절반을 넘습니다. 크기 차이는 문장만으로도 잘 나왔습니다. 주먹의 자리와 시아의 크기는 B가 구조도에 더 가깝습니다. A는 시아가 더 크게 나와 두 사람의 거리가 조금 짧아 보입니다."
  }
 ]

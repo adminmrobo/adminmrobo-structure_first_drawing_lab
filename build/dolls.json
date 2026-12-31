@@ -52,7 +52,33 @@
     "w": 270,
     "h": 360
    }
-  ]
+  ],
+  "tr": {
+   "en": [
+    "The body is split into blocks like boxes and cylinders. The seven share almost the same blocks; only the proportions differ a little.",
+    "Press \"Front, side, back\" to see one body from three directions."
+   ],
+   "zh": [
+    "把身体分成方盒、圆柱般的体块。七人的体块几乎相同，只有比例略有差别。",
+    "点击“前·侧·后”，从三个方向看同一个身体。"
+   ],
+   "ja": [
+    "体を箱や円柱のようなかたまりに分けた姿です。七人のかたまりはほぼ同じで、比率だけが少しずつ違います。",
+    "「前・横・後ろ」を押して、一つの体を三方向から見てください。"
+   ],
+   "uz": [
+    "Tana quti va silindrga oʻxshash boʻlaklarga ajratilgan. Yettovida boʻlaklar deyarli bir xil, faqat nisbati biroz farq qiladi.",
+    "«Old, yon, orqa»ni bosib, bitta tanani uch tomondan koʻring."
+   ],
+   "ru": [
+    "Тело разбито на части вроде коробок и цилиндров. У всех семи они почти одинаковы, чуть различаются лишь пропорции.",
+    "Нажмите «Спереди, сбоку, сзади» и посмотрите на одно тело с трёх сторон."
+   ],
+   "vi": [
+    "Cơ thể được chia thành các khối như hộp và trụ. Khối của bảy người gần như giống nhau, chỉ tỉ lệ hơi khác.",
+    "Bấm \"Trước, bên, sau\" để xem một cơ thể từ ba hướng."
+   ]
+  }
  },
  "03_folds.html": {
   "see": "쪼그려 앉은 몸의 옷입니다. 붉은 곳은 옷이 몸에 닿아 주름이 시작될 수 있는 자리입니다.",
@@ -107,7 +133,33 @@
     "w": 270,
     "h": 360
    }
-  ]
+  ],
+  "tr": {
+   "en": [
+    "Clothes on a crouching body. Red marks where cloth touches the body and folds can start.",
+    "Change the pose to \"Standing at ease\" and see where the red areas move."
+   ],
+   "zh": [
+    "蹲姿身体上的衣服。红色是衣服贴身、可能产生褶皱的地方。",
+    "把姿势换成“放松站立”，看看红色区域移到哪里。"
+   ],
+   "ja": [
+    "しゃがんだ体の服です。赤い所は服が体に触れ、しわが始まりうる場所です。",
+    "ポーズを「楽に立つ」に変えて、赤い所がどこへ移るか見てください。"
+   ],
+   "uz": [
+    "Choʻkkalagan tanadagi kiyim. Qizil joylarda mato tanaga tegadi va burma boshlanishi mumkin.",
+    "Pozani «Erkin turish»ga oʻzgartirib, qizil joylar qayerga koʻchishini koʻring."
+   ],
+   "ru": [
+    "Одежда на сидящем на корточках теле. Красным отмечено, где ткань касается тела и могут начаться складки.",
+    "Смените позу на «Свободная стойка» и посмотрите, куда переместится красное."
+   ],
+   "vi": [
+    "Áo quần trên người ngồi xổm. Chỗ đỏ là nơi vải chạm người và nếp gấp có thể bắt đầu.",
+    "Đổi tư thế sang \"Đứng thoải mái\" và xem vùng đỏ chuyển đi đâu."
+   ]
+  }
  },
  "05_pixel_to_real.html": {
   "see": "걷는 자세의 인형입니다. 이런 그림을 자세 가이드로 AI에게 건넬 수 있습니다.",
@@ -162,6 +214,32 @@
     "w": 270,
     "h": 360
    }
-  ]
+  ],
+  "tr": {
+   "en": [
+    "A doll walking. An image like this can be given to an AI as a pose guide.",
+    "Save the doll image and draw the same pose several times, changing only the style words. The compositing set also has line and depth images."
+   ],
+   "zh": [
+    "行走姿势的人偶。这样的图可以作为姿势参考交给 AI。",
+    "保存人偶图，只改变画风词语，把同一姿势画几次。合成用图组里还有线稿和深度图。"
+   ],
+   "ja": [
+    "歩くポーズの人形です。こうした絵をポーズの手引きとしてAIに渡せます。",
+    "人形の絵を保存し、画風の言葉だけを変えて同じポーズを何度か描いてみてください。合成用の絵セットには線画と深度の絵もあります。"
+   ],
+   "uz": [
+    "Yurayotgan qoʻgʻirchoq. Bunday rasmni AIga poza namunasi sifatida berish mumkin.",
+    "Qoʻgʻirchoq rasmini saqlab, faqat uslub soʻzlarini oʻzgartirib bir pozani bir necha marta chizdiring. Kompozit toʻplamida chiziqli va chuqurlik rasmlari ham bor."
+   ],
+   "ru": [
+    "Кукла в движении шага. Такую картинку можно дать ИИ как образец позы.",
+    "Сохраните картинку куклы и нарисуйте ту же позу несколько раз, меняя только слова о стиле. В наборе для композитинга есть и линии, и карта глубины."
+   ],
+   "vi": [
+    "Búp bê đang đi. Có thể đưa hình như thế này cho AI làm mẫu tư thế.",
+    "Lưu ảnh búp bê rồi vẽ cùng tư thế nhiều lần, chỉ đổi từ chỉ phong cách. Bộ ảnh ghép còn có ảnh nét và ảnh chiều sâu."
+   ]
+  }
  }
 }

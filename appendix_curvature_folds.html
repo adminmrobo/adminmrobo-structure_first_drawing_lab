@@ -206,6 +206,7 @@ details.code code{background:var(--panel2);padding:1px 6px;border-radius:6px}
 .ab pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.55;max-height:260px;overflow:auto;margin:6px 0}
 </style>
 <style>/* guide lines */
+.gls .gw{position:relative;display:block}.gls .gw img{display:block;width:100%;height:auto}.gls .gw .gov{position:absolute;inset:0;height:100%}.gls.off .gov{display:none}.gls{grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))!important}.govr{background:var(--panel);border-left:4px solid #0b8f8a;border-radius:6px;padding:8px 12px}
 .gls{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:12px 0}.gls figure{margin:0;border:1px solid var(--rule);border-radius:14px;overflow:hidden;background:#fff}.gls figure>img{display:block;width:100%;height:auto}.gls figcaption{padding:8px 12px;font-size:15px;border-top:1px solid var(--rule)}.gls details{padding:0 12px 10px}.gls summary{cursor:pointer;min-height:40px;line-height:40px;font-weight:700;color:var(--info)}.gls pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:8px 10px;font-size:12.5px;line-height:1.5;max-height:220px;overflow:auto;margin:0 0 8px}
 .glk{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:8px 0}.glk i{display:inline-block;width:22px;height:5px;border-radius:3px;margin-right:6px;vertical-align:middle}.glk i.d{width:12px;height:12px;border-radius:50%}
 .ab .frame>img.gov{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:2;image-rendering:auto}.ab.off .gov{display:none}.ab figure.scene:not(.has-img) .gov{display:none}.govt{display:inline-flex;gap:8px;align-items:center;min-height:44px;font-weight:700}.govt input{width:20px;height:20px}
@@ -261,49 +262,49 @@ details.code code{background:var(--panel2);padding:1px 6px;border-radius:6px}
 </div>
 </div>
 <h3 style="margin-top:24px">옷 가까이 보기 — 가이드 선과 프롬프트</h3>
-<p>먼저 가이드 선만 따라 그려 보세요. 아래 프롬프트는 같은 부분을 AI로 그릴 때 씁니다. 지금은 가이드 선 그림이며, 완성 그림은 만들어지는 대로 넣습니다.</p>
+<p>그림을 먼저 보고, 가이드 선을 켜고 끄면서 주름이 어디서 시작해 어디로 가는지 확인해 보세요. 그림은 아래 프롬프트에 <a href="https://adminmrobo.github.io/drawing_lab_props/">소품 특집</a>의 옷 클로즈업을 한 장씩 참고로 붙여 GPT로 만들었습니다.</p>
 <div class="glk"><span><i class="" style="background:#0b8f8a"></i>몸의 둥근 모양</span><span><i class="" style="background:#b5179e"></i>남는 천·부드러운 주름</span><span><i class="" style="background:#d6302b"></i>모자라는 천의 당김 주름</span><span><i class="d" style="background:#d6302b"></i>주름이 시작되는 곳</span></div>
-<div class="gls"><figure><img src="assets/guide/gb_s1_1_moa_sleeve.svg" alt="모아 — 카디건 소매. 고리선만 있고 주름선은 없습니다." width="600" height="400" loading="lazy"><figcaption>모아 — 카디건 소매. 고리선만 있고 주름선은 없습니다.</figcaption><details><summary>프롬프트</summary><pre>Illustration, wide 3:2, close-up of clothing.
-Style: clean anime illustration with crisp line art, two-tone cel shading and a visible cloth texture, in the same art style as reference image 1. Reference image 2 is only for the design and colors of the clothes; do not copy its pixel style or its multi-view layout.
-Person: Moa, a young adult woman in her early twenties, long wavy ash-beige hair. Clothes exactly as in the reference images: camel knit cardigan with ribbed cuffs, white shirt with a red and navy plaid bow tie, white frilled apron, black skirt.
-Framing: one arm hanging straight down, from the middle of the upper arm to the ribbed cuff. This one area fills most of the picture. Her face is outside the frame.
+<label class="govt"><input type="checkbox" checked onchange="this.parentNode.nextElementSibling.classList.toggle('off',!this.checked)"> 가이드 선 보기</label><div class="gls"><figure><span class="gw"><img src="assets/img/gb_s1_1_moa_sleeve.webp" alt="모아 — 카디건 소매. 고리선만 있고 주름선은 없습니다." width="1200" height="800" loading="lazy"><img class="gov" src="assets/guide/gb_s1_1_moa_sleeve_on.svg" alt="" aria-hidden="true"></span><figcaption>모아 — 카디건 소매. 고리선만 있고 주름선은 없습니다.</figcaption><details><summary>프롬프트</summary><pre>Draw a new wide 3:2 close-up in the same art style as reference image 1: clean anime line art, two-tone cel shading and the same visible cloth texture.
+Reference image 1 shows the same woman's clothes close up. Use it for the art style, the fabric, the colors and the design of the clothes. Do not copy its framing.
+She wears a loose camel knit cardigan with ribbed cuffs over a white shirt and a white frilled apron.
+New framing: one arm hanging straight down, from the middle of the upper arm to the ribbed cuff. This area fills most of the picture. Her face is outside the picture.
 Cloth: the camel knit sleeve wraps the straight arm like a tube. Its surface is smooth, with no wrinkles; only the gentle round shading of a cylinder and the fine knit texture are visible.
-Lighting: soft daylight from the upper left, so every fold has a clear shadow side.
-Background: plain white.
-The woman is an adult in her early twenties, about 7 heads tall.
-One single picture, one person, no panels. No text, letters, numbers or logos in the image.</pre><button type="button" class="bt cpb">복사하기</button></details></figure><figure><img src="assets/guide/gb_s1_2_sia_cuff.svg" alt="시아 — 팔뚝과 소맷단. 고리선 간격이 고릅니다." width="600" height="400" loading="lazy"><figcaption>시아 — 팔뚝과 소맷단. 고리선 간격이 고릅니다.</figcaption><details><summary>프롬프트</summary><pre>Illustration, wide 3:2, close-up of clothing.
-Style: clean anime illustration with crisp line art, two-tone cel shading and a visible cloth texture, in the same art style as reference image 1. Reference image 2 is only for the design and colors of the clothes; do not copy its pixel style or its multi-view layout.
-Person: Sia, a young adult woman in her early twenties, long straight jet-black hair. Clothes exactly as in the reference images: charcoal-black long-sleeved dress of firm woven cotton with puffed shoulders, white cuffs with two black buttons, white high collar with a large soft gray bow, long white frilled apron.
-Framing: one forearm hanging straight down, from just below the elbow to the white cuff with two black buttons. This one area fills most of the picture. Her face is outside the frame.
+Light: soft daylight from the upper left, so the form and every fold have a clear shadow side.
+This is a close-up of clothing. Do not zoom out and do not show the whole woman.
+The woman is an adult in her early twenties with long wavy ash-beige hair. Anatomy is natural and every arm is connected to the body. Plain white background.
+One single picture, no panels. No text, letters, numbers or logos in the image.</pre><button type="button" class="bt cpb">복사하기</button></details></figure><figure><span class="gw"><img src="assets/img/gb_s1_2_sia_cuff.webp" alt="시아 — 팔뚝과 소맷단. 고리선 간격이 고릅니다." width="1200" height="800" loading="lazy"><img class="gov" src="assets/guide/gb_s1_2_sia_cuff_on.svg" alt="" aria-hidden="true"></span><figcaption>시아 — 팔뚝과 소맷단. 고리선 간격이 고릅니다.</figcaption><details><summary>프롬프트</summary><pre>Draw a new wide 3:2 close-up in the same art style as reference image 1: clean anime line art, two-tone cel shading and the same visible cloth texture.
+Reference image 1 shows the same woman's clothes close up. Use it for the art style, the fabric, the colors and the design of the clothes. Do not copy its framing.
+She wears a black woven dress with puffed shoulders and long sleeves, white cuffs with two black buttons, a white collar and a white frilled apron.
+New framing: one forearm hanging straight down, from just below the elbow to the white cuff with two black buttons. This area fills most of the picture.
 Cloth: the black woven sleeve wraps the straight forearm like a tube, smooth and with no wrinkles. A soft gray highlight runs along its length and shows the round form.
-Lighting: soft daylight from the upper left, so every fold has a clear shadow side.
-Background: plain white.
-The woman is an adult in her early twenties, about 7 heads tall.
-One single picture, one person, no panels. No text, letters, numbers or logos in the image.</pre><button type="button" class="bt cpb">복사하기</button></details></figure><figure><img src="assets/guide/gb_s1_3_sia_collar.svg" alt="시아 — 목을 감싼 깃. 짧은 원기둥입니다." width="600" height="400" loading="lazy"><figcaption>시아 — 목을 감싼 깃. 짧은 원기둥입니다.</figcaption><details><summary>프롬프트</summary><pre>Illustration, wide 3:2, close-up of clothing.
-Style: clean anime illustration with crisp line art, two-tone cel shading and a visible cloth texture, in the same art style as reference image 1. Reference image 2 is only for the design and colors of the clothes; do not copy its pixel style or its multi-view layout.
-Person: Sia, a young adult woman in her early twenties, long straight jet-black hair. Clothes exactly as in the reference images: charcoal-black long-sleeved dress of firm woven cotton with puffed shoulders, white cuffs with two black buttons, white high collar with a large soft gray bow, long white frilled apron.
-Framing: the neck and the white high collar, from just under the chin to the top of the gray bow. This one area fills most of the picture. Her face is outside the frame.
+Light: soft daylight from the upper left, so the form and every fold have a clear shadow side.
+This is a close-up of clothing. Do not zoom out and do not show the whole woman.
+The woman is an adult in her early twenties with long straight jet-black hair. Anatomy is natural and every arm is connected to the body. Plain white background.
+One single picture, no panels. No text, letters, numbers or logos in the image.</pre><button type="button" class="bt cpb">복사하기</button></details></figure><figure><span class="gw"><img src="assets/img/gb_s1_3_sia_collar.webp" alt="시아 — 목을 감싼 깃. 짧은 원기둥입니다." width="1200" height="800" loading="lazy"><img class="gov" src="assets/guide/gb_s1_3_sia_collar_on.svg" alt="" aria-hidden="true"></span><figcaption>시아 — 목을 감싼 깃. 짧은 원기둥입니다.</figcaption><details><summary>프롬프트</summary><pre>Draw a new wide 3:2 close-up in the same art style as reference image 1: clean anime line art, two-tone cel shading and the same visible cloth texture.
+Reference image 1 shows the same woman's clothes close up. Use it for the art style, the fabric, the colors and the design of the clothes. Do not copy its framing.
+She wears a black woven dress with puffed shoulders and long sleeves, white cuffs with two black buttons, a white collar and a white frilled apron.
+New framing: the neck and the white high collar, from just under the chin to the top of the gray bow. This area fills most of the picture. Her face is outside the picture.
 Cloth: the white collar band wraps the neck like a short cylinder. The band is smooth and even, with no wrinkles, and its upper edge forms a clean ellipse around the neck.
-Lighting: soft daylight from the upper left, so every fold has a clear shadow side.
-Background: plain white.
-The woman is an adult in her early twenties, about 7 heads tall.
-One single picture, one person, no panels. No text, letters, numbers or logos in the image.</pre><button type="button" class="bt cpb">복사하기</button></details></figure><figure><img src="assets/guide/gb_s1_4_haru_coat_sleeve.svg" alt="하루 — 가운 소매. 넓은 원기둥입니다." width="600" height="400" loading="lazy"><figcaption>하루 — 가운 소매. 넓은 원기둥입니다.</figcaption><details><summary>프롬프트</summary><pre>Illustration, wide 3:2, close-up of clothing.
-Style: clean anime illustration with crisp line art, two-tone cel shading and a visible cloth texture, in the same art style as reference image 1. Reference image 2 is only for the design and colors of the clothes; do not copy its pixel style or its multi-view layout.
-Person: Haru, a young adult woman in her early twenties, long straight pink hair with navy streaks. Clothes exactly as in the reference images: lavender fleece hoodie with white drawstrings over a white t-shirt, open white knee-length cotton lab coat, blue jeans with rolled-up hems, lavender sneakers with white laces.
-Framing: one arm hanging straight down in the white lab coat, from the middle of the upper arm to the end of the sleeve. This one area fills most of the picture. Her face is outside the frame.
+Light: soft daylight from the upper left, so the form and every fold have a clear shadow side.
+This is a close-up of clothing. Do not zoom out and do not show the whole woman.
+The woman is an adult in her early twenties with long straight jet-black hair. Anatomy is natural and every arm is connected to the body. Plain white background.
+One single picture, no panels. No text, letters, numbers or logos in the image.</pre><button type="button" class="bt cpb">복사하기</button></details></figure><figure><span class="gw"><img src="assets/img/gb_s1_4_haru_coat_sleeve.webp" alt="하루 — 가운 소매. 넓은 원기둥입니다." width="1200" height="800" loading="lazy"><img class="gov" src="assets/guide/gb_s1_4_haru_coat_sleeve_on.svg" alt="" aria-hidden="true"></span><figcaption>하루 — 가운 소매. 넓은 원기둥입니다.</figcaption><details><summary>프롬프트</summary><pre>Draw a new wide 3:2 close-up in the same art style as reference image 1: clean anime line art, two-tone cel shading and the same visible cloth texture.
+Reference image 1 shows the same woman's clothes close up. Use it for the art style, the fabric, the colors and the design of the clothes. Do not copy its framing.
+She wears an open white cotton lab coat over a lavender hoodie, and blue jeans with rolled-up hems.
+New framing: one arm hanging straight down in the white lab coat, from the middle of the upper arm to the end of the sleeve. This area fills most of the picture. Her face is outside the picture.
 Cloth: the white cotton sleeve hangs around the straight arm like a wide tube. Its surface is smooth with almost no wrinkles; only pale blue-gray cylinder shading shows the round form.
-Lighting: soft daylight from the upper left, so every fold has a clear shadow side.
-Background: plain white.
-The woman is an adult in her early twenties, about 7 heads tall.
-One single picture, one person, no panels. No text, letters, numbers or logos in the image.</pre><button type="button" class="bt cpb">복사하기</button></details></figure><figure><img src="assets/guide/gb_s1_5_haru_jeans.svg" alt="하루 — 청바지 종아리. 접은 밑단도 고리 모양입니다." width="600" height="400" loading="lazy"><figcaption>하루 — 청바지 종아리. 접은 밑단도 고리 모양입니다.</figcaption><details><summary>프롬프트</summary><pre>Illustration, wide 3:2, close-up of clothing.
-Style: clean anime illustration with crisp line art, two-tone cel shading and a visible cloth texture, in the same art style as reference image 1. Reference image 2 is only for the design and colors of the clothes; do not copy its pixel style or its multi-view layout.
-Person: Haru, a young adult woman in her early twenties, long straight pink hair with navy streaks. Clothes exactly as in the reference images: lavender fleece hoodie with white drawstrings over a white t-shirt, open white knee-length cotton lab coat, blue jeans with rolled-up hems, lavender sneakers with white laces.
-Framing: one straight standing leg in blue jeans, from just below the knee to the rolled-up hem and the top of the sneaker. This one area fills most of the picture. Her face is outside the frame.
+Light: soft daylight from the upper left, so the form and every fold have a clear shadow side.
+This is a close-up of clothing. Do not zoom out and do not show the whole woman.
+The woman is an adult in her early twenties with long straight pink hair with navy streaks. Anatomy is natural and every arm is connected to the body. Plain white background.
+One single picture, no panels. No text, letters, numbers or logos in the image.</pre><button type="button" class="bt cpb">복사하기</button></details></figure><figure><span class="gw"><img src="assets/img/gb_s1_5_haru_jeans.webp" alt="하루 — 청바지 종아리. 접은 밑단도 고리 모양입니다." width="1200" height="800" loading="lazy"><img class="gov" src="assets/guide/gb_s1_5_haru_jeans_on.svg" alt="" aria-hidden="true"></span><figcaption>하루 — 청바지 종아리. 접은 밑단도 고리 모양입니다.</figcaption><details><summary>프롬프트</summary><pre>Draw a new wide 3:2 close-up in the same art style as reference image 1: clean anime line art, two-tone cel shading and the same visible cloth texture.
+Reference image 1 shows the same woman's clothes close up. Use it for the art style, the fabric, the colors and the design of the clothes. Do not copy its framing.
+New framing: one straight standing leg in blue jeans, from just below the knee to the rolled-up hem and the top of the sneaker. This area fills most of the picture.
 Cloth: the denim wraps the straight lower leg like a tube, smooth and with no wrinkles. The rolled-up hem is an even ring around the leg, and the side seam runs straight down.
-Lighting: soft daylight from the upper left, so every fold has a clear shadow side.
-Background: plain white.
-The woman is an adult in her early twenties, about 7 heads tall.
-One single picture, one person, no panels. No text, letters, numbers or logos in the image.</pre><button type="button" class="bt cpb">복사하기</button></details></figure></div>
+Light: soft daylight from the upper left, so the form and every fold have a clear shadow side.
+This is a close-up of clothing. Do not zoom out and do not show the whole woman.
+The woman is an adult in her early twenties with long straight pink hair with navy streaks. Anatomy is natural and every arm is connected to the body. Plain white background.
+One single picture, no panels. No text, letters, numbers or logos in the image.</pre><button type="button" class="bt cpb">복사하기</button></details></figure></div>
+<p class="govr"><b>실제 결과</b> 소매와 바짓단은 주름 없이 매끈한 원기둥으로 나왔습니다. 시아의 깃은 부탁한 곧은 띠가 아니라 접힌 셔츠 깃이 되었고, 목을 감싼 윗선에서만 고리 모양이 보입니다.</p>
 </div></section>
 
 <section id="dome"><div class="wrap">
@@ -325,47 +326,47 @@ One single picture, one person, no panels. No text, letters, numbers or logos in
 <p class="note">천 조각이 작을 때는 남는 길이가 대략 π × K × r³ ÷ 3입니다. R = 10 cm, r = 3 cm이면 3.14 × 0.01 × 27 ÷ 3 ≈ 0.28 cm로, 계산값 0.28 cm와 거의 같습니다. 곡률 K가 2배면 남는 길이도 2배, 천 반지름이 2배면 8배입니다. 넘친 각 = 곡률 × 넓이라는 가우스–보네 식<sup>[2]</sup>과 같은 생각입니다.</p>
 <h3 style="margin-top:24px">옷 가까이 보기 — 가이드 선과 프롬프트</h3>
 <div class="glk"><span><i class="" style="background:#0b8f8a"></i>몸의 둥근 모양</span><span><i class="" style="background:#b5179e"></i>남는 천·부드러운 주름</span><span><i class="" style="background:#d6302b"></i>모자라는 천의 당김 주름</span><span><i class="d" style="background:#d6302b"></i>주름이 시작되는 곳</span></div>
-<div class="gls"><figure><img src="assets/guide/gb_s2_1_moa_shoulder.svg" alt="모아 — 어깨 끝 한 점에서 주름이 퍼집니다." width="600" height="400" loading="lazy"><figcaption>모아 — 어깨 끝 한 점에서 주름이 퍼집니다.</figcaption><details><summary>프롬프트</summary><pre>Illustration, wide 3:2, close-up of clothing.
-Style: clean anime illustration with crisp line art, two-tone cel shading and a visible cloth texture, in the same art style as reference image 1. Reference image 2 is only for the design and colors of the clothes; do not copy its pixel style or its multi-view layout.
-Person: Moa, a young adult woman in her early twenties, long wavy ash-beige hair. Clothes exactly as in the reference images: camel knit cardigan with ribbed cuffs, white shirt with a red and navy plaid bow tie, white frilled apron, black skirt.
-Framing: the round tip of one shoulder and the top of the upper arm, arm hanging down. This one area fills most of the picture. Her face is outside the frame.
+<label class="govt"><input type="checkbox" checked onchange="this.parentNode.nextElementSibling.classList.toggle('off',!this.checked)"> 가이드 선 보기</label><div class="gls"><figure><span class="gw"><img src="assets/img/gb_s2_1_moa_shoulder.webp" alt="모아 — 어깨 끝 한 점에서 주름이 퍼집니다." width="1200" height="800" loading="lazy"><img class="gov" src="assets/guide/gb_s2_1_moa_shoulder_on.svg" alt="" aria-hidden="true"></span><figcaption>모아 — 어깨 끝 한 점에서 주름이 퍼집니다.</figcaption><details><summary>프롬프트</summary><pre>Draw a new wide 3:2 close-up in the same art style as reference image 1: clean anime line art, two-tone cel shading and the same visible cloth texture.
+Reference image 1 shows the same woman's clothes close up. Use it for the art style, the fabric, the colors and the design of the clothes. Do not copy its framing.
+She wears a loose camel knit cardigan with ribbed cuffs over a white shirt and a white frilled apron.
+New framing: the round tip of one shoulder and the top of the upper arm, arm hanging down. This area fills most of the picture. Her face is outside the picture.
 Cloth: the knit is one flat piece with no darts, so there is too much cloth over the round shoulder tip. Six short, clearly visible soft folds gather at the shoulder tip and fan out downward, then fade into a smooth sleeve.
-Lighting: soft daylight from the upper left, so every fold has a clear shadow side.
-Background: plain white.
-The woman is an adult in her early twenties, about 7 heads tall.
-One single picture, one person, no panels. No text, letters, numbers or logos in the image.</pre><button type="button" class="bt cpb">복사하기</button></details></figure><figure><img src="assets/guide/gb_s2_2_sia_puff.svg" alt="시아 — 봉긋한 어깨. 주름이 솔기에서 시작합니다." width="600" height="400" loading="lazy"><figcaption>시아 — 봉긋한 어깨. 주름이 솔기에서 시작합니다.</figcaption><details><summary>프롬프트</summary><pre>Illustration, wide 3:2, close-up of clothing.
-Style: clean anime illustration with crisp line art, two-tone cel shading and a visible cloth texture, in the same art style as reference image 1. Reference image 2 is only for the design and colors of the clothes; do not copy its pixel style or its multi-view layout.
-Person: Sia, a young adult woman in her early twenties, long straight jet-black hair. Clothes exactly as in the reference images: charcoal-black long-sleeved dress of firm woven cotton with puffed shoulders, white cuffs with two black buttons, white high collar with a large soft gray bow, long white frilled apron.
-Framing: the puffed shoulder of the black dress from the front, arm hanging down, with the edge of the white apron frill beside it. This one area fills most of the picture. Her face is outside the frame.
+Light: soft daylight from the upper left, so the form and every fold have a clear shadow side.
+This is a close-up of clothing. Do not zoom out and do not show the whole woman.
+The woman is an adult in her early twenties with long wavy ash-beige hair. Anatomy is natural and every arm is connected to the body. Plain white background.
+One single picture, no panels. No text, letters, numbers or logos in the image.</pre><button type="button" class="bt cpb">복사하기</button></details></figure><figure><span class="gw"><img src="assets/img/gb_s2_2_sia_puff.webp" alt="시아 — 봉긋한 어깨. 주름이 솔기에서 시작합니다." width="1200" height="800" loading="lazy"><img class="gov" src="assets/guide/gb_s2_2_sia_puff_on.svg" alt="" aria-hidden="true"></span><figcaption>시아 — 봉긋한 어깨. 주름이 솔기에서 시작합니다.</figcaption><details><summary>프롬프트</summary><pre>Draw a new wide 3:2 close-up in the same art style as reference image 1: clean anime line art, two-tone cel shading and the same visible cloth texture.
+Reference image 1 shows the same woman's clothes close up. Use it for the art style, the fabric, the colors and the design of the clothes. Do not copy its framing.
+She wears a black woven dress with puffed shoulders and long sleeves, white cuffs with two black buttons, a white collar and a white frilled apron.
+New framing: the puffed shoulder of the black dress from the front, arm hanging down, with the edge of the white apron frill beside it. This area fills most of the picture. Her face is outside the picture.
 Cloth: a lot of extra black cloth is gathered into the seam at the top of the sleeve. Many short folds start at that seam and spread over the round puffed shoulder; a soft gray highlight on the ridge of each fold keeps them readable on the black cloth.
-Lighting: soft daylight from the upper left, so every fold has a clear shadow side.
-Background: plain white.
-The woman is an adult in her early twenties, about 7 heads tall.
-One single picture, one person, no panels. No text, letters, numbers or logos in the image.</pre><button type="button" class="bt cpb">복사하기</button></details></figure><figure><img src="assets/guide/gb_s2_3_sia_puff_back.svg" alt="시아 — 뒤에서 본 어깨. 시작하는 곳은 역시 솔기입니다." width="600" height="400" loading="lazy"><figcaption>시아 — 뒤에서 본 어깨. 시작하는 곳은 역시 솔기입니다.</figcaption><details><summary>프롬프트</summary><pre>Illustration, wide 3:2, close-up of clothing.
-Style: clean anime illustration with crisp line art, two-tone cel shading and a visible cloth texture, in the same art style as reference image 1. Reference image 2 is only for the design and colors of the clothes; do not copy its pixel style or its multi-view layout.
-Person: Sia, a young adult woman in her early twenties, long straight jet-black hair. Clothes exactly as in the reference images: charcoal-black long-sleeved dress of firm woven cotton with puffed shoulders, white cuffs with two black buttons, white high collar with a large soft gray bow, long white frilled apron.
-Framing: the same kind of puffed shoulder seen from behind, arm hanging down, her long black hair moved to the other side, with the white apron strap visible. This one area fills most of the picture. Her face is outside the frame.
+Light: soft daylight from the upper left, so the form and every fold have a clear shadow side.
+This is a close-up of clothing. Do not zoom out and do not show the whole woman.
+The woman is an adult in her early twenties with long straight jet-black hair. Anatomy is natural and every arm is connected to the body. Plain white background.
+One single picture, no panels. No text, letters, numbers or logos in the image.</pre><button type="button" class="bt cpb">복사하기</button></details></figure><figure><span class="gw"><img src="assets/img/gb_s2_3_sia_puff_back.webp" alt="시아 — 뒤에서 본 어깨. 시작하는 곳은 역시 솔기입니다." width="1200" height="800" loading="lazy"><img class="gov" src="assets/guide/gb_s2_3_sia_puff_back_on.svg" alt="" aria-hidden="true"></span><figcaption>시아 — 뒤에서 본 어깨. 시작하는 곳은 역시 솔기입니다.</figcaption><details><summary>프롬프트</summary><pre>Draw a new wide 3:2 close-up in the same art style as reference image 1: clean anime line art, two-tone cel shading and the same visible cloth texture.
+Reference image 1 shows the same woman's clothes close up. Use it for the art style, the fabric, the colors and the design of the clothes. Do not copy its framing.
+She wears a black woven dress with puffed shoulders and long sleeves, white cuffs with two black buttons, a white collar and a white frilled apron.
+New framing: one puffed shoulder of the black dress seen from behind, arm hanging down, her long black hair moved to the other side, with the white apron strap visible. This area fills most of the picture. Her face is outside the picture.
 Cloth: the extra black cloth is gathered into the curved shoulder seam. Short folds start at the seam and spread over the round back of the shoulder; a soft gray highlight marks the ridge of each fold.
-Lighting: soft daylight from the upper left, so every fold has a clear shadow side.
-Background: plain white.
-The woman is an adult in her early twenties, about 7 heads tall.
-One single picture, one person, no panels. No text, letters, numbers or logos in the image.</pre><button type="button" class="bt cpb">복사하기</button></details></figure><figure><img src="assets/guide/gb_s2_4_haru_coat_shoulder.svg" alt="하루 — 가운 어깨. 솔기 아래에 짧은 주름만 남습니다." width="600" height="400" loading="lazy"><figcaption>하루 — 가운 어깨. 솔기 아래에 짧은 주름만 남습니다.</figcaption><details><summary>프롬프트</summary><pre>Illustration, wide 3:2, close-up of clothing.
-Style: clean anime illustration with crisp line art, two-tone cel shading and a visible cloth texture, in the same art style as reference image 1. Reference image 2 is only for the design and colors of the clothes; do not copy its pixel style or its multi-view layout.
-Person: Haru, a young adult woman in her early twenties, long straight pink hair with navy streaks. Clothes exactly as in the reference images: lavender fleece hoodie with white drawstrings over a white t-shirt, open white knee-length cotton lab coat, blue jeans with rolled-up hems, lavender sneakers with white laces.
-Framing: the round tip of one shoulder in the white lab coat and the top of the upper arm, arm hanging down. This one area fills most of the picture. Her face is outside the frame.
+Light: soft daylight from the upper left, so the form and every fold have a clear shadow side.
+This is a close-up of clothing. Do not zoom out and do not show the whole woman.
+The woman is an adult in her early twenties with long straight jet-black hair. Anatomy is natural and every arm is connected to the body. Plain white background.
+One single picture, no panels. No text, letters, numbers or logos in the image.</pre><button type="button" class="bt cpb">복사하기</button></details></figure><figure><span class="gw"><img src="assets/img/gb_s2_4_haru_coat_shoulder.webp" alt="하루 — 가운 어깨. 솔기 아래에 짧은 주름만 남습니다." width="1200" height="800" loading="lazy"><img class="gov" src="assets/guide/gb_s2_4_haru_coat_shoulder_on.svg" alt="" aria-hidden="true"></span><figcaption>하루 — 가운 어깨. 솔기 아래에 짧은 주름만 남습니다.</figcaption><details><summary>프롬프트</summary><pre>Draw a new wide 3:2 close-up in the same art style as reference image 1: clean anime line art, two-tone cel shading and the same visible cloth texture.
+Reference image 1 shows the same woman's clothes close up. Use it for the art style, the fabric, the colors and the design of the clothes. Do not copy its framing.
+She wears an open white cotton lab coat over a lavender hoodie, and blue jeans with rolled-up hems.
+New framing: the round tip of one shoulder in the white lab coat and the top of the upper arm, arm hanging down. This area fills most of the picture. Her face is outside the picture.
 Cloth: the firm white cotton does not stretch. At the round shoulder tip, a curved sleeve seam takes in most of the extra cloth, and four small crisp folds remain just below the seam, with pale blue-gray shadows.
-Lighting: soft daylight from the upper left, so every fold has a clear shadow side.
-Background: plain white.
-The woman is an adult in her early twenties, about 7 heads tall.
-One single picture, one person, no panels. No text, letters, numbers or logos in the image.</pre><button type="button" class="bt cpb">복사하기</button></details></figure><figure><img src="assets/guide/gb_s2_5_haru_sneaker.svg" alt="하루 — 운동화 앞코. 점선에서 천을 이어 주름을 없앱니다." width="600" height="400" loading="lazy"><figcaption>하루 — 운동화 앞코. 점선에서 천을 이어 주름을 없앱니다.</figcaption><details><summary>프롬프트</summary><pre>Illustration, wide 3:2, close-up of clothing.
-Style: clean anime illustration with crisp line art, two-tone cel shading and a visible cloth texture, in the same art style as reference image 1. Reference image 2 is only for the design and colors of the clothes; do not copy its pixel style or its multi-view layout.
-Person: Haru, a young adult woman in her early twenties, long straight pink hair with navy streaks. Clothes exactly as in the reference images: lavender fleece hoodie with white drawstrings over a white t-shirt, open white knee-length cotton lab coat, blue jeans with rolled-up hems, lavender sneakers with white laces.
-Framing: the round toe of one lavender sneaker seen from the front and slightly above, with the white laces and the rolled-up hem of the jeans at the top edge. This one area fills most of the picture. Her face is outside the frame.
-Cloth: the toe is shaped like half a ball. Instead of one flat sheet with wrinkles, the shoe is made of several curved pieces of lavender fabric sewn together, so the surface follows the round toe smoothly. The stitched seams between the pieces are clearly visible.
-Lighting: soft daylight from the upper left, so every fold has a clear shadow side.
-Background: plain white.
-The woman is an adult in her early twenties, about 7 heads tall.
-One single picture, one person, no panels. No text, letters, numbers or logos in the image.</pre><button type="button" class="bt cpb">복사하기</button></details></figure></div>
+Light: soft daylight from the upper left, so the form and every fold have a clear shadow side.
+This is a close-up of clothing. Do not zoom out and do not show the whole woman.
+The woman is an adult in her early twenties with long straight pink hair with navy streaks. Anatomy is natural and every arm is connected to the body. Plain white background.
+One single picture, no panels. No text, letters, numbers or logos in the image.</pre><button type="button" class="bt cpb">복사하기</button></details></figure><figure><span class="gw"><img src="assets/img/gb_s2_5_haru_sneaker.webp" alt="하루 — 운동화 앞코. 점선에서 천을 이어 주름을 없앱니다." width="1200" height="800" loading="lazy"><img class="gov" src="assets/guide/gb_s2_5_haru_sneaker_on.svg" alt="" aria-hidden="true"></span><figcaption>하루 — 운동화 앞코. 점선에서 천을 이어 주름을 없앱니다.</figcaption><details><summary>프롬프트</summary><pre>Draw a new wide 3:2 close-up in the same art style as reference image 1: clean anime line art, two-tone cel shading and the same visible cloth texture.
+Reference image 1 shows the same woman's clothes close up. Use it for the art style, the fabric, the colors and the design of the clothes. Do not copy its framing.
+New framing: the round toe of one lavender sneaker seen from the front and slightly above, with the white laces and the rolled-up hem of the jeans at the top edge. This area fills most of the picture.
+Cloth: The toe is shaped like half a ball. Instead of one flat sheet with wrinkles, it is built from several curved pieces sewn together: a white rubber toe cap and lavender canvas panels. The surface follows the round toe smoothly, and the stitched seams between the pieces are clearly visible.
+Light: soft daylight from the upper left, so the form and every fold have a clear shadow side.
+This is a close-up of clothing. Do not zoom out and do not show the whole woman.
+The woman is an adult in her early twenties with long straight pink hair with navy streaks. Anatomy is natural and every arm is connected to the body. Plain white background.
+One single picture, no panels. No text, letters, numbers or logos in the image.</pre><button type="button" class="bt cpb">복사하기</button></details></figure></div>
+<p class="govr"><b>실제 결과</b> 모아와 시아의 어깨에서는 주름이 한곳에서 부채처럼 퍼집니다. 시아의 앞모습에는 부탁하지 않은 조임이 소매 중간에 하나 더 생겼고, 그곳에서도 주름이 모였습니다. 운동화 앞코는 고무와 천을 이어 붙여 주름 없이 둥급니다.</p>
 </div></section>
 
 <section id="saddle"><div class="wrap">
@@ -379,47 +380,48 @@ One single picture, one person, no panels. No text, letters, numbers or logos in
 <p class="interp"><b>그림에서는</b>: 당김 주름은 천이 가장 모자란 방향, 곧 말안장이 아래로 휜 쪽을 따라 뻗습니다. 3부의 "당김 주름은 두 접점 사이를 잇는다"와 함께 쓰면 방향을 정하기 쉽습니다.</p>
 <h3 style="margin-top:24px">옷 가까이 보기 — 가이드 선과 프롬프트</h3>
 <div class="glk"><span><i class="" style="background:#0b8f8a"></i>몸의 둥근 모양</span><span><i class="" style="background:#b5179e"></i>남는 천·부드러운 주름</span><span><i class="" style="background:#d6302b"></i>모자라는 천의 당김 주름</span><span><i class="d" style="background:#d6302b"></i>주름이 시작되는 곳</span></div>
-<div class="gls"><figure><img src="assets/guide/gb_s3_1_sia_armpit.svg" alt="시아 — 드레스 겨드랑이. 곧은 주름이 허리로 뻗습니다." width="600" height="400" loading="lazy"><figcaption>시아 — 드레스 겨드랑이. 곧은 주름이 허리로 뻗습니다.</figcaption><details><summary>프롬프트</summary><pre>Illustration, wide 3:2, close-up of clothing.
-Style: clean anime illustration with crisp line art, two-tone cel shading and a visible cloth texture, in the same art style as reference image 1. Reference image 2 is only for the design and colors of the clothes; do not copy its pixel style or its multi-view layout.
-Person: Sia, a young adult woman in her early twenties, long straight jet-black hair. Clothes exactly as in the reference images: charcoal-black long-sleeved dress of firm woven cotton with puffed shoulders, white cuffs with two black buttons, white high collar with a large soft gray bow, long white frilled apron.
-Framing: the armpit and the side of the body down to the apron waistband, with one arm raised high. This one area fills most of the picture. Her face is outside the frame.
+<label class="govt"><input type="checkbox" checked onchange="this.parentNode.nextElementSibling.classList.toggle('off',!this.checked)"> 가이드 선 보기</label><div class="gls"><figure><span class="gw"><img src="assets/img/gb_s3_1_sia_armpit.webp" alt="시아 — 드레스 겨드랑이. 곧은 주름이 허리로 뻗습니다." width="1200" height="800" loading="lazy"><img class="gov" src="assets/guide/gb_s3_1_sia_armpit_on.svg" alt="" aria-hidden="true"></span><figcaption>시아 — 드레스 겨드랑이. 곧은 주름이 허리로 뻗습니다.</figcaption><details><summary>프롬프트</summary><pre>Draw a new wide 3:2 close-up in the same art style as reference image 1: clean anime line art, two-tone cel shading and the same visible cloth texture.
+Reference image 1 shows the same woman's clothes close up. Use it for the art style, the fabric, the colors and the design of the clothes. Do not copy its framing.
+She wears a black woven dress with puffed shoulders and long sleeves, white cuffs with two black buttons, a white collar and a white frilled apron.
+New framing: the armpit and the side of the body down to the apron waistband, with one arm raised high. This area fills most of the picture. Her face is outside the picture.
 Cloth: the firm black cloth does not stretch and there is not enough of it at the armpit. Five straight, tight folds run diagonally from the armpit down toward the waist; a soft gray highlight on each ridge keeps them readable on the black cloth.
-Lighting: soft daylight from the upper left, so every fold has a clear shadow side.
-Background: plain white.
-The woman is an adult in her early twenties, about 7 heads tall.
-One single picture, one person, no panels. No text, letters, numbers or logos in the image.</pre><button type="button" class="bt cpb">복사하기</button></details></figure><figure><img src="assets/guide/gb_s3_2_moa_armpit.svg" alt="모아 — 카디건 겨드랑이. 늘어나서 옅은 주름만 남습니다." width="600" height="400" loading="lazy"><figcaption>모아 — 카디건 겨드랑이. 늘어나서 옅은 주름만 남습니다.</figcaption><details><summary>프롬프트</summary><pre>Illustration, wide 3:2, close-up of clothing.
-Style: clean anime illustration with crisp line art, two-tone cel shading and a visible cloth texture, in the same art style as reference image 1. Reference image 2 is only for the design and colors of the clothes; do not copy its pixel style or its multi-view layout.
-Person: Moa, a young adult woman in her early twenties, long wavy ash-beige hair. Clothes exactly as in the reference images: camel knit cardigan with ribbed cuffs, white shirt with a red and navy plaid bow tie, white frilled apron, black skirt.
-Framing: the armpit and the side of the body, with one arm raised high. This one area fills most of the picture. Her face is outside the frame.
+Light: soft daylight from the upper left, so the form and every fold have a clear shadow side.
+This is a close-up of clothing. Do not zoom out and do not show the whole woman.
+The woman is an adult in her early twenties with long straight jet-black hair. Anatomy is natural and every arm is connected to the body. Plain white background.
+One single picture, no panels. No text, letters, numbers or logos in the image.</pre><button type="button" class="bt cpb">복사하기</button></details></figure><figure><span class="gw"><img src="assets/img/gb_s3_2_moa_armpit.webp" alt="모아 — 카디건 겨드랑이. 늘어나서 옅은 주름만 남습니다." width="1200" height="800" loading="lazy"><img class="gov" src="assets/guide/gb_s3_2_moa_armpit_on.svg" alt="" aria-hidden="true"></span><figcaption>모아 — 카디건 겨드랑이. 늘어나서 옅은 주름만 남습니다.</figcaption><details><summary>프롬프트</summary><pre>Draw a new wide 3:2 close-up in the same art style as reference image 1: clean anime line art, two-tone cel shading and the same visible cloth texture.
+Reference image 1 shows the same woman's clothes close up. Use it for the art style, the fabric, the colors and the design of the clothes. Do not copy its framing.
+She wears a loose camel knit cardigan with ribbed cuffs over a white shirt and a white frilled apron.
+New framing: the armpit and the side of the body, with one arm raised high. This area fills most of the picture. Her face is outside the picture.
 Cloth: the camel knit stretches, so it follows the hollow of the armpit. Only two or three faint, soft folds curve around the armpit, and the knit stitches look slightly pulled open there.
-Lighting: soft daylight from the upper left, so every fold has a clear shadow side.
-Background: plain white.
-The woman is an adult in her early twenties, about 7 heads tall.
-One single picture, one person, no panels. No text, letters, numbers or logos in the image.</pre><button type="button" class="bt cpb">복사하기</button></details></figure><figure><img src="assets/guide/gb_s3_3_haru_coat_armpit.svg" alt="하루 — 가운 겨드랑이. 빳빳해서 주름이 곧고 굵습니다." width="600" height="400" loading="lazy"><figcaption>하루 — 가운 겨드랑이. 빳빳해서 주름이 곧고 굵습니다.</figcaption><details><summary>프롬프트</summary><pre>Illustration, wide 3:2, close-up of clothing.
-Style: clean anime illustration with crisp line art, two-tone cel shading and a visible cloth texture, in the same art style as reference image 1. Reference image 2 is only for the design and colors of the clothes; do not copy its pixel style or its multi-view layout.
-Person: Haru, a young adult woman in her early twenties, long straight pink hair with navy streaks. Clothes exactly as in the reference images: lavender fleece hoodie with white drawstrings over a white t-shirt, open white knee-length cotton lab coat, blue jeans with rolled-up hems, lavender sneakers with white laces.
-Framing: the armpit and the side of the body in the white lab coat, with one arm raised high. This one area fills most of the picture. Her face is outside the frame.
+Light: soft daylight from the upper left, so the form and every fold have a clear shadow side.
+This is a close-up of clothing. Do not zoom out and do not show the whole woman.
+The woman is an adult in her early twenties with long wavy ash-beige hair. Anatomy is natural and every arm is connected to the body. Plain white background.
+One single picture, no panels. No text, letters, numbers or logos in the image.</pre><button type="button" class="bt cpb">복사하기</button></details></figure><figure><span class="gw"><img src="assets/img/gb_s3_3_haru_coat_armpit.webp" alt="하루 — 가운 겨드랑이. 빳빳해서 주름이 곧고 굵습니다." width="1200" height="800" loading="lazy"><img class="gov" src="assets/guide/gb_s3_3_haru_coat_armpit_on.svg" alt="" aria-hidden="true"></span><figcaption>하루 — 가운 겨드랑이. 빳빳해서 주름이 곧고 굵습니다.</figcaption><details><summary>프롬프트</summary><pre>Draw a new wide 3:2 close-up in the same art style as reference image 1: clean anime line art, two-tone cel shading and the same visible cloth texture.
+Reference image 1 shows the same woman's clothes close up. Use it for the art style, the fabric, the colors and the design of the clothes. Do not copy its framing.
+She wears an open white cotton lab coat over a lavender hoodie, and blue jeans with rolled-up hems.
+New framing: the armpit and the side of the body in the white lab coat, with one arm raised high. This area fills most of the picture. Her face is outside the picture.
 Cloth: the firm white cotton does not stretch and there is not enough of it at the armpit. Five straight, sharp folds run diagonally from the armpit toward the waist, with pale blue-gray shadows, and the side of the coat is pulled upward.
-Lighting: soft daylight from the upper left, so every fold has a clear shadow side.
-Background: plain white.
-The woman is an adult in her early twenties, about 7 heads tall.
-One single picture, one person, no panels. No text, letters, numbers or logos in the image.</pre><button type="button" class="bt cpb">복사하기</button></details></figure><figure><img src="assets/guide/gb_s3_4_haru_hoodie_armpit.svg" alt="하루 — 후드티 겨드랑이. 주름이 넓고 둥급니다." width="600" height="400" loading="lazy"><figcaption>하루 — 후드티 겨드랑이. 주름이 넓고 둥급니다.</figcaption><details><summary>프롬프트</summary><pre>Illustration, wide 3:2, close-up of clothing.
-Style: clean anime illustration with crisp line art, two-tone cel shading and a visible cloth texture, in the same art style as reference image 1. Reference image 2 is only for the design and colors of the clothes; do not copy its pixel style or its multi-view layout.
-Person: Haru, a young adult woman in her early twenties, long straight pink hair with navy streaks. Clothes exactly as in the reference images: lavender fleece hoodie with white drawstrings over a white t-shirt, open white knee-length cotton lab coat, blue jeans with rolled-up hems, lavender sneakers with white laces.
-Framing: the armpit and the side of the body in the lavender hoodie, with one arm raised high. She has taken off the lab coat. This one area fills most of the picture. Her face is outside the frame.
+Light: soft daylight from the upper left, so the form and every fold have a clear shadow side.
+This is a close-up of clothing. Do not zoom out and do not show the whole woman.
+The woman is an adult in her early twenties with long straight pink hair with navy streaks. Anatomy is natural and every arm is connected to the body. Plain white background.
+One single picture, no panels. No text, letters, numbers or logos in the image.</pre><button type="button" class="bt cpb">복사하기</button></details></figure><figure><span class="gw"><img src="assets/img/gb_s3_4_haru_hoodie_armpit.webp" alt="하루 — 후드티 겨드랑이. 주름이 넓고 둥급니다." width="1200" height="800" loading="lazy"><img class="gov" src="assets/guide/gb_s3_4_haru_hoodie_armpit_on.svg" alt="" aria-hidden="true"></span><figcaption>하루 — 후드티 겨드랑이. 주름이 넓고 둥급니다.</figcaption><details><summary>프롬프트</summary><pre>Draw a new wide 3:2 close-up in the same art style as reference image 1: clean anime line art, two-tone cel shading and the same visible cloth texture.
+Reference image 1 shows the same woman's clothes close up. Use it for the art style, the fabric, the colors and the design of the clothes. Do not copy its framing.
+She wears an open white cotton lab coat over a lavender hoodie, and blue jeans with rolled-up hems.
+New framing: the armpit and the side of the body in the lavender hoodie, with one arm raised high. She has taken off the lab coat. This area fills most of the picture. Her face is outside the picture.
 Cloth: the thick lavender fleece stretches a little. Three wide, soft, rounded folds run from the armpit toward the waist, clearly softer than the folds of a stiff cotton shirt.
-Lighting: soft daylight from the upper left, so every fold has a clear shadow side.
-Background: plain white.
-The woman is an adult in her early twenties, about 7 heads tall.
-One single picture, one person, no panels. No text, letters, numbers or logos in the image.</pre><button type="button" class="bt cpb">복사하기</button></details></figure><figure><img src="assets/guide/gb_s3_5_moa_neck.svg" alt="모아 — 목 옆. 짧은 주름이 어깨 쪽으로 뻗습니다." width="600" height="400" loading="lazy"><figcaption>모아 — 목 옆. 짧은 주름이 어깨 쪽으로 뻗습니다.</figcaption><details><summary>프롬프트</summary><pre>Illustration, wide 3:2, close-up of clothing.
-Style: clean anime illustration with crisp line art, two-tone cel shading and a visible cloth texture, in the same art style as reference image 1. Reference image 2 is only for the design and colors of the clothes; do not copy its pixel style or its multi-view layout.
-Person: Moa, a young adult woman in her early twenties, long wavy ash-beige hair. Clothes exactly as in the reference images: camel knit cardigan with ribbed cuffs, white shirt with a red and navy plaid bow tie, white frilled apron, black skirt.
-Framing: the side of the neck where it curves into the shoulder, showing the white shirt collar and the edge of the camel cardigan. This one area fills most of the picture. Her face is outside the frame.
+Light: soft daylight from the upper left, so the form and every fold have a clear shadow side.
+This is a close-up of clothing. Do not zoom out and do not show the whole woman.
+The woman is an adult in her early twenties with long straight pink hair with navy streaks. Anatomy is natural and every arm is connected to the body. Plain white background.
+One single picture, no panels. No text, letters, numbers or logos in the image.</pre><button type="button" class="bt cpb">복사하기</button></details></figure><figure><span class="gw"><img src="assets/img/gb_s3_5_moa_neck.webp" alt="모아 — 목 옆. 짧은 주름이 어깨 쪽으로 뻗습니다." width="1200" height="800" loading="lazy"><img class="gov" src="assets/guide/gb_s3_5_moa_neck_on.svg" alt="" aria-hidden="true"></span><figcaption>모아 — 목 옆. 짧은 주름이 어깨 쪽으로 뻗습니다.</figcaption><details><summary>프롬프트</summary><pre>Draw a new wide 3:2 close-up in the same art style as reference image 1: clean anime line art, two-tone cel shading and the same visible cloth texture.
+Reference image 1 shows the same woman's clothes close up. Use it for the art style, the fabric, the colors and the design of the clothes. Do not copy its framing.
+She wears a loose camel knit cardigan with ribbed cuffs over a white shirt and a white frilled apron.
+New framing: the side of the neck where it curves into the shoulder, showing the white shirt collar and the edge of the camel cardigan. This area fills most of the picture. Her face is outside the picture.
 Cloth: this area curves like a saddle: up along the neck and out along the shoulder. The white shirt cloth is pulled a little tight here, so three short straight folds run from the base of the collar out toward the shoulder.
-Lighting: soft daylight from the upper left, so every fold has a clear shadow side.
-Background: plain white.
-The woman is an adult in her early twenties, about 7 heads tall.
-One single picture, one person, no panels. No text, letters, numbers or logos in the image.</pre><button type="button" class="bt cpb">복사하기</button></details></figure></div>
+Light: soft daylight from the upper left, so the form and every fold have a clear shadow side.
+This is a close-up of clothing. Do not zoom out and do not show the whole woman.
+The woman is an adult in her early twenties with long wavy ash-beige hair. Anatomy is natural and every arm is connected to the body. Plain white background.
+One single picture, no panels. No text, letters, numbers or logos in the image.</pre><button type="button" class="bt cpb">복사하기</button></details></figure></div>
+<p class="govr"><b>실제 결과</b> 시아의 드레스와 하루의 가운은 겨드랑이 한 점에서 곧은 주름이 팽팽하게 뻗습니다. 모아의 카디건은 뜨개코가 벌어지고 굽은 주름만 조금 생겼고, 후드티의 주름은 넓고 둥급니다. 같은 자세라도 천이 얼마나 늘어나는지에 따라 주름이 달라집니다.</p>
 </div></section>
 
 <section id="lab"><div class="wrap">

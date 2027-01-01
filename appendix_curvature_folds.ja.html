@@ -206,6 +206,7 @@ details.code code{background:var(--panel2);padding:1px 6px;border-radius:6px}
 .ab pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.55;max-height:260px;overflow:auto;margin:6px 0}
 </style>
 <style>/* guide lines */
+.gls .gw{position:relative;display:block}.gls .gw img{display:block;width:100%;height:auto}.gls .gw .gov{position:absolute;inset:0;height:100%}.gls.off .gov{display:none}.gls{grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))!important}.govr{background:var(--panel);border-left:4px solid #0b8f8a;border-radius:6px;padding:8px 12px}
 .gls{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:12px 0}.gls figure{margin:0;border:1px solid var(--rule);border-radius:14px;overflow:hidden;background:#fff}.gls figure>img{display:block;width:100%;height:auto}.gls figcaption{padding:8px 12px;font-size:15px;border-top:1px solid var(--rule)}.gls details{padding:0 12px 10px}.gls summary{cursor:pointer;min-height:40px;line-height:40px;font-weight:700;color:var(--info)}.gls pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:8px 10px;font-size:12.5px;line-height:1.5;max-height:220px;overflow:auto;margin:0 0 8px}
 .glk{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:8px 0}.glk i{display:inline-block;width:22px;height:5px;border-radius:3px;margin-right:6px;vertical-align:middle}.glk i.d{width:12px;height:12px;border-radius:50%}
 .ab .frame>img.gov{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:2;image-rendering:auto}.ab.off .gov{display:none}.ab figure.scene:not(.has-img) .gov{display:none}.govt{display:inline-flex;gap:8px;align-items:center;min-height:44px;font-weight:700}.govt input{width:20px;height:20px}
@@ -261,49 +262,49 @@ details.code code{background:var(--panel2);padding:1px 6px;border-radius:6px}
 </div>
 </div>
 <h3 style="margin-top:24px">服を近くで見る — ガイド線とプロンプト</h3>
-<p>まずガイド線だけをなぞってみてください。下のプロンプトは、同じ部分をAIで描くときに使います。今はガイド線の絵で、完成した絵はでき次第入れます。</p>
+<p>まず絵を見て、ガイド線を表示したり消したりしながら、しわがどこから始まりどこへ向かうかを確かめてみてください。絵は、下のプロンプトに<a href="https://adminmrobo.github.io/drawing_lab_props/index.ja.html">小物特集</a>の服のクローズアップを1枚ずつ参考として付けて、GPTで作りました。</p>
 <div class="glk"><span><i class="" style="background:#0b8f8a"></i>体の丸い形</span><span><i class="" style="background:#b5179e"></i>余る布・やわらかいしわ</span><span><i class="" style="background:#d6302b"></i>布が足りないときの引っぱりじわ</span><span><i class="d" style="background:#d6302b"></i>しわが始まるところ</span></div>
-<div class="gls"><figure><img src="assets/guide/gb_s1_1_moa_sleeve.svg" alt="モア — カーディガンの袖。輪の線だけで、しわの線はありません。" width="600" height="400" loading="lazy"><figcaption>モア — カーディガンの袖。輪の線だけで、しわの線はありません。</figcaption><details><summary>プロンプト</summary><pre>Illustration, wide 3:2, close-up of clothing.
-Style: clean anime illustration with crisp line art, two-tone cel shading and a visible cloth texture, in the same art style as reference image 1. Reference image 2 is only for the design and colors of the clothes; do not copy its pixel style or its multi-view layout.
-Person: Moa, a young adult woman in her early twenties, long wavy ash-beige hair. Clothes exactly as in the reference images: camel knit cardigan with ribbed cuffs, white shirt with a red and navy plaid bow tie, white frilled apron, black skirt.
-Framing: one arm hanging straight down, from the middle of the upper arm to the ribbed cuff. This one area fills most of the picture. Her face is outside the frame.
+<label class="govt"><input type="checkbox" checked onchange="this.parentNode.nextElementSibling.classList.toggle('off',!this.checked)"> ガイド線を表示</label><div class="gls"><figure><span class="gw"><img src="assets/img/gb_s1_1_moa_sleeve.webp" alt="モア — カーディガンの袖。輪の線だけで、しわの線はありません。" width="1200" height="800" loading="lazy"><img class="gov" src="assets/guide/gb_s1_1_moa_sleeve_on.svg" alt="" aria-hidden="true"></span><figcaption>モア — カーディガンの袖。輪の線だけで、しわの線はありません。</figcaption><details><summary>プロンプト</summary><pre>Draw a new wide 3:2 close-up in the same art style as reference image 1: clean anime line art, two-tone cel shading and the same visible cloth texture.
+Reference image 1 shows the same woman's clothes close up. Use it for the art style, the fabric, the colors and the design of the clothes. Do not copy its framing.
+She wears a loose camel knit cardigan with ribbed cuffs over a white shirt and a white frilled apron.
+New framing: one arm hanging straight down, from the middle of the upper arm to the ribbed cuff. This area fills most of the picture. Her face is outside the picture.
 Cloth: the camel knit sleeve wraps the straight arm like a tube. Its surface is smooth, with no wrinkles; only the gentle round shading of a cylinder and the fine knit texture are visible.
-Lighting: soft daylight from the upper left, so every fold has a clear shadow side.
-Background: plain white.
-The woman is an adult in her early twenties, about 7 heads tall.
-One single picture, one person, no panels. No text, letters, numbers or logos in the image.</pre><button type="button" class="bt cpb">コピーする</button></details></figure><figure><img src="assets/guide/gb_s1_2_sia_cuff.svg" alt="シア — 前腕と袖口。輪の間隔がそろっています。" width="600" height="400" loading="lazy"><figcaption>シア — 前腕と袖口。輪の間隔がそろっています。</figcaption><details><summary>プロンプト</summary><pre>Illustration, wide 3:2, close-up of clothing.
-Style: clean anime illustration with crisp line art, two-tone cel shading and a visible cloth texture, in the same art style as reference image 1. Reference image 2 is only for the design and colors of the clothes; do not copy its pixel style or its multi-view layout.
-Person: Sia, a young adult woman in her early twenties, long straight jet-black hair. Clothes exactly as in the reference images: charcoal-black long-sleeved dress of firm woven cotton with puffed shoulders, white cuffs with two black buttons, white high collar with a large soft gray bow, long white frilled apron.
-Framing: one forearm hanging straight down, from just below the elbow to the white cuff with two black buttons. This one area fills most of the picture. Her face is outside the frame.
+Light: soft daylight from the upper left, so the form and every fold have a clear shadow side.
+This is a close-up of clothing. Do not zoom out and do not show the whole woman.
+The woman is an adult in her early twenties with long wavy ash-beige hair. Anatomy is natural and every arm is connected to the body. Plain white background.
+One single picture, no panels. No text, letters, numbers or logos in the image.</pre><button type="button" class="bt cpb">コピーする</button></details></figure><figure><span class="gw"><img src="assets/img/gb_s1_2_sia_cuff.webp" alt="シア — 前腕と袖口。輪の間隔がそろっています。" width="1200" height="800" loading="lazy"><img class="gov" src="assets/guide/gb_s1_2_sia_cuff_on.svg" alt="" aria-hidden="true"></span><figcaption>シア — 前腕と袖口。輪の間隔がそろっています。</figcaption><details><summary>プロンプト</summary><pre>Draw a new wide 3:2 close-up in the same art style as reference image 1: clean anime line art, two-tone cel shading and the same visible cloth texture.
+Reference image 1 shows the same woman's clothes close up. Use it for the art style, the fabric, the colors and the design of the clothes. Do not copy its framing.
+She wears a black woven dress with puffed shoulders and long sleeves, white cuffs with two black buttons, a white collar and a white frilled apron.
+New framing: one forearm hanging straight down, from just below the elbow to the white cuff with two black buttons. This area fills most of the picture.
 Cloth: the black woven sleeve wraps the straight forearm like a tube, smooth and with no wrinkles. A soft gray highlight runs along its length and shows the round form.
-Lighting: soft daylight from the upper left, so every fold has a clear shadow side.
-Background: plain white.
-The woman is an adult in her early twenties, about 7 heads tall.
-One single picture, one person, no panels. No text, letters, numbers or logos in the image.</pre><button type="button" class="bt cpb">コピーする</button></details></figure><figure><img src="assets/guide/gb_s1_3_sia_collar.svg" alt="シア — 首を包むえり。短い円柱です。" width="600" height="400" loading="lazy"><figcaption>シア — 首を包むえり。短い円柱です。</figcaption><details><summary>プロンプト</summary><pre>Illustration, wide 3:2, close-up of clothing.
-Style: clean anime illustration with crisp line art, two-tone cel shading and a visible cloth texture, in the same art style as reference image 1. Reference image 2 is only for the design and colors of the clothes; do not copy its pixel style or its multi-view layout.
-Person: Sia, a young adult woman in her early twenties, long straight jet-black hair. Clothes exactly as in the reference images: charcoal-black long-sleeved dress of firm woven cotton with puffed shoulders, white cuffs with two black buttons, white high collar with a large soft gray bow, long white frilled apron.
-Framing: the neck and the white high collar, from just under the chin to the top of the gray bow. This one area fills most of the picture. Her face is outside the frame.
+Light: soft daylight from the upper left, so the form and every fold have a clear shadow side.
+This is a close-up of clothing. Do not zoom out and do not show the whole woman.
+The woman is an adult in her early twenties with long straight jet-black hair. Anatomy is natural and every arm is connected to the body. Plain white background.
+One single picture, no panels. No text, letters, numbers or logos in the image.</pre><button type="button" class="bt cpb">コピーする</button></details></figure><figure><span class="gw"><img src="assets/img/gb_s1_3_sia_collar.webp" alt="シア — 首を包むえり。短い円柱です。" width="1200" height="800" loading="lazy"><img class="gov" src="assets/guide/gb_s1_3_sia_collar_on.svg" alt="" aria-hidden="true"></span><figcaption>シア — 首を包むえり。短い円柱です。</figcaption><details><summary>プロンプト</summary><pre>Draw a new wide 3:2 close-up in the same art style as reference image 1: clean anime line art, two-tone cel shading and the same visible cloth texture.
+Reference image 1 shows the same woman's clothes close up. Use it for the art style, the fabric, the colors and the design of the clothes. Do not copy its framing.
+She wears a black woven dress with puffed shoulders and long sleeves, white cuffs with two black buttons, a white collar and a white frilled apron.
+New framing: the neck and the white high collar, from just under the chin to the top of the gray bow. This area fills most of the picture. Her face is outside the picture.
 Cloth: the white collar band wraps the neck like a short cylinder. The band is smooth and even, with no wrinkles, and its upper edge forms a clean ellipse around the neck.
-Lighting: soft daylight from the upper left, so every fold has a clear shadow side.
-Background: plain white.
-The woman is an adult in her early twenties, about 7 heads tall.
-One single picture, one person, no panels. No text, letters, numbers or logos in the image.</pre><button type="button" class="bt cpb">コピーする</button></details></figure><figure><img src="assets/guide/gb_s1_4_haru_coat_sleeve.svg" alt="ハル — 白衣の袖。幅の広い円柱です。" width="600" height="400" loading="lazy"><figcaption>ハル — 白衣の袖。幅の広い円柱です。</figcaption><details><summary>プロンプト</summary><pre>Illustration, wide 3:2, close-up of clothing.
-Style: clean anime illustration with crisp line art, two-tone cel shading and a visible cloth texture, in the same art style as reference image 1. Reference image 2 is only for the design and colors of the clothes; do not copy its pixel style or its multi-view layout.
-Person: Haru, a young adult woman in her early twenties, long straight pink hair with navy streaks. Clothes exactly as in the reference images: lavender fleece hoodie with white drawstrings over a white t-shirt, open white knee-length cotton lab coat, blue jeans with rolled-up hems, lavender sneakers with white laces.
-Framing: one arm hanging straight down in the white lab coat, from the middle of the upper arm to the end of the sleeve. This one area fills most of the picture. Her face is outside the frame.
+Light: soft daylight from the upper left, so the form and every fold have a clear shadow side.
+This is a close-up of clothing. Do not zoom out and do not show the whole woman.
+The woman is an adult in her early twenties with long straight jet-black hair. Anatomy is natural and every arm is connected to the body. Plain white background.
+One single picture, no panels. No text, letters, numbers or logos in the image.</pre><button type="button" class="bt cpb">コピーする</button></details></figure><figure><span class="gw"><img src="assets/img/gb_s1_4_haru_coat_sleeve.webp" alt="ハル — 白衣の袖。幅の広い円柱です。" width="1200" height="800" loading="lazy"><img class="gov" src="assets/guide/gb_s1_4_haru_coat_sleeve_on.svg" alt="" aria-hidden="true"></span><figcaption>ハル — 白衣の袖。幅の広い円柱です。</figcaption><details><summary>プロンプト</summary><pre>Draw a new wide 3:2 close-up in the same art style as reference image 1: clean anime line art, two-tone cel shading and the same visible cloth texture.
+Reference image 1 shows the same woman's clothes close up. Use it for the art style, the fabric, the colors and the design of the clothes. Do not copy its framing.
+She wears an open white cotton lab coat over a lavender hoodie, and blue jeans with rolled-up hems.
+New framing: one arm hanging straight down in the white lab coat, from the middle of the upper arm to the end of the sleeve. This area fills most of the picture. Her face is outside the picture.
 Cloth: the white cotton sleeve hangs around the straight arm like a wide tube. Its surface is smooth with almost no wrinkles; only pale blue-gray cylinder shading shows the round form.
-Lighting: soft daylight from the upper left, so every fold has a clear shadow side.
-Background: plain white.
-The woman is an adult in her early twenties, about 7 heads tall.
-One single picture, one person, no panels. No text, letters, numbers or logos in the image.</pre><button type="button" class="bt cpb">コピーする</button></details></figure><figure><img src="assets/guide/gb_s1_5_haru_jeans.svg" alt="ハル — ふくらはぎのジーンズ。折り返したすそも輪の形です。" width="600" height="400" loading="lazy"><figcaption>ハル — ふくらはぎのジーンズ。折り返したすそも輪の形です。</figcaption><details><summary>プロンプト</summary><pre>Illustration, wide 3:2, close-up of clothing.
-Style: clean anime illustration with crisp line art, two-tone cel shading and a visible cloth texture, in the same art style as reference image 1. Reference image 2 is only for the design and colors of the clothes; do not copy its pixel style or its multi-view layout.
-Person: Haru, a young adult woman in her early twenties, long straight pink hair with navy streaks. Clothes exactly as in the reference images: lavender fleece hoodie with white drawstrings over a white t-shirt, open white knee-length cotton lab coat, blue jeans with rolled-up hems, lavender sneakers with white laces.
-Framing: one straight standing leg in blue jeans, from just below the knee to the rolled-up hem and the top of the sneaker. This one area fills most of the picture. Her face is outside the frame.
+Light: soft daylight from the upper left, so the form and every fold have a clear shadow side.
+This is a close-up of clothing. Do not zoom out and do not show the whole woman.
+The woman is an adult in her early twenties with long straight pink hair with navy streaks. Anatomy is natural and every arm is connected to the body. Plain white background.
+One single picture, no panels. No text, letters, numbers or logos in the image.</pre><button type="button" class="bt cpb">コピーする</button></details></figure><figure><span class="gw"><img src="assets/img/gb_s1_5_haru_jeans.webp" alt="ハル — ふくらはぎのジーンズ。折り返したすそも輪の形です。" width="1200" height="800" loading="lazy"><img class="gov" src="assets/guide/gb_s1_5_haru_jeans_on.svg" alt="" aria-hidden="true"></span><figcaption>ハル — ふくらはぎのジーンズ。折り返したすそも輪の形です。</figcaption><details><summary>プロンプト</summary><pre>Draw a new wide 3:2 close-up in the same art style as reference image 1: clean anime line art, two-tone cel shading and the same visible cloth texture.
+Reference image 1 shows the same woman's clothes close up. Use it for the art style, the fabric, the colors and the design of the clothes. Do not copy its framing.
+New framing: one straight standing leg in blue jeans, from just below the knee to the rolled-up hem and the top of the sneaker. This area fills most of the picture.
 Cloth: the denim wraps the straight lower leg like a tube, smooth and with no wrinkles. The rolled-up hem is an even ring around the leg, and the side seam runs straight down.
-Lighting: soft daylight from the upper left, so every fold has a clear shadow side.
-Background: plain white.
-The woman is an adult in her early twenties, about 7 heads tall.
-One single picture, one person, no panels. No text, letters, numbers or logos in the image.</pre><button type="button" class="bt cpb">コピーする</button></details></figure></div>
+Light: soft daylight from the upper left, so the form and every fold have a clear shadow side.
+This is a close-up of clothing. Do not zoom out and do not show the whole woman.
+The woman is an adult in her early twenties with long straight pink hair with navy streaks. Anatomy is natural and every arm is connected to the body. Plain white background.
+One single picture, no panels. No text, letters, numbers or logos in the image.</pre><button type="button" class="bt cpb">コピーする</button></details></figure></div>
+<p class="govr"><b>実際の結果</b> 袖とすそは、しわのないなめらかな円柱になりました。シアのえりは、頼んだまっすぐな帯ではなく折り返したシャツのえりになり、首を包む上の線だけに輪の形が見えます。</p>
 </div></section>
 
 <section id="dome"><div class="wrap">
@@ -325,47 +326,47 @@ One single picture, one person, no panels. No text, letters, numbers or logos in
 <p class="note">布のかけらが小さいときは、余る長さはおよそ π × K × r³ ÷ 3 です。R = 10 cm、r = 3 cm なら 3.14 × 0.01 × 27 ÷ 3 ≈ 0.28 cm で、計算値 0.28 cm とほぼ同じです。曲率 K が2倍なら余る長さも2倍、布の半径が2倍なら8倍です。あふれた角 = 曲率 × 面積というガウス–ボネの式<sup>[2]</sup>と同じ考え方です。</p>
 <h3 style="margin-top:24px">服を近くで見る — ガイド線とプロンプト</h3>
 <div class="glk"><span><i class="" style="background:#0b8f8a"></i>体の丸い形</span><span><i class="" style="background:#b5179e"></i>余る布・やわらかいしわ</span><span><i class="" style="background:#d6302b"></i>布が足りないときの引っぱりじわ</span><span><i class="d" style="background:#d6302b"></i>しわが始まるところ</span></div>
-<div class="gls"><figure><img src="assets/guide/gb_s2_1_moa_shoulder.svg" alt="モア — 肩先の一点からしわが広がります。" width="600" height="400" loading="lazy"><figcaption>モア — 肩先の一点からしわが広がります。</figcaption><details><summary>プロンプト</summary><pre>Illustration, wide 3:2, close-up of clothing.
-Style: clean anime illustration with crisp line art, two-tone cel shading and a visible cloth texture, in the same art style as reference image 1. Reference image 2 is only for the design and colors of the clothes; do not copy its pixel style or its multi-view layout.
-Person: Moa, a young adult woman in her early twenties, long wavy ash-beige hair. Clothes exactly as in the reference images: camel knit cardigan with ribbed cuffs, white shirt with a red and navy plaid bow tie, white frilled apron, black skirt.
-Framing: the round tip of one shoulder and the top of the upper arm, arm hanging down. This one area fills most of the picture. Her face is outside the frame.
+<label class="govt"><input type="checkbox" checked onchange="this.parentNode.nextElementSibling.classList.toggle('off',!this.checked)"> ガイド線を表示</label><div class="gls"><figure><span class="gw"><img src="assets/img/gb_s2_1_moa_shoulder.webp" alt="モア — 肩先の一点からしわが広がります。" width="1200" height="800" loading="lazy"><img class="gov" src="assets/guide/gb_s2_1_moa_shoulder_on.svg" alt="" aria-hidden="true"></span><figcaption>モア — 肩先の一点からしわが広がります。</figcaption><details><summary>プロンプト</summary><pre>Draw a new wide 3:2 close-up in the same art style as reference image 1: clean anime line art, two-tone cel shading and the same visible cloth texture.
+Reference image 1 shows the same woman's clothes close up. Use it for the art style, the fabric, the colors and the design of the clothes. Do not copy its framing.
+She wears a loose camel knit cardigan with ribbed cuffs over a white shirt and a white frilled apron.
+New framing: the round tip of one shoulder and the top of the upper arm, arm hanging down. This area fills most of the picture. Her face is outside the picture.
 Cloth: the knit is one flat piece with no darts, so there is too much cloth over the round shoulder tip. Six short, clearly visible soft folds gather at the shoulder tip and fan out downward, then fade into a smooth sleeve.
-Lighting: soft daylight from the upper left, so every fold has a clear shadow side.
-Background: plain white.
-The woman is an adult in her early twenties, about 7 heads tall.
-One single picture, one person, no panels. No text, letters, numbers or logos in the image.</pre><button type="button" class="bt cpb">コピーする</button></details></figure><figure><img src="assets/guide/gb_s2_2_sia_puff.svg" alt="シア — ふくらんだ肩。しわは縫い目から始まります。" width="600" height="400" loading="lazy"><figcaption>シア — ふくらんだ肩。しわは縫い目から始まります。</figcaption><details><summary>プロンプト</summary><pre>Illustration, wide 3:2, close-up of clothing.
-Style: clean anime illustration with crisp line art, two-tone cel shading and a visible cloth texture, in the same art style as reference image 1. Reference image 2 is only for the design and colors of the clothes; do not copy its pixel style or its multi-view layout.
-Person: Sia, a young adult woman in her early twenties, long straight jet-black hair. Clothes exactly as in the reference images: charcoal-black long-sleeved dress of firm woven cotton with puffed shoulders, white cuffs with two black buttons, white high collar with a large soft gray bow, long white frilled apron.
-Framing: the puffed shoulder of the black dress from the front, arm hanging down, with the edge of the white apron frill beside it. This one area fills most of the picture. Her face is outside the frame.
+Light: soft daylight from the upper left, so the form and every fold have a clear shadow side.
+This is a close-up of clothing. Do not zoom out and do not show the whole woman.
+The woman is an adult in her early twenties with long wavy ash-beige hair. Anatomy is natural and every arm is connected to the body. Plain white background.
+One single picture, no panels. No text, letters, numbers or logos in the image.</pre><button type="button" class="bt cpb">コピーする</button></details></figure><figure><span class="gw"><img src="assets/img/gb_s2_2_sia_puff.webp" alt="シア — ふくらんだ肩。しわは縫い目から始まります。" width="1200" height="800" loading="lazy"><img class="gov" src="assets/guide/gb_s2_2_sia_puff_on.svg" alt="" aria-hidden="true"></span><figcaption>シア — ふくらんだ肩。しわは縫い目から始まります。</figcaption><details><summary>プロンプト</summary><pre>Draw a new wide 3:2 close-up in the same art style as reference image 1: clean anime line art, two-tone cel shading and the same visible cloth texture.
+Reference image 1 shows the same woman's clothes close up. Use it for the art style, the fabric, the colors and the design of the clothes. Do not copy its framing.
+She wears a black woven dress with puffed shoulders and long sleeves, white cuffs with two black buttons, a white collar and a white frilled apron.
+New framing: the puffed shoulder of the black dress from the front, arm hanging down, with the edge of the white apron frill beside it. This area fills most of the picture. Her face is outside the picture.
 Cloth: a lot of extra black cloth is gathered into the seam at the top of the sleeve. Many short folds start at that seam and spread over the round puffed shoulder; a soft gray highlight on the ridge of each fold keeps them readable on the black cloth.
-Lighting: soft daylight from the upper left, so every fold has a clear shadow side.
-Background: plain white.
-The woman is an adult in her early twenties, about 7 heads tall.
-One single picture, one person, no panels. No text, letters, numbers or logos in the image.</pre><button type="button" class="bt cpb">コピーする</button></details></figure><figure><img src="assets/guide/gb_s2_3_sia_puff_back.svg" alt="シア — 後ろから見た肩。始まるのはやはり縫い目です。" width="600" height="400" loading="lazy"><figcaption>シア — 後ろから見た肩。始まるのはやはり縫い目です。</figcaption><details><summary>プロンプト</summary><pre>Illustration, wide 3:2, close-up of clothing.
-Style: clean anime illustration with crisp line art, two-tone cel shading and a visible cloth texture, in the same art style as reference image 1. Reference image 2 is only for the design and colors of the clothes; do not copy its pixel style or its multi-view layout.
-Person: Sia, a young adult woman in her early twenties, long straight jet-black hair. Clothes exactly as in the reference images: charcoal-black long-sleeved dress of firm woven cotton with puffed shoulders, white cuffs with two black buttons, white high collar with a large soft gray bow, long white frilled apron.
-Framing: the same kind of puffed shoulder seen from behind, arm hanging down, her long black hair moved to the other side, with the white apron strap visible. This one area fills most of the picture. Her face is outside the frame.
+Light: soft daylight from the upper left, so the form and every fold have a clear shadow side.
+This is a close-up of clothing. Do not zoom out and do not show the whole woman.
+The woman is an adult in her early twenties with long straight jet-black hair. Anatomy is natural and every arm is connected to the body. Plain white background.
+One single picture, no panels. No text, letters, numbers or logos in the image.</pre><button type="button" class="bt cpb">コピーする</button></details></figure><figure><span class="gw"><img src="assets/img/gb_s2_3_sia_puff_back.webp" alt="シア — 後ろから見た肩。始まるのはやはり縫い目です。" width="1200" height="800" loading="lazy"><img class="gov" src="assets/guide/gb_s2_3_sia_puff_back_on.svg" alt="" aria-hidden="true"></span><figcaption>シア — 後ろから見た肩。始まるのはやはり縫い目です。</figcaption><details><summary>プロンプト</summary><pre>Draw a new wide 3:2 close-up in the same art style as reference image 1: clean anime line art, two-tone cel shading and the same visible cloth texture.
+Reference image 1 shows the same woman's clothes close up. Use it for the art style, the fabric, the colors and the design of the clothes. Do not copy its framing.
+She wears a black woven dress with puffed shoulders and long sleeves, white cuffs with two black buttons, a white collar and a white frilled apron.
+New framing: one puffed shoulder of the black dress seen from behind, arm hanging down, her long black hair moved to the other side, with the white apron strap visible. This area fills most of the picture. Her face is outside the picture.
 Cloth: the extra black cloth is gathered into the curved shoulder seam. Short folds start at the seam and spread over the round back of the shoulder; a soft gray highlight marks the ridge of each fold.
-Lighting: soft daylight from the upper left, so every fold has a clear shadow side.
-Background: plain white.
-The woman is an adult in her early twenties, about 7 heads tall.
-One single picture, one person, no panels. No text, letters, numbers or logos in the image.</pre><button type="button" class="bt cpb">コピーする</button></details></figure><figure><img src="assets/guide/gb_s2_4_haru_coat_shoulder.svg" alt="ハル — 白衣の肩。縫い目の下に短いしわだけが残ります。" width="600" height="400" loading="lazy"><figcaption>ハル — 白衣の肩。縫い目の下に短いしわだけが残ります。</figcaption><details><summary>プロンプト</summary><pre>Illustration, wide 3:2, close-up of clothing.
-Style: clean anime illustration with crisp line art, two-tone cel shading and a visible cloth texture, in the same art style as reference image 1. Reference image 2 is only for the design and colors of the clothes; do not copy its pixel style or its multi-view layout.
-Person: Haru, a young adult woman in her early twenties, long straight pink hair with navy streaks. Clothes exactly as in the reference images: lavender fleece hoodie with white drawstrings over a white t-shirt, open white knee-length cotton lab coat, blue jeans with rolled-up hems, lavender sneakers with white laces.
-Framing: the round tip of one shoulder in the white lab coat and the top of the upper arm, arm hanging down. This one area fills most of the picture. Her face is outside the frame.
+Light: soft daylight from the upper left, so the form and every fold have a clear shadow side.
+This is a close-up of clothing. Do not zoom out and do not show the whole woman.
+The woman is an adult in her early twenties with long straight jet-black hair. Anatomy is natural and every arm is connected to the body. Plain white background.
+One single picture, no panels. No text, letters, numbers or logos in the image.</pre><button type="button" class="bt cpb">コピーする</button></details></figure><figure><span class="gw"><img src="assets/img/gb_s2_4_haru_coat_shoulder.webp" alt="ハル — 白衣の肩。縫い目の下に短いしわだけが残ります。" width="1200" height="800" loading="lazy"><img class="gov" src="assets/guide/gb_s2_4_haru_coat_shoulder_on.svg" alt="" aria-hidden="true"></span><figcaption>ハル — 白衣の肩。縫い目の下に短いしわだけが残ります。</figcaption><details><summary>プロンプト</summary><pre>Draw a new wide 3:2 close-up in the same art style as reference image 1: clean anime line art, two-tone cel shading and the same visible cloth texture.
+Reference image 1 shows the same woman's clothes close up. Use it for the art style, the fabric, the colors and the design of the clothes. Do not copy its framing.
+She wears an open white cotton lab coat over a lavender hoodie, and blue jeans with rolled-up hems.
+New framing: the round tip of one shoulder in the white lab coat and the top of the upper arm, arm hanging down. This area fills most of the picture. Her face is outside the picture.
 Cloth: the firm white cotton does not stretch. At the round shoulder tip, a curved sleeve seam takes in most of the extra cloth, and four small crisp folds remain just below the seam, with pale blue-gray shadows.
-Lighting: soft daylight from the upper left, so every fold has a clear shadow side.
-Background: plain white.
-The woman is an adult in her early twenties, about 7 heads tall.
-One single picture, one person, no panels. No text, letters, numbers or logos in the image.</pre><button type="button" class="bt cpb">コピーする</button></details></figure><figure><img src="assets/guide/gb_s2_5_haru_sneaker.svg" alt="ハル — スニーカーのつま先。点線で布をつなぎ、しわをなくします。" width="600" height="400" loading="lazy"><figcaption>ハル — スニーカーのつま先。点線で布をつなぎ、しわをなくします。</figcaption><details><summary>プロンプト</summary><pre>Illustration, wide 3:2, close-up of clothing.
-Style: clean anime illustration with crisp line art, two-tone cel shading and a visible cloth texture, in the same art style as reference image 1. Reference image 2 is only for the design and colors of the clothes; do not copy its pixel style or its multi-view layout.
-Person: Haru, a young adult woman in her early twenties, long straight pink hair with navy streaks. Clothes exactly as in the reference images: lavender fleece hoodie with white drawstrings over a white t-shirt, open white knee-length cotton lab coat, blue jeans with rolled-up hems, lavender sneakers with white laces.
-Framing: the round toe of one lavender sneaker seen from the front and slightly above, with the white laces and the rolled-up hem of the jeans at the top edge. This one area fills most of the picture. Her face is outside the frame.
-Cloth: the toe is shaped like half a ball. Instead of one flat sheet with wrinkles, the shoe is made of several curved pieces of lavender fabric sewn together, so the surface follows the round toe smoothly. The stitched seams between the pieces are clearly visible.
-Lighting: soft daylight from the upper left, so every fold has a clear shadow side.
-Background: plain white.
-The woman is an adult in her early twenties, about 7 heads tall.
-One single picture, one person, no panels. No text, letters, numbers or logos in the image.</pre><button type="button" class="bt cpb">コピーする</button></details></figure></div>
+Light: soft daylight from the upper left, so the form and every fold have a clear shadow side.
+This is a close-up of clothing. Do not zoom out and do not show the whole woman.
+The woman is an adult in her early twenties with long straight pink hair with navy streaks. Anatomy is natural and every arm is connected to the body. Plain white background.
+One single picture, no panels. No text, letters, numbers or logos in the image.</pre><button type="button" class="bt cpb">コピーする</button></details></figure><figure><span class="gw"><img src="assets/img/gb_s2_5_haru_sneaker.webp" alt="ハル — スニーカーのつま先。点線で布をつなぎ、しわをなくします。" width="1200" height="800" loading="lazy"><img class="gov" src="assets/guide/gb_s2_5_haru_sneaker_on.svg" alt="" aria-hidden="true"></span><figcaption>ハル — スニーカーのつま先。点線で布をつなぎ、しわをなくします。</figcaption><details><summary>プロンプト</summary><pre>Draw a new wide 3:2 close-up in the same art style as reference image 1: clean anime line art, two-tone cel shading and the same visible cloth texture.
+Reference image 1 shows the same woman's clothes close up. Use it for the art style, the fabric, the colors and the design of the clothes. Do not copy its framing.
+New framing: the round toe of one lavender sneaker seen from the front and slightly above, with the white laces and the rolled-up hem of the jeans at the top edge. This area fills most of the picture.
+Cloth: The toe is shaped like half a ball. Instead of one flat sheet with wrinkles, it is built from several curved pieces sewn together: a white rubber toe cap and lavender canvas panels. The surface follows the round toe smoothly, and the stitched seams between the pieces are clearly visible.
+Light: soft daylight from the upper left, so the form and every fold have a clear shadow side.
+This is a close-up of clothing. Do not zoom out and do not show the whole woman.
+The woman is an adult in her early twenties with long straight pink hair with navy streaks. Anatomy is natural and every arm is connected to the body. Plain white background.
+One single picture, no panels. No text, letters, numbers or logos in the image.</pre><button type="button" class="bt cpb">コピーする</button></details></figure></div>
+<p class="govr"><b>実際の結果</b> モアとシアの肩では、しわが一か所から扇のように広がります。シアの正面の絵には、頼んでいない絞りが袖の途中にもう一つでき、そこにもしわが集まりました。スニーカーのつま先はゴムと布をつないであるので、しわがなく丸いです。</p>
 </div></section>
 
 <section id="saddle"><div class="wrap">
@@ -379,47 +380,48 @@ One single picture, one person, no panels. No text, letters, numbers or logos in
 <p class="interp"><b>絵では</b>：引っぱりじわは布がいちばん足りない方向、つまり鞍が下に曲がった側に沿って伸びます。第3部の「引っぱりじわは二つの接点のあいだを結ぶ」といっしょに使うと、向きを決めやすくなります。</p>
 <h3 style="margin-top:24px">服を近くで見る — ガイド線とプロンプト</h3>
 <div class="glk"><span><i class="" style="background:#0b8f8a"></i>体の丸い形</span><span><i class="" style="background:#b5179e"></i>余る布・やわらかいしわ</span><span><i class="" style="background:#d6302b"></i>布が足りないときの引っぱりじわ</span><span><i class="d" style="background:#d6302b"></i>しわが始まるところ</span></div>
-<div class="gls"><figure><img src="assets/guide/gb_s3_1_sia_armpit.svg" alt="シア — ドレスの脇。まっすぐなしわが腰へ伸びます。" width="600" height="400" loading="lazy"><figcaption>シア — ドレスの脇。まっすぐなしわが腰へ伸びます。</figcaption><details><summary>プロンプト</summary><pre>Illustration, wide 3:2, close-up of clothing.
-Style: clean anime illustration with crisp line art, two-tone cel shading and a visible cloth texture, in the same art style as reference image 1. Reference image 2 is only for the design and colors of the clothes; do not copy its pixel style or its multi-view layout.
-Person: Sia, a young adult woman in her early twenties, long straight jet-black hair. Clothes exactly as in the reference images: charcoal-black long-sleeved dress of firm woven cotton with puffed shoulders, white cuffs with two black buttons, white high collar with a large soft gray bow, long white frilled apron.
-Framing: the armpit and the side of the body down to the apron waistband, with one arm raised high. This one area fills most of the picture. Her face is outside the frame.
+<label class="govt"><input type="checkbox" checked onchange="this.parentNode.nextElementSibling.classList.toggle('off',!this.checked)"> ガイド線を表示</label><div class="gls"><figure><span class="gw"><img src="assets/img/gb_s3_1_sia_armpit.webp" alt="シア — ドレスの脇。まっすぐなしわが腰へ伸びます。" width="1200" height="800" loading="lazy"><img class="gov" src="assets/guide/gb_s3_1_sia_armpit_on.svg" alt="" aria-hidden="true"></span><figcaption>シア — ドレスの脇。まっすぐなしわが腰へ伸びます。</figcaption><details><summary>プロンプト</summary><pre>Draw a new wide 3:2 close-up in the same art style as reference image 1: clean anime line art, two-tone cel shading and the same visible cloth texture.
+Reference image 1 shows the same woman's clothes close up. Use it for the art style, the fabric, the colors and the design of the clothes. Do not copy its framing.
+She wears a black woven dress with puffed shoulders and long sleeves, white cuffs with two black buttons, a white collar and a white frilled apron.
+New framing: the armpit and the side of the body down to the apron waistband, with one arm raised high. This area fills most of the picture. Her face is outside the picture.
 Cloth: the firm black cloth does not stretch and there is not enough of it at the armpit. Five straight, tight folds run diagonally from the armpit down toward the waist; a soft gray highlight on each ridge keeps them readable on the black cloth.
-Lighting: soft daylight from the upper left, so every fold has a clear shadow side.
-Background: plain white.
-The woman is an adult in her early twenties, about 7 heads tall.
-One single picture, one person, no panels. No text, letters, numbers or logos in the image.</pre><button type="button" class="bt cpb">コピーする</button></details></figure><figure><img src="assets/guide/gb_s3_2_moa_armpit.svg" alt="モア — カーディガンの脇。伸びるので薄いしわだけが残ります。" width="600" height="400" loading="lazy"><figcaption>モア — カーディガンの脇。伸びるので薄いしわだけが残ります。</figcaption><details><summary>プロンプト</summary><pre>Illustration, wide 3:2, close-up of clothing.
-Style: clean anime illustration with crisp line art, two-tone cel shading and a visible cloth texture, in the same art style as reference image 1. Reference image 2 is only for the design and colors of the clothes; do not copy its pixel style or its multi-view layout.
-Person: Moa, a young adult woman in her early twenties, long wavy ash-beige hair. Clothes exactly as in the reference images: camel knit cardigan with ribbed cuffs, white shirt with a red and navy plaid bow tie, white frilled apron, black skirt.
-Framing: the armpit and the side of the body, with one arm raised high. This one area fills most of the picture. Her face is outside the frame.
+Light: soft daylight from the upper left, so the form and every fold have a clear shadow side.
+This is a close-up of clothing. Do not zoom out and do not show the whole woman.
+The woman is an adult in her early twenties with long straight jet-black hair. Anatomy is natural and every arm is connected to the body. Plain white background.
+One single picture, no panels. No text, letters, numbers or logos in the image.</pre><button type="button" class="bt cpb">コピーする</button></details></figure><figure><span class="gw"><img src="assets/img/gb_s3_2_moa_armpit.webp" alt="モア — カーディガンの脇。伸びるので薄いしわだけが残ります。" width="1200" height="800" loading="lazy"><img class="gov" src="assets/guide/gb_s3_2_moa_armpit_on.svg" alt="" aria-hidden="true"></span><figcaption>モア — カーディガンの脇。伸びるので薄いしわだけが残ります。</figcaption><details><summary>プロンプト</summary><pre>Draw a new wide 3:2 close-up in the same art style as reference image 1: clean anime line art, two-tone cel shading and the same visible cloth texture.
+Reference image 1 shows the same woman's clothes close up. Use it for the art style, the fabric, the colors and the design of the clothes. Do not copy its framing.
+She wears a loose camel knit cardigan with ribbed cuffs over a white shirt and a white frilled apron.
+New framing: the armpit and the side of the body, with one arm raised high. This area fills most of the picture. Her face is outside the picture.
 Cloth: the camel knit stretches, so it follows the hollow of the armpit. Only two or three faint, soft folds curve around the armpit, and the knit stitches look slightly pulled open there.
-Lighting: soft daylight from the upper left, so every fold has a clear shadow side.
-Background: plain white.
-The woman is an adult in her early twenties, about 7 heads tall.
-One single picture, one person, no panels. No text, letters, numbers or logos in the image.</pre><button type="button" class="bt cpb">コピーする</button></details></figure><figure><img src="assets/guide/gb_s3_3_haru_coat_armpit.svg" alt="ハル — 白衣の脇。かたい布なので、しわがまっすぐで太くなります。" width="600" height="400" loading="lazy"><figcaption>ハル — 白衣の脇。かたい布なので、しわがまっすぐで太くなります。</figcaption><details><summary>プロンプト</summary><pre>Illustration, wide 3:2, close-up of clothing.
-Style: clean anime illustration with crisp line art, two-tone cel shading and a visible cloth texture, in the same art style as reference image 1. Reference image 2 is only for the design and colors of the clothes; do not copy its pixel style or its multi-view layout.
-Person: Haru, a young adult woman in her early twenties, long straight pink hair with navy streaks. Clothes exactly as in the reference images: lavender fleece hoodie with white drawstrings over a white t-shirt, open white knee-length cotton lab coat, blue jeans with rolled-up hems, lavender sneakers with white laces.
-Framing: the armpit and the side of the body in the white lab coat, with one arm raised high. This one area fills most of the picture. Her face is outside the frame.
+Light: soft daylight from the upper left, so the form and every fold have a clear shadow side.
+This is a close-up of clothing. Do not zoom out and do not show the whole woman.
+The woman is an adult in her early twenties with long wavy ash-beige hair. Anatomy is natural and every arm is connected to the body. Plain white background.
+One single picture, no panels. No text, letters, numbers or logos in the image.</pre><button type="button" class="bt cpb">コピーする</button></details></figure><figure><span class="gw"><img src="assets/img/gb_s3_3_haru_coat_armpit.webp" alt="ハル — 白衣の脇。かたい布なので、しわがまっすぐで太くなります。" width="1200" height="800" loading="lazy"><img class="gov" src="assets/guide/gb_s3_3_haru_coat_armpit_on.svg" alt="" aria-hidden="true"></span><figcaption>ハル — 白衣の脇。かたい布なので、しわがまっすぐで太くなります。</figcaption><details><summary>プロンプト</summary><pre>Draw a new wide 3:2 close-up in the same art style as reference image 1: clean anime line art, two-tone cel shading and the same visible cloth texture.
+Reference image 1 shows the same woman's clothes close up. Use it for the art style, the fabric, the colors and the design of the clothes. Do not copy its framing.
+She wears an open white cotton lab coat over a lavender hoodie, and blue jeans with rolled-up hems.
+New framing: the armpit and the side of the body in the white lab coat, with one arm raised high. This area fills most of the picture. Her face is outside the picture.
 Cloth: the firm white cotton does not stretch and there is not enough of it at the armpit. Five straight, sharp folds run diagonally from the armpit toward the waist, with pale blue-gray shadows, and the side of the coat is pulled upward.
-Lighting: soft daylight from the upper left, so every fold has a clear shadow side.
-Background: plain white.
-The woman is an adult in her early twenties, about 7 heads tall.
-One single picture, one person, no panels. No text, letters, numbers or logos in the image.</pre><button type="button" class="bt cpb">コピーする</button></details></figure><figure><img src="assets/guide/gb_s3_4_haru_hoodie_armpit.svg" alt="ハル — パーカーの脇。しわが広くて丸いです。" width="600" height="400" loading="lazy"><figcaption>ハル — パーカーの脇。しわが広くて丸いです。</figcaption><details><summary>プロンプト</summary><pre>Illustration, wide 3:2, close-up of clothing.
-Style: clean anime illustration with crisp line art, two-tone cel shading and a visible cloth texture, in the same art style as reference image 1. Reference image 2 is only for the design and colors of the clothes; do not copy its pixel style or its multi-view layout.
-Person: Haru, a young adult woman in her early twenties, long straight pink hair with navy streaks. Clothes exactly as in the reference images: lavender fleece hoodie with white drawstrings over a white t-shirt, open white knee-length cotton lab coat, blue jeans with rolled-up hems, lavender sneakers with white laces.
-Framing: the armpit and the side of the body in the lavender hoodie, with one arm raised high. She has taken off the lab coat. This one area fills most of the picture. Her face is outside the frame.
+Light: soft daylight from the upper left, so the form and every fold have a clear shadow side.
+This is a close-up of clothing. Do not zoom out and do not show the whole woman.
+The woman is an adult in her early twenties with long straight pink hair with navy streaks. Anatomy is natural and every arm is connected to the body. Plain white background.
+One single picture, no panels. No text, letters, numbers or logos in the image.</pre><button type="button" class="bt cpb">コピーする</button></details></figure><figure><span class="gw"><img src="assets/img/gb_s3_4_haru_hoodie_armpit.webp" alt="ハル — パーカーの脇。しわが広くて丸いです。" width="1200" height="800" loading="lazy"><img class="gov" src="assets/guide/gb_s3_4_haru_hoodie_armpit_on.svg" alt="" aria-hidden="true"></span><figcaption>ハル — パーカーの脇。しわが広くて丸いです。</figcaption><details><summary>プロンプト</summary><pre>Draw a new wide 3:2 close-up in the same art style as reference image 1: clean anime line art, two-tone cel shading and the same visible cloth texture.
+Reference image 1 shows the same woman's clothes close up. Use it for the art style, the fabric, the colors and the design of the clothes. Do not copy its framing.
+She wears an open white cotton lab coat over a lavender hoodie, and blue jeans with rolled-up hems.
+New framing: the armpit and the side of the body in the lavender hoodie, with one arm raised high. She has taken off the lab coat. This area fills most of the picture. Her face is outside the picture.
 Cloth: the thick lavender fleece stretches a little. Three wide, soft, rounded folds run from the armpit toward the waist, clearly softer than the folds of a stiff cotton shirt.
-Lighting: soft daylight from the upper left, so every fold has a clear shadow side.
-Background: plain white.
-The woman is an adult in her early twenties, about 7 heads tall.
-One single picture, one person, no panels. No text, letters, numbers or logos in the image.</pre><button type="button" class="bt cpb">コピーする</button></details></figure><figure><img src="assets/guide/gb_s3_5_moa_neck.svg" alt="モア — 首の横。短いしわが肩へ伸びます。" width="600" height="400" loading="lazy"><figcaption>モア — 首の横。短いしわが肩へ伸びます。</figcaption><details><summary>プロンプト</summary><pre>Illustration, wide 3:2, close-up of clothing.
-Style: clean anime illustration with crisp line art, two-tone cel shading and a visible cloth texture, in the same art style as reference image 1. Reference image 2 is only for the design and colors of the clothes; do not copy its pixel style or its multi-view layout.
-Person: Moa, a young adult woman in her early twenties, long wavy ash-beige hair. Clothes exactly as in the reference images: camel knit cardigan with ribbed cuffs, white shirt with a red and navy plaid bow tie, white frilled apron, black skirt.
-Framing: the side of the neck where it curves into the shoulder, showing the white shirt collar and the edge of the camel cardigan. This one area fills most of the picture. Her face is outside the frame.
+Light: soft daylight from the upper left, so the form and every fold have a clear shadow side.
+This is a close-up of clothing. Do not zoom out and do not show the whole woman.
+The woman is an adult in her early twenties with long straight pink hair with navy streaks. Anatomy is natural and every arm is connected to the body. Plain white background.
+One single picture, no panels. No text, letters, numbers or logos in the image.</pre><button type="button" class="bt cpb">コピーする</button></details></figure><figure><span class="gw"><img src="assets/img/gb_s3_5_moa_neck.webp" alt="モア — 首の横。短いしわが肩へ伸びます。" width="1200" height="800" loading="lazy"><img class="gov" src="assets/guide/gb_s3_5_moa_neck_on.svg" alt="" aria-hidden="true"></span><figcaption>モア — 首の横。短いしわが肩へ伸びます。</figcaption><details><summary>プロンプト</summary><pre>Draw a new wide 3:2 close-up in the same art style as reference image 1: clean anime line art, two-tone cel shading and the same visible cloth texture.
+Reference image 1 shows the same woman's clothes close up. Use it for the art style, the fabric, the colors and the design of the clothes. Do not copy its framing.
+She wears a loose camel knit cardigan with ribbed cuffs over a white shirt and a white frilled apron.
+New framing: the side of the neck where it curves into the shoulder, showing the white shirt collar and the edge of the camel cardigan. This area fills most of the picture. Her face is outside the picture.
 Cloth: this area curves like a saddle: up along the neck and out along the shoulder. The white shirt cloth is pulled a little tight here, so three short straight folds run from the base of the collar out toward the shoulder.
-Lighting: soft daylight from the upper left, so every fold has a clear shadow side.
-Background: plain white.
-The woman is an adult in her early twenties, about 7 heads tall.
-One single picture, one person, no panels. No text, letters, numbers or logos in the image.</pre><button type="button" class="bt cpb">コピーする</button></details></figure></div>
+Light: soft daylight from the upper left, so the form and every fold have a clear shadow side.
+This is a close-up of clothing. Do not zoom out and do not show the whole woman.
+The woman is an adult in her early twenties with long wavy ash-beige hair. Anatomy is natural and every arm is connected to the body. Plain white background.
+One single picture, no panels. No text, letters, numbers or logos in the image.</pre><button type="button" class="bt cpb">コピーする</button></details></figure></div>
+<p class="govr"><b>実際の結果</b> シアのドレスとハルの白衣では、脇の一点からまっすぐなしわがぴんと伸びます。モアのカーディガンは編み目が開き、曲がったしわが少しだけできました。パーカーのしわは広くて丸いです。同じポーズでも、布がどれだけ伸びるかでしわが変わります。</p>
 </div></section>
 
 <section id="lab"><div class="wrap">

@@ -13,5 +13,16 @@
 - 글자·숫자·로고는 그림 안에 넣지 않음
 - 수위: 연구실 공통 기준
 
-## 프롬프트 (영문, 그대로 복사)
-16-bit SNES-era RPG pixel art, crisp pixel edges, no anti-aliasing, clean white laboratory background, 3:2 composition. An art studio: a girl model in a cardigan stands with small gathered folds at the shoulder point; a fruit-fly researcher holds a round fabric patch against a mannequin shoulder and inspects the extra folded edge with a magnifier; an abacus-bearing robot proudly drags in a huge sheet of fabric. No text.
+## 프롬프트 (영문, 2027-01-01 고침)
+참고 그림 순서: 1 표지 cover_03(화풍) · 2 moa_sheet · 3 fruitfly_sprites_6 · 4 jupanbot_ref_genspark_v0
+
+Illustration, wide 3:2.
+Style: 16-bit RPG pixel art in the same look as Image 1 (crisp small pixels, bold dark outlines, bright daylight). Use Image 1 for the art style only, not for its scene.
+Setting: a tidy sewing studio inside a laboratory, white walls and a mostly white, uncluttered background, soft daylight from the upper left.
+Layout: three characters, full bodies inside the frame, clearly separated. Moa on the left, the fruit fly researcher with a dress-form mannequin in the center (the main focus), the robot entering from the right.
+Person 1, Moa (Image 2): adult woman in her twenties, waist-long wavy ash-beige hair, white frilled headband, one white ribbon above her LEFT ear, amber eyes, mustard cardigan over her white apron outfit with a dark red bow tie. She stands relaxed and looks curiously at her own shoulder. Her cardigan sleeves are smooth along the upper arms, but several small gathered folds bunch up right at the tips of her shoulders.
+Character 2, the fruit fly researcher (Image 3): small black fruit fly with big red compound eyes, blue helmet with a gold stripe and pink and blue cables, white lab coat, transparent wings. It hovers beside the mannequin, holds a round flat piece of light teal cloth on the rounded shoulder of the mannequin with one hand, and looks through a magnifying glass at the edge of the cloth.
+Key detail, large and easy to read: the center of the round cloth lies flat on the shoulder, but all around its edge there is too much cloth, so the edge rises into four or five small wavy folds.
+Character 3, the robot (Image 4): boxy beige retro monitor robot with a dark green screen face and mint pixel eyes, a wooden abacus on its chest, gray segmented arms, two small tank treads. It proudly drags in one huge plain cream sheet of cloth that trails on the floor behind it, confident smile on the screen.
+All human characters are adults with adult faces and adult proportions of about 7 heads tall; never childlike.
+No school building or classroom. Not resembling any real person; no text, letters, numbers or logos in the image.

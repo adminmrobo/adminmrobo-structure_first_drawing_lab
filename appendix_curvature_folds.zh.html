@@ -40,7 +40,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
 <title>特别篇 · 平坦的布与圆润的身体 — 产生褶皱的数学 — 先画结构研究室</title>
 <meta name="description" content="用周长计算确认：用平坦的布（曲率0）包裹圆柱·球·马鞍面形状的身体时，布为什么会合身、多余或不足；并通过实验学习如何用身体的曲率决定褶皱·省道的位置。">
-<meta property="og:title" content="特别篇 · 平坦的布与圆润的身体 — 产生褶皱的数学"><meta property="og:description" content="用高斯曲率决定衣服褶皱与省道位置的特别篇"><meta property="og:image" content="https://adminmrobo.github.io/adminmrobo-structure_first_drawing_lab/assets/og/og_cloth.jpg">
+<meta property="og:title" content="特别篇 · 平坦的布与圆润的身体 — 产生褶皱的数学"><meta property="og:description" content="用高斯曲率决定衣服褶皱与省道位置的特别篇"><meta property="og:image" content="https://adminmrobo.github.io/adminmrobo-structure_first_drawing_lab/assets/og/og_cloth_cover.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -213,6 +213,8 @@ details.code code{background:var(--panel2);padding:1px 6px;border-radius:6px}
 </style>
 </head>
 <body>
+<style>/* cover */.cover{margin:18px auto 0;max-width:1080px;padding:0 18px}.cover .frame{position:relative;aspect-ratio:16/9;border:1px solid var(--rule);border-radius:16px;overflow:hidden;background:#fff}.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}</style>
+<div class="cover"><div class="frame"><img src="assets/img/cover_cloth.webp" alt="实验室桌子 · 大家观察盖在圆柱、球和马鞍形上的布" width="1600" height="900" fetchpriority="high" decoding="async"></div></div>
 <header><div class="wrap">
 <span class="kicker">特别篇 · 布的几何学</span>
 <h1>平坦的布与圆润的身体 — 产生褶皱的数学</h1>
@@ -453,6 +455,7 @@ One single picture, no panels. No text, letters, numbers or logos in the image.<
 
 <section id="use"><div class="wrap">
 <h2>用于绘画与AI提示词</h2>
+<figure class="scene"><div class="frame" style="aspect-ratio:16/9"><img class="sc" src="assets/img/gb_cloth_dress.webp" alt="在人台的衣服上，前臂光滑，肩部聚起褶皱。西娅举着平坦的布，茉雅把同样的布盖在球上。腋下的拉紧褶皱在这张图里不明显，请和阶段3的特写一起看。" width="1200" height="675" loading="lazy"></div><figcaption>在人台的衣服上，前臂光滑，肩部聚起褶皱。西娅举着平坦的布，茉雅把同样的布盖在球上。腋下的拉紧褶皱在这张图里不明显，请和阶段3的特写一起看。</figcaption></figure>
 <div class="tw"><table class="tb"><thead><tr><th>身体的曲率</th><th>例</th><th>布的状态</th><th>要画的褶皱</th><th>提示词句子示例</th></tr></thead><tbody>
 <tr><td>K = 0（圆柱）</td><td>伸直的小臂·小腿</td><td>正好合身</td><td>几乎没有，只有环线</td><td>smooth sleeve on straight forearm, no wrinkles</td></tr>
 <tr><td>K &gt; 0（球）</td><td>肩头·胸部·膝盖·臀部</td><td>多余</td><td>向边缘聚拢的聚拢褶、省道线</td><td>soft gathered folds converging at the shoulder point</td></tr>

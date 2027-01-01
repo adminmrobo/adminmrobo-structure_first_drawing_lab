@@ -40,7 +40,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
 <title>Special Chapter · Flat cloth and a round body — the math of wrinkles — Structure-First Drawing Lab</title>
 <meta name="description" content="Use circumference calculations to see why flat cloth (curvature 0) fits, has extra or falls short when wrapping body parts shaped like cylinders, balls and saddles, and experiment with placing wrinkles and darts by the body's curvature.">
-<meta property="og:title" content="Special Chapter · Flat cloth and a round body — the math of wrinkles"><meta property="og:description" content="A special chapter that places clothing wrinkles and darts using Gaussian curvature"><meta property="og:image" content="https://adminmrobo.github.io/adminmrobo-structure_first_drawing_lab/assets/og/og_cloth.jpg">
+<meta property="og:title" content="Special Chapter · Flat cloth and a round body — the math of wrinkles"><meta property="og:description" content="A special chapter that places clothing wrinkles and darts using Gaussian curvature"><meta property="og:image" content="https://adminmrobo.github.io/adminmrobo-structure_first_drawing_lab/assets/og/og_cloth_cover.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -213,6 +213,8 @@ details.code code{background:var(--panel2);padding:1px 6px;border-radius:6px}
 </style>
 </head>
 <body>
+<style>/* cover */.cover{margin:18px auto 0;max-width:1080px;padding:0 18px}.cover .frame{position:relative;aspect-ratio:16/9;border:1px solid var(--rule);border-radius:16px;overflow:hidden;background:#fff}.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}</style>
+<div class="cover"><div class="frame"><img src="assets/img/cover_cloth.webp" alt="Lab table · the lab family looks at cloth draped over a cylinder, a ball, and a saddle shape" width="1600" height="900" fetchpriority="high" decoding="async"></div></div>
 <header><div class="wrap">
 <span class="kicker">Special Chapter · The Geometry of Cloth</span>
 <h1>Flat cloth and a round body — the math of wrinkles</h1>
@@ -453,6 +455,7 @@ One single picture, no panels. No text, letters, numbers or logos in the image.<
 
 <section id="use"><div class="wrap">
 <h2>Using it in drawings and AI prompts</h2>
+<figure class="scene"><div class="frame" style="aspect-ratio:16/9"><img class="sc" src="assets/img/gb_cloth_dress.webp" alt="On the dress form, the forearm is smooth and folds gather at the shoulder. Sia holds up a flat cloth, and Moa drapes the same cloth over a ball. The tension folds at the armpit are hard to see here, so look at the stage 3 close-ups as well." width="1200" height="675" loading="lazy"></div><figcaption>On the dress form, the forearm is smooth and folds gather at the shoulder. Sia holds up a flat cloth, and Moa drapes the same cloth over a ball. The tension folds at the armpit are hard to see here, so look at the stage 3 close-ups as well.</figcaption></figure>
 <div class="tw"><table class="tb"><thead><tr><th>Body curvature</th><th>Examples</th><th>Cloth state</th><th>Folds to draw</th><th>Example prompt phrase</th></tr></thead><tbody>
 <tr><td>K = 0 (cylinder)</td><td>Straight forearm · calf</td><td>Fits exactly</td><td>Almost none, only ring lines</td><td>smooth sleeve on straight forearm, no wrinkles</td></tr>
 <tr><td>K &gt; 0 (ball)</td><td>Shoulder point · chest · knee · buttocks</td><td>Extra</td><td>Gathered folds converging at the edge, dart lines</td><td>soft gathered folds converging at the shoulder point</td></tr>

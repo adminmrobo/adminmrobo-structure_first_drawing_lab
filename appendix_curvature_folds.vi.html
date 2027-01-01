@@ -40,7 +40,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
 <title>Chương đặc biệt · Vải phẳng và cơ thể tròn — toán học tạo ra nếp nhăn — Phòng nghiên cứu Vẽ cấu trúc trước</title>
 <meta name="description" content="Kiểm chứng bằng phép tính chu vi vì sao vải phẳng (độ cong 0) khi bọc cơ thể dạng trụ · cầu · yên ngựa lại vừa, thừa hoặc thiếu, và thử nghiệm cách xác định vị trí nếp nhăn · chiết ly bằng độ cong của cơ thể.">
-<meta property="og:title" content="Chương đặc biệt · Vải phẳng và cơ thể tròn — toán học tạo ra nếp nhăn"><meta property="og:description" content="Chương đặc biệt xác định vị trí nếp nhăn quần áo và chiết ly bằng độ cong Gauss"><meta property="og:image" content="https://adminmrobo.github.io/adminmrobo-structure_first_drawing_lab/assets/og/og_cloth.jpg">
+<meta property="og:title" content="Chương đặc biệt · Vải phẳng và cơ thể tròn — toán học tạo ra nếp nhăn"><meta property="og:description" content="Chương đặc biệt xác định vị trí nếp nhăn quần áo và chiết ly bằng độ cong Gauss"><meta property="og:image" content="https://adminmrobo.github.io/adminmrobo-structure_first_drawing_lab/assets/og/og_cloth_cover.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -213,6 +213,8 @@ details.code code{background:var(--panel2);padding:1px 6px;border-radius:6px}
 </style>
 </head>
 <body>
+<style>/* cover */.cover{margin:18px auto 0;max-width:1080px;padding:0 18px}.cover .frame{position:relative;aspect-ratio:16/9;border:1px solid var(--rule);border-radius:16px;overflow:hidden;background:#fff}.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}</style>
+<div class="cover"><div class="frame"><img src="assets/img/cover_cloth.webp" alt="Bàn phòng nghiên cứu · mọi người quan sát vải phủ lên hình trụ, quả cầu và hình yên ngựa" width="1600" height="900" fetchpriority="high" decoding="async"></div></div>
 <header><div class="wrap">
 <span class="kicker">Chương đặc biệt · Hình học của vải</span>
 <h1>Vải phẳng và cơ thể tròn — toán học tạo ra nếp nhăn</h1>
@@ -453,6 +455,7 @@ One single picture, no panels. No text, letters, numbers or logos in the image.<
 
 <section id="use"><div class="wrap">
 <h2>Dùng khi vẽ và viết prompt AI</h2>
+<figure class="scene"><div class="frame" style="aspect-ratio:16/9"><img class="sc" src="assets/img/gb_cloth_dress.webp" alt="Trên ma-nơ-canh, cẳng tay phẳng mượt còn nếp dồn lại ở vai. Sia cầm tấm vải phẳng, Moa phủ tấm vải như vậy lên quả cầu. Nếp căng ở nách khó thấy trong hình này, nên hãy xem thêm các ảnh cận cảnh ở bước 3." width="1200" height="675" loading="lazy"></div><figcaption>Trên ma-nơ-canh, cẳng tay phẳng mượt còn nếp dồn lại ở vai. Sia cầm tấm vải phẳng, Moa phủ tấm vải như vậy lên quả cầu. Nếp căng ở nách khó thấy trong hình này, nên hãy xem thêm các ảnh cận cảnh ở bước 3.</figcaption></figure>
 <div class="tw"><table class="tb"><thead><tr><th>Độ cong cơ thể</th><th>Ví dụ</th><th>Trạng thái vải</th><th>Nếp nhăn cần vẽ</th><th>Ví dụ câu prompt</th></tr></thead><tbody>
 <tr><td>K = 0 (hình trụ)</td><td>Cẳng tay · bắp chân duỗi thẳng</td><td>Vừa khít</td><td>Hầu như không có, chỉ có đường vòng</td><td>smooth sleeve on straight forearm, no wrinkles</td></tr>
 <tr><td>K &gt; 0 (quả cầu)</td><td>Đầu vai · ngực · đầu gối · mông</td><td>Thừa</td><td>Nếp dồn tụ về mép, đường chiết ly</td><td>soft gathered folds converging at the shoulder point</td></tr>

@@ -40,7 +40,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
 <title>Специальная глава · Плоская ткань и круглое тело — математика складок — Лаборатория рисования «сначала структура»</title>
 <meta name="description" content="Расчётом длины окружности выясняем, почему плоская ткань (кривизна 0) садится точно, остаётся лишней или её не хватает, когда она облегает тело в форме цилиндра, шара или седла, и экспериментируем с тем, как определять места складок и вытачек по кривизне тела.">
-<meta property="og:title" content="Специальная глава · Плоская ткань и круглое тело — математика складок"><meta property="og:description" content="Специальная глава о том, как по гауссовой кривизне определять места складок одежды и вытачек"><meta property="og:image" content="https://adminmrobo.github.io/adminmrobo-structure_first_drawing_lab/assets/og/og_cloth.jpg">
+<meta property="og:title" content="Специальная глава · Плоская ткань и круглое тело — математика складок"><meta property="og:description" content="Специальная глава о том, как по гауссовой кривизне определять места складок одежды и вытачек"><meta property="og:image" content="https://adminmrobo.github.io/adminmrobo-structure_first_drawing_lab/assets/og/og_cloth_cover.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -213,6 +213,8 @@ details.code code{background:var(--panel2);padding:1px 6px;border-radius:6px}
 </style>
 </head>
 <body>
+<style>/* cover */.cover{margin:18px auto 0;max-width:1080px;padding:0 18px}.cover .frame{position:relative;aspect-ratio:16/9;border:1px solid var(--rule);border-radius:16px;overflow:hidden;background:#fff}.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}</style>
+<div class="cover"><div class="frame"><img src="assets/img/cover_cloth.webp" alt="Стол в лаборатории · все рассматривают ткань на цилиндре, шаре и седле" width="1600" height="900" fetchpriority="high" decoding="async"></div></div>
 <header><div class="wrap">
 <span class="kicker">Специальная глава · Геометрия ткани</span>
 <h1>Плоская ткань и круглое тело — математика складок</h1>
@@ -453,6 +455,7 @@ One single picture, no panels. No text, letters, numbers or logos in the image.<
 
 <section id="use"><div class="wrap">
 <h2>Использование в рисунках и промптах для ИИ</h2>
+<figure class="scene"><div class="frame" style="aspect-ratio:16/9"><img class="sc" src="assets/img/gb_cloth_dress.webp" alt="На манекене видно: на предплечье ткань гладкая, а на плече собираются складки. Сия держит плоскую ткань, а Моа накрывает такой же тканью шар. Складки натяжения под мышкой здесь почти не видны, поэтому посмотрите и крупные планы этапа 3." width="1200" height="675" loading="lazy"></div><figcaption>На манекене видно: на предплечье ткань гладкая, а на плече собираются складки. Сия держит плоскую ткань, а Моа накрывает такой же тканью шар. Складки натяжения под мышкой здесь почти не видны, поэтому посмотрите и крупные планы этапа 3.</figcaption></figure>
 <div class="tw"><table class="tb"><thead><tr><th>Кривизна тела</th><th>Примеры</th><th>Состояние ткани</th><th>Какие складки рисовать</th><th>Пример фразы для промпта</th></tr></thead><tbody>
 <tr><td>K = 0 (цилиндр)</td><td>Выпрямленные предплечья·голени</td><td>Садится точно</td><td>Почти нет, только кольцевые линии</td><td>smooth sleeve on straight forearm, no wrinkles</td></tr>
 <tr><td>K &gt; 0 (шар)</td><td>Край плеча·грудь·колени·ягодицы</td><td>Избыток</td><td>Сборки, сходящиеся к краю, линии вытачек</td><td>soft gathered folds converging at the shoulder point</td></tr>

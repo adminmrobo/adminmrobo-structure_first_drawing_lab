@@ -26,3 +26,7 @@ Key detail, large and easy to read: the center of the round cloth lies flat on t
 Character 3, the robot (Image 4): boxy beige retro monitor robot with a dark green screen face and mint pixel eyes, a wooden abacus on its chest, gray segmented arms, two small tank treads. It proudly drags in one huge plain cream sheet of cloth that trails on the floor behind it, confident smile on the screen.
 All human characters are adults with adult faces and adult proportions of about 7 heads tall; never childlike.
 No school building or classroom. Not resembling any real person; no text, letters, numbers or logos in the image.
+
+## 결과 (2027-01-01)
+- GPT로 만든 1장을 `assets/img/gb_draw_01.webp`(1536×1024)로 넣음.
+- 모아의 리본이 오른쪽 귀 쪽에 나와, 설정(왼쪽 귀 위)에 맞게 그림 전체를 좌우로 뒤집음.

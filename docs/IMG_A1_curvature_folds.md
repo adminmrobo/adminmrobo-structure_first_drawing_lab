@@ -1,4 +1,4 @@
-# 장면 그림 지시문 — 부록 · 곡률 편 (appendix_curvature_folds.html)
+# 장면 그림 지시문 — 특별편 · 천의 기하학 (appendix_curvature_folds.html)
 
 자리: `figure.scene[data-img="gb_draw_01"]` · 파일이 없으면 캐릭터 대체 표지가 보입니다.
 

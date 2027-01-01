@@ -52,7 +52,7 @@
 | 5부 | `05_pixel_to_real.html` | 캐릭터 고정 문장, 화풍 바꾸기, 원본 반영 강도, 포즈·선화·깊이 가이드, 프롬프트 조립 실습 |
 | 6부 | `06_failure_lab.html` | 의도적 실패 8종 진단(증상 → 원인 → 원리 → 고치는 프롬프트) |
 | 7부 | `practice/index.html` | 실전 연습장: 촬영 스튜디오·의상실·프롬프트 공방·진단 데스크 |
-| 부록 · 곡률 편 | `appendix_curvature_folds.html` | 평평한 천과 둥근 몸 — 어깨는 모이고 겨드랑이는 당기는 까닭을 곡률로 잽니다. |
+| 특별편 · 천의 기하학 | `appendix_curvature_folds.html` | 평평한 천과 둥근 몸 — 어깨는 모이고 겨드랑이는 당기는 까닭을 곡률로 잽니다. |
 
 모든 실험은 외부 라이브러리 없이 동작하며, 그림 파일이 없어도 페이지가 완성 상태입니다.
 
@@ -130,7 +130,7 @@ This series is available in the original Korean and six translated editions.
 | Part 5 | `05_pixel_to_real.html` | Fixed character sentences, style change, original-reference strength, pose/line/depth guides, prompt assembly practice |
 | Part 6 | `06_failure_lab.html` | Diagnosis of 8 deliberate failures (symptom → cause → principle → prompt to fix it) |
 | Part 7 | `practice/index.html` | Practice range: photo studio, wardrobe, prompt workshop, diagnosis desk |
-| 부록 · 곡률 편 | `appendix_curvature_folds.html` | 평평한 천과 둥근 몸 — 어깨는 모이고 겨드랑이는 당기는 까닭을 곡률로 잽니다. |
+| 특별편 · 천의 기하학 | `appendix_curvature_folds.html` | 평평한 천과 둥근 몸 — 어깨는 모이고 겨드랑이는 당기는 까닭을 곡률로 잽니다. |
 
 Every experiment runs without external libraries, and the page is complete even without image files.
 
@@ -206,7 +206,7 @@ Character names, settings, and art may not be used without permission from the c
 | 第5部 | `05_pixel_to_real.html` | 角色固定句子、画风转换、原图保留强度、姿势·线稿·深度引导图、提示词组装练习 |
 | 第6部 | `06_failure_lab.html` | 刻意制造的 8 种失败诊断（症状 → 原因 → 原理 → 修改提示词） |
 | 第7部 | `practice/index.html` | 实战练习场：拍摄棚·服装间·提示词工坊·诊断台 |
-| 부록 · 곡률 편 | `appendix_curvature_folds.html` | 평평한 천과 둥근 몸 — 어깨는 모이고 겨드랑이는 당기는 까닭을 곡률로 잽니다. |
+| 특별편 · 천의 기하학 | `appendix_curvature_folds.html` | 평평한 천과 둥근 몸 — 어깨는 모이고 겨드랑이는 당기는 까닭을 곡률로 잽니다. |
 
 所有实验都不依赖外部库运行，即使没有图片文件，页面也是完整的。
 
@@ -282,7 +282,7 @@ python3 build/check_missions.py # 실전 연습장 미션 판정 점검 (로컬 
 | 5部 | `05_pixel_to_real.html` | キャラクターの固定の文、画風の変え方、元画像の反映強度、ポーズ・線画・深度のガイド、プロンプトの組み立て練習 |
 | 6部 | `06_failure_lab.html` | 意図的な失敗8種の診断（症状 → 原因 → 原理 → 直すプロンプト） |
 | 7部 | `practice/index.html` | 実戦練習場：撮影スタジオ・衣装室・プロンプト工房・診断デスク |
-| 부록 · 곡률 편 | `appendix_curvature_folds.html` | 평평한 천과 둥근 몸 — 어깨는 모이고 겨드랑이는 당기는 까닭을 곡률로 잽니다. |
+| 특별편 · 천의 기하학 | `appendix_curvature_folds.html` | 평평한 천과 둥근 몸 — 어깨는 모이고 겨드랑이는 당기는 까닭을 곡률로 잽니다. |
 
 全ての実験は外部ライブラリなしで動き、絵のファイルがなくてもページは完成した状態です。
 
@@ -358,7 +358,7 @@ Bu seriyani koreys asl nusxasi va 6 ta chet el tilida koʻrish mumkin.
 | 5-boʻlim | `05_pixel_to_real.html` | Personajning doimiy jumlasi, uslubni oʻzgartirish, asl rasmga bogʻliqlik kuchi, poza, chiziq va chuqurlik yoʻriqlari, prompt yigʻish mashqi |
 | 6-boʻlim | `06_failure_lab.html` | Ataylab 8 xato tashxisi (belgi → sabab → tamoyil → tuzatuvchi prompt) |
 | 7-boʻlim | `practice/index.html` | Amaliy maydon: foto studiya, kiyim xonasi, prompt ustaxonasi, tashxis stoli |
-| 부록 · 곡률 편 | `appendix_curvature_folds.html` | 평평한 천과 둥근 몸 — 어깨는 모이고 겨드랑이는 당기는 까닭을 곡률로 잽니다. |
+| 특별편 · 천의 기하학 | `appendix_curvature_folds.html` | 평평한 천과 둥근 몸 — 어깨는 모이고 겨드랑이는 당기는 까닭을 곡률로 잽니다. |
 
 Barcha tajribalar tashqi kutubxonasiz ishlaydi va rasm fayllari boʻlmasa ham sahifa toʻliq holatda.
 
@@ -434,7 +434,7 @@ Personaj nomlari, sozlamalari va rasmlari muallif Ahn Sangsunning ruxsatisiz ish
 | Часть 5 | `05_pixel_to_real.html` | Фиксированные фразы персонажа, смена стиля, сила опоры на оригинал, направляющие по позе, линиям и глубине, практика сборки промпта |
 | Часть 6 | `06_failure_lab.html` | Диагностика 8 намеренных ошибок (симптом → причина → принцип → промпт для исправления) |
 | Часть 7 | `practice/index.html` | Практическая зона: фотостудия, гардеробная, мастерская промптов, диагностический стол |
-| 부록 · 곡률 편 | `appendix_curvature_folds.html` | 평평한 천과 둥근 몸 — 어깨는 모이고 겨드랑이는 당기는 까닭을 곡률로 잽니다. |
+| 특별편 · 천의 기하학 | `appendix_curvature_folds.html` | 평평한 천과 둥근 몸 — 어깨는 모이고 겨드랑이는 당기는 까닭을 곡률로 잽니다. |
 
 Все опыты работают без внешних библиотек, а страница полностью готова даже без картинок.
 
@@ -510,7 +510,7 @@ Loạt bài này có bản gốc tiếng Hàn và sáu bản dịch.
 | Phần 5 | `05_pixel_to_real.html` | Câu cố định nhân vật, đổi phong cách, cường độ giữ ảnh gốc, hướng dẫn tư thế·nét·độ sâu, thực hành ghép prompt |
 | Phần 6 | `06_failure_lab.html` | Chẩn đoán 8 lỗi cố ý (triệu chứng → nguyên nhân → nguyên lý → prompt sửa) |
 | Phần 7 | `practice/index.html` | Sân luyện thực hành: studio chụp·phòng may·xưởng prompt·bàn chẩn đoán |
-| 부록 · 곡률 편 | `appendix_curvature_folds.html` | 평평한 천과 둥근 몸 — 어깨는 모이고 겨드랑이는 당기는 까닭을 곡률로 잽니다. |
+| 특별편 · 천의 기하학 | `appendix_curvature_folds.html` | 평평한 천과 둥근 몸 — 어깨는 모이고 겨드랑이는 당기는 까닭을 곡률로 잽니다. |
 
 Mọi thí nghiệm chạy không cần thư viện ngoài, và trang vẫn hoàn chỉnh dù không có tệp ảnh.
 

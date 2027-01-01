@@ -202,7 +202,7 @@ details.code code{background:var(--panel2);padding:1px 6px;border-radius:6px}
 <style>/* special chapter */
 .gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:10px 0 0;padding:0}.gloss div{border:1px solid var(--rule);border-radius:12px;padding:8px 12px;background:#fff}.gloss dt{font-weight:700}.gloss dd{margin:0;font-size:15px}
 .ab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:10px 0}@media(max-width:700px){.ab{grid-template-columns:minmax(0,1fr)}}
-.ab figure.scene{margin:0 0 10px}.ab figure.scene .frame{aspect-ratio:2/3;max-height:520px;width:100%}.ab figure.scene:not(.has-img) .frame{aspect-ratio:3/2}.ab figure.scene.has-img .frame>img.sc{object-fit:contain}
+.ab figure.scene{margin:0 0 10px}.ab figure.scene .frame{aspect-ratio:2/3;width:100%}.ab figure.scene:not(.has-img) .frame{aspect-ratio:3/2}.ab figure.scene.has-img .frame>img.sc{object-fit:contain}
 .ab pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.55;max-height:260px;overflow:auto;margin:6px 0}
 </style>
 </head>
@@ -350,6 +350,7 @@ The woman is an adult in her early twenties, about 7 heads tall.
 No text, letters, numbers or logos in the image.</pre><button type="button" class="bt cpb">Копировать</button></div><div><figure class="scene" data-img="gb_moa_b"><div class="frame"><div class="scfb"><img data-who="moa" data-mood="cheer" alt="" aria-hidden="true"></div><span class="chip">Иллюстрация готовится · gb_moa_b</span></div><figcaption>Край плеча — ткань остаётся лишней · B · Лишняя ткань убрана в вытачки</figcaption></figure>
 <b>Промпт B</b><pre>Same image. Change only: the shoulders of the cardigan. The extra cloth is now folded in and sewn into two short darts at each shoulder tip, so the knit follows the round shoulder smoothly. Two thin stitched lines are visible at each shoulder tip and the gathered folds are gone. Keep the same framing.</pre><button type="button" class="bt cpb">Копировать</button></div></div>
 <p><b>Что проверить в результате</b></p><ul><li>Гладкий ли рукав на прямой руке? (<a href="#flat">Шаг 1</a>)</li><li>Собираются ли в A короткие складки к краю плеча? (<a href="#dome">Шаг 2</a>)</li><li>Стало ли в B меньше сборок, видны ли линии вытачек? (<a href="#dome">Шаг 2</a>)</li></ul>
+<p class="interp"><b>Что получилось на деле</b>: В A у края плеча собрались короткие складки, а рукав в основном гладкий. В B эти складки исчезли, и сверху на плече появились короткие строчки. Складки бледнее, чем ожидалось, поэтому плечо лучше рассмотреть в увеличении. Фактура ткани тоже немного изменилась.</p>
 <h3 style="margin-top:22px">② Подмышка — ткани не хватает</h3>
 <p>Референс: <a href="assets/refs/sia_sheet.png" download>sia_sheet.png</a></p>
 <div class="ab"><div><figure class="scene" data-img="gb_sia_a"><div class="frame"><div class="scfb"><img data-who="sia" data-mood="think" alt="" aria-hidden="true"></div><span class="chip">Иллюстрация готовится · gb_sia_a</span></div><figcaption>Подмышка — ткани не хватает · A · Рубашечная ткань, почти не тянется</figcaption></figure>
@@ -363,6 +364,7 @@ The woman is an adult in her early twenties, about 7 heads tall.
 No text, letters, numbers or logos in the image.</pre><button type="button" class="bt cpb">Копировать</button></div><div><figure class="scene" data-img="gb_sia_b"><div class="frame"><div class="scfb"><img data-who="sia" data-mood="think" alt="" aria-hidden="true"></div><span class="chip">Иллюстрация готовится · gb_sia_b</span></div><figcaption>Подмышка — ткани не хватает · B · Эластичный трикотаж</figcaption></figure>
 <b>Промпт B</b><pre>Same image. Change only: the fabric of the shirt. It is now a stretchy pale blue knit top of the same shape. The cloth stretches at the armpit and follows the body, so the sharp diagonal tension folds are gone and only one or two faint soft folds remain. Keep the same framing.</pre><button type="button" class="bt cpb">Копировать</button></div></div>
 <p><b>Что проверить в результате</b></p><ul><li>Идут ли в A складки наискосок от подмышки к талии? (<a href="#saddle">Шаг 3</a>)</li><li>Стало ли в B меньше складок натяжения? (<a href="#saddle">Шаг 3</a>)</li><li>Сохранились ли поза и кадр?</li></ul>
+<p class="interp"><b>Что получилось на деле</b>: В A от одной точки в подмышке к талии идёт несколько прямых складок. В B появилась трикотажная вязка, и эти складки почти исчезли: остались лишь слабые вокруг подмышки. Поза и кадр не изменились. Поднятая кисть на обеих картинках обрезана верхним краем.</p>
 <p class="note">Результат каждый раз немного другой. Если A и B почти не отличаются, создайте обе картинки заново в новых чатах и сравните.</p>
 </div></section>
 

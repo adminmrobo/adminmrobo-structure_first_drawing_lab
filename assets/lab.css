@@ -252,3 +252,5 @@ nav.top .i18n-pick select{max-width:34vw}
 @media (max-width:760px){.exgrid{grid-template-columns:1fr}}
 
 .retrybox{margin-top:14px;border-color:#9bc9a8;background:#f4fbf6}.retrygrid{display:grid;grid-template-columns:minmax(140px,220px) 1fr;gap:14px;align-items:start;margin-top:12px}.retrygrid:has(> :only-child){grid-template-columns:1fr}@media(max-width:560px){.retrygrid{grid-template-columns:1fr}}
+
+.kg-item,.kg-item div{overflow-wrap:anywhere}

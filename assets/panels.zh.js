@@ -468,7 +468,7 @@ var CHECK=['① 结构（比例·姿势·手）','② 光（单一光源·阴影
 var FAILAT=[3,3,1,2,0,3,4,4];var FAILWHY=['晕染、深蓝色条纹和呆毛都缺失了。','蝴蝶结在右侧——左右颠倒了。','身体受左侧光，阴影也在左侧——自相矛盾。','没有风，裙子却飘在半空。','手指有六根。','是脸和头发都不同的人。','大方块已模糊扩散——未重新绘制。','同一个角色身上有两种画风。'];
 P.p6_check=function(h){var c=ctl(h),sel=c.querySelector('select');h.innerHTML='';var list=document.createElement('div');list.style.cssText='display:flex;flex-direction:column;gap:6px';h.appendChild(list);var done=0;
   function build(){list.innerHTML='';done=0;CHECK.forEach(function(t,i){var b=document.createElement('button');b.type='button';b.className='btn';b.style.textAlign='left';b.textContent=t;b.addEventListener('click',function(){press(i,b);});list.appendChild(b);});out(h).innerHTML='请从<b>上往下</b>依次点击检查清单。';}
-  function press(i,b){var f=+sel.value,at=FAILAT[f];if(i!==done){out(h).innerHTML='按顺序！先 <b>'+CHECK[done]+'</b>。从大到小排列。';return;}
+  function press(i,b){var f=+sel.value,at=FAILAT[f];if(done>=99)return;if(i!==done){out(h).innerHTML='按顺序！先 <b>'+CHECK[done]+'</b>。从大到小排列。';return;}
     if(i<at){b.style.borderColor=C.green;b.style.background='#ecf7ef';b.textContent=CHECK[i]+' — 通过';done++;out(h).innerHTML=CHECK[i]+' 通过。进入下一项。';}
     else{b.style.borderColor=C.red;b.style.background='#fdeceb';b.textContent=CHECK[i]+' — 卡在这里';done=99;out(h).innerHTML='<b>'+CHECK[i]+'</b>处首次卡住： '+FAILWHY[f]+' 这一项是首先需要修正的原因。见下方失败卡片 f'+(f+1)+'中修改后的提示词。';}}
   sel.addEventListener('change',build);build();};
@@ -498,7 +498,7 @@ function studio(){var S=document.getElementById('studio');if(!S)return;var q=fun
     ktxt(s2,185,200,'面与光之间的角度 θ（0°~180°）',{size:12,anchor:'middle'});ktxt(s2,34,16,'亮度 = max(0, cos θ)',{size:12});ktxt(s2,30+90/180*310+4,34,'90° 阴影边界',{size:11.5,fill:C.red});
     M=[el_>=35&&el_<=60&&az>=120&&az<=150,pen>=3&&pen<=5,el_<0];
     if(touched)missions(S.querySelector('.missions'),M,true);
-    say(S.querySelector('.talk'),[['doctor','e10','博士',el_<0?'下方的光源会在脸的上方形成阴影，常用于恐怖场景。':'光源方位 '+az+'°，高度 '+el_+'°。阴影在相反方向。'],['haru','e10','助手','模糊宽度为 '+size+' × '+hgt+' ÷ 200 = '+f2(pen,1)+'cm。'],['fruitfly','e09','果蝇',hgt>40?'球悬浮得很高，阴影会不会太深了？':'降低地面亮度，反射光也会减少吧。'],['jupanbot','e16','AbaBot',size>=50?'光源越大越好！阴影消失了就干净了嘛！':'光源高度最大就是正确答案！']]);}
+    say(S.querySelector('.talk'),[['doctor','e10','博士',el_<0?'下方的光源会在脸的上方形成阴影，常用于恐怖场景。':'光源方位 '+az+'°，高度 '+el_+'°。阴影在相反方向。'],['haru','e10','助手','模糊宽度为 '+size+' × '+hgt+' ÷ 200 = '+f2(pen,1)+'cm。'],['fruitfly','e09','果蝇',hgt>40?'球悬浮得很高，阴影会不会太深了？':'降低地面亮度，反射光也会减少吧。'],['jupanbot','e16','算盘宝',size>=50?'光源越大越好！阴影消失了就干净了嘛！':'光源高度最大就是正确答案！']]);}
   S.querySelectorAll('input').forEach(function(i){i.addEventListener('input',function(){touched=true;upd();});});upd();}
 function wardrobe(){var S=document.getElementById('wardrobe');if(!S)return;var q=function(n){return S.querySelector('[name='+n+']');};var host=S.querySelector('.g1'),g2=S.querySelector('.g2');var touched=false;var W=520,H=380;var cv=document.createElement('canvas');cv.width=W;cv.height=H;cv.style.cssText='width:100%;border-radius:10px';cv.setAttribute('role','img');cv.setAttribute('aria-label','布料模拟图');host.innerHTML='';host.appendChild(cv);var ctx=cv.getContext('2d');var cl,raf;
   function setup(){var gap=+q('gap').value/100,dh=+q('dh').value,gather=q('gather').checked;cl=new Cloth(19,15,1);var nx=cl.nx;cl.pin={};function pin(i,pos){var k=cl.idx(i,0);cl.pin[k]=pos;cl.p[k]=pos.slice();cl.o[k]=pos.slice();}
@@ -508,7 +508,7 @@ function wardrobe(){var S=document.getElementById('wardrobe');if(!S)return;var q
     board(S.querySelector('.board'),[['中间下垂',f2(sag,1),sag>=3],['褶皱起伏',folds+'个',folds>=4],['高度差',q('dh').value,+q('dh').value>=4],['最大拉伸',f2((maxs-1)*100,0)+'%',maxs<1.15]]);
     var M=[!q('gather').checked&&sag>=4,!q('gather').checked&&+q('dh').value>=6,q('gather').checked&&folds>=3];if(touched)missions(S.querySelector('.missions'),M,true);
     var s=el('svg',{viewBox:'0 0 360 200',role:'img','aria-label':'中间一行的截面（前后弯折）'});g2.innerHTML='';g2.appendChild(s);el('rect',{x:20,y:20,width:330,height:150,fill:'#fbfcfd',stroke:'#d5dbe2'},s);var j0=Math.floor(cl.ny*0.6),d='';for(var i2=0;i2<cl.nx;i2++){var v=cl.p[cl.idx(i2,j0)];d+=(i2?'L':'M')+(30+i2*(310/(cl.nx-1)))+','+(95-v[2]*14);}el('path',{d:d,fill:'none',stroke:C.purple,'stroke-width':2.5},s);ktxt(s,185,190,'下方横线的前后弯折（褶皱截面）',{size:12,anchor:'middle'});
-    say(S.querySelector('.talk'),[['doctor','e10','博士',q('gather').checked?'收拢时，多余的布料会形成纵向聚集褶皱。':'两个接触点之间形成牵拉褶皱，中间因重力下垂。'],['moa','e10','Moa','褶皱起伏 '+folds+'个，中间下垂 '+f2(sag,1)+'是。'],['fruitfly','e09','果蝇',wind>0?'起风时，裙摆会往一侧飘，对吧？':'没有风的话，布料最终应该垂落下来。'],['jupanbot','e16','AbaBot',wt>0.8?'重量最大！褶皱也最大！':'提高硬挺度，褶皱会变少吧？还是会变粗呢？']]);}
+    say(S.querySelector('.talk'),[['doctor','e10','博士',q('gather').checked?'收拢时，多余的布料会形成纵向聚集褶皱。':'两个接触点之间形成牵拉褶皱，中间因重力下垂。'],['moa','e10','Moa','褶皱起伏 '+folds+'个，中间下垂 '+f2(sag,1)+'是。'],['fruitfly','e09','果蝇',wind>0?'起风时，裙摆会往一侧飘，对吧？':'没有风的话，布料最终应该垂落下来。'],['jupanbot','e16','算盘宝',wt>0.8?'重量最大！褶皱也最大！':'提高硬挺度，褶皱会变少吧？还是会变粗呢？']]);}
   function run(){setup();var n=0;if(raf)cancelAnimationFrame(raf);function opts(){var st=+q('stiff').value/100,wt=+q('wt').value/100;return {g:0.004+0.016*wt,stiff:0.02+0.9*st,wind:+q('wind').value/100*0.004};}
     if(RM){for(var i=0;i<240;i++)cl.step(opts().g,opts().stiff,opts().wind);cl.draw(ctx,W,H,17,W/2,50);stats();return;}
     (function f(){var o=opts();cl.step(o.g,o.stiff,o.wind);cl.step(o.g,o.stiff,o.wind);cl.draw(ctx,W,H,17,W/2,50);n++;if(n%10===0)stats();if(n<240)raf=requestAnimationFrame(f);else stats();})();}
@@ -519,7 +519,7 @@ function workshop(){var S=document.getElementById('workshop');if(!S)return;var q
     board(S.querySelector('.board'),[['检查清单',r.score+' / 6',r.score===6],['光影一致',o.light?'是':'—',!!o.light],['画风冲突',o.sty?'无':'—',!!o.sty],['符合请求情境',jobOk?'正确':'不足',jobOk]]);
     var s=el('svg',{viewBox:'0 0 360 200',role:'img','aria-label':'检查清单进度条'});var g2=S.querySelector('.g2');g2.innerHTML='';g2.appendChild(s);['角色','姿势','光','材质','画风','禁止'].forEach(function(t,i){var ok=[o.who,o.pose,o.light,o.fab!=='none',o.sty,o.neg][i];el('rect',{x:70,y:14+i*30,width:ok?260:40,height:20,rx:4,fill:ok?C.teal:'#e3e8ee'},s);ktxt(s,64,29+i*30,t,{size:12.5,anchor:'end',fill:C.ink});});
     var M=[r.score===6,o.sty==='photo'&&o.neg,used.moa&&o.who==='moa'&&/LEFT ear/.test(r.text)];if(touched)missions(S.querySelector('.missions'),M,true);
-    say(S.querySelector('.talk'),[['doctor','e10','博士','请求情境：'+q('job').options[q('job').selectedIndex].text+'. '+(jobOk?'包含所需的项目。':'缺少此情境下必需的项目。')],['haru','e10','助手','检查清单 '+r.score+' / 6'+(r.miss.length?'，遗漏的：'+r.miss.join(', '):'!')],['fruitfly','e09','果蝇',o.sty==='photo'&&!o.neg?'写实风格如果没有禁止列表，可能会与真实人物相似。':'看看光的方向和阴影的方向是否一并写明了。'],['jupanbot','e16','AbaBot',r.score===6?'六项全部完成！这次轮到我赢了！':'还剩项目！计算就交给我吧！']]);}
+    say(S.querySelector('.talk'),[['doctor','e10','博士','请求情境：'+q('job').options[q('job').selectedIndex].text+'. '+(jobOk?'包含所需的项目。':'缺少此情境下必需的项目。')],['haru','e10','助手','检查清单 '+r.score+' / 6'+(r.miss.length?'，遗漏的：'+r.miss.join(', '):'!')],['fruitfly','e09','果蝇',o.sty==='photo'&&!o.neg?'写实风格如果没有禁止列表，可能会与真实人物相似。':'看看光的方向和阴影的方向是否一并写明了。'],['jupanbot','e16','算盘宝',r.score===6?'六项全部完成！这次轮到我赢了！':'还剩项目！计算就交给我吧！']]);}
   S.querySelectorAll('select,input').forEach(function(i){i.addEventListener('change',function(){touched=true;upd();});});
   var cp=S.querySelector('.copy');if(cp)cp.addEventListener('click',function(){var t=S.querySelector('.g1 pre').textContent;if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){cp.textContent='已复制';},function(){cp.textContent='请直接选中并复制';});});upd();}
 function desk(){var S=document.getElementById('desk');if(!S)return;var CA=['固定值缺失','左右翻转','光源矛盾','忽略接触点与重力','细节特征阶段错误（手）','强度过高','仅放大（强度过低）','画风冲突'];
@@ -531,17 +531,17 @@ function desk(){var S=document.getElementById('desk');if(!S)return;var CA=['固�
   function upd(){var n=Object.keys(seen).length;board(S.querySelector('.board'),[['连续答对',streak,streak>=3],['命中的类型',n+' / 8',n===8],['命中',right,right>0],['错误',wrong,wrong===0]]);
     var M=[streak>=3,n===8,right>=5&&wrong===0];if(touched)missions(S.querySelector('.missions'),M,true);
     var s=el('svg',{viewBox:'0 0 360 200',role:'img','aria-label':'命中的失败类型'});var g=S.querySelector('.g2');g.innerHTML='';g.appendChild(s);CA.forEach(function(t,i){el('rect',{x:16+(i%4)*86,y:20+Math.floor(i/4)*90,width:78,height:70,rx:8,fill:seen[i]?'#e8f6ec':'#f2f4f7',stroke:seen[i]?C.green:'#d5dbe2'},s);ktxt(s,55+(i%4)*86,60+Math.floor(i/4)*90,'f'+(i+1)+(seen[i]?' ✓':''),{size:14,anchor:'middle',fill:seen[i]?C.green:C.muted,weight:700});});
-    say(S.querySelector('.talk'),[['doctor','e10','博士','从大到小：结构 → 光照 → 布料 → 固定值 → 强度·画风。'],['haru','e10','助手','连续 '+streak+'个，命中的类型 '+n+' / 8。'],['x2','e09','评审团 X2',wrong?'做错的题目请在第6部分的失败卡片中再次查看。':'目前还没有错误！'],['jupanbot','e16','AbaBot',streak>=3?'连续答对！数据就是这么说的！':'下一题我来猜！']]);}
+    say(S.querySelector('.talk'),[['doctor','e10','博士','从大到小：结构 → 光照 → 布料 → 固定值 → 强度·画风。'],['haru','e10','助手','连续 '+streak+'个，命中的类型 '+n+' / 8。'],['x2','e09','评审团 X2',wrong?'做错的题目请在第6部分的失败卡片中再次查看。':'目前还没有错误！'],['jupanbot','e16','算盘宝',streak>=3?'连续答对！数据就是这么说的！':'下一题我来猜！']]);}
   next();upd();}
 
 /* ===================== 퀴즈·지식 색인·꾸러미 ===================== */
 function quiz(q){var ans=+q.getAttribute('data-ans');var fb=q.querySelector('.fb');var OK=q.querySelector('.qok'),NO=q.querySelector('.qno');q.querySelectorAll('.opts button').forEach(function(b,i){b.addEventListener('click',function(){q.querySelectorAll('.opts button').forEach(function(x){x.classList.remove('ok','no');});b.classList.add(i===ans?'ok':'no');fb.innerHTML=i===ans?'⭕ '+OK.innerHTML:'❌ '+NO.innerHTML;});});}
-function kg(){var raw=document.getElementById('kg-raw');var mount=document.getElementById('kg-mount');if(!raw||!mount)return;var K=JSON.parse(raw.textContent);
+function kg(){var raw=document.getElementById('kg-raw');var mount=document.getElementById('kg-mount');if(!raw||!mount)return;var K=JSON.parse(raw.textContent);var LG=(document.documentElement.lang||'ko').slice(0,2);function tx(o){o=o||{};return o[LG]||o.en||o.ko||'';}
   mount.innerHTML='<input class="kg-search" type="search"><div class="kg-list"></div>';var list=mount.querySelector('.kg-list'),inp=mount.querySelector('input');inp.placeholder='查找概念（例如：阴影、褶皱、强度）';inp.setAttribute('aria-label','知识索引搜索');
   var TY={Concept:'概念',Method:'方法',Analogy:'比喻',Application:'用途',OpenQuestion:'开放式问题',Topic:'主题'};K.nodes.forEach(function(n){n.label=n.label||{ko:n.id,en:''};n.definition=n.definition||{ko:n.type==='Topic'?'本页概念所属领域的主题':''};if(n.page&&!/\.html$/.test(n.page))n.page=n.page.replace(/^practice_index$/,'practice/index')+'.html';});var pre=document.body.getAttribute('data-root')||'';
-  function render(){var qv=inp.value.trim().toLowerCase();list.innerHTML=K.nodes.filter(function(n){return !qv||(n.label.ko+' '+n.label.en+' '+n.definition.ko).toLowerCase().indexOf(qv)>=0;}).map(function(n){
-    var nb=K.edges.filter(function(e){return e.s===n.id||e.o===n.id;}).map(function(e){var o=e.s===n.id?e.o:e.s;var m=K.nodes.filter(function(x){return x.id===o;})[0];return m?m.label.ko:'';}).filter(Boolean);
-    return '<div class="kg-item"><span class="t">'+(TY[n.type]||n.type)+'</span><b>'+n.label.ko+'</b><span class="muted">'+n.label.en+'</span><div>'+n.definition.ko+'</div>'+(nb.length?'<div class="muted" style="font-size:12.5px">邻居： '+nb.join(', ')+'</div>':'')+'<a href="'+pre+n.page+n.anchor+'">查看说明 →</a></div>';}).join('');}
+  function render(){var qv=inp.value.trim().toLowerCase();list.innerHTML=K.nodes.filter(function(n){return !qv||(n.label.ko+' '+n.label.en+' '+tx(n.label)+' '+tx(n.definition)).toLowerCase().indexOf(qv)>=0;}).map(function(n){
+    var nb=K.edges.filter(function(e){return e.s===n.id||e.o===n.id;}).map(function(e){var o=e.s===n.id?e.o:e.s;var m=K.nodes.filter(function(x){return x.id===o;})[0];return m?tx(m.label):'';}).filter(Boolean);
+    return '<div class="kg-item"><span class="t">'+(TY[n.type]||n.type)+'</span><b>'+tx(n.label)+'</b><span class="muted">'+(tx(n.label)===n.label.en?'':n.label.en)+'</span><div>'+tx(n.definition)+'</div>'+(nb.length?'<div class="muted" style="font-size:12.5px">邻居： '+nb.join(', ')+'</div>':'')+'<a href="'+pre+n.page+n.anchor+'">查看说明 →</a></div>';}).join('');}
   inp.addEventListener('input',render);render();var ex=document.getElementById('export-mount');if(!ex)return;
   ex.innerHTML='<div class="exp-btns"><button class="btn" data-x="json">kg.json</button><button class="btn" data-x="ld">JSON-LD</button><button class="btn" data-x="ttl">Turtle (Protégé)</button><button class="btn" data-x="csv">CSV (Neo4j·Gephi)</button><button class="btn" data-x="bib">BibTeX</button><button class="btn" data-x="ris">RIS</button></div>';
   function dl(name,text,type){var b=new Blob([text],{type:type||'text/plain'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);}
@@ -560,4 +560,35 @@ function boot(){document.querySelectorAll('[data-panel]').forEach(function(h){va
   document.querySelectorAll('.trycheck').forEach(function(p){var bs=p.querySelectorAll('input[type=checkbox]'),ro=p.querySelector('.readout');function u(){var n=[].filter.call(bs,function(x){return x.checked;}).length;ro.innerHTML='正确的项目 <b>'+n+' / '+bs.length+'</b>'+(n===bs.length?' <span class="alert">全部通过！这张图可以使用。</span>':n?' — 未通过检查的项目就是需要修改的地方，请重新查看对应步骤。':'');bs.forEach(function(x){x.closest('li').classList.toggle('done',x.checked);});}bs.forEach(function(x){x.addEventListener('change',u);});u();});
   var pr=document.getElementById('prog');if(pr)window.addEventListener('scroll',function(){var d=document.documentElement;pr.style.width=(100*d.scrollTop/Math.max(1,d.scrollHeight-d.clientHeight))+'%';},{passive:true});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+})();
+
+/* ---------- 외국어판: 그림 안 글자가 상자·옆 글자·그림 밖으로 넘치면 글자 크기만 줄인다 ---------- */
+(function(){
+  var T=0;
+  function bb(e){try{return e.getBBox();}catch(x){return null;}}
+  function shrink(t,k){var b=+t.dataset.fs0||parseFloat(getComputedStyle(t).fontSize)||12;t.dataset.fs0=b;var c=parseFloat(t.style.fontSize)||b;t.style.fontSize=Math.max(b*0.55,c*k).toFixed(2)+'px';}
+  function one(svg){
+    var vb=svg.viewBox&&svg.viewBox.baseVal;if(!vb||!vb.width||!svg.getClientRects().length)return;
+    var ts=[].slice.call(svg.querySelectorAll('text')).filter(function(t){return !t.closest('[transform],defs')&&t.textContent.trim().length>1;});if(!ts.length)return;
+    var rs=[].slice.call(svg.querySelectorAll('rect')).filter(function(r){return !r.closest('[transform],defs');}).map(bb).filter(function(r){return r&&r.width>24&&r.height>12&&r.height<90&&r.width<vb.width*0.8;});
+    ts.forEach(function(t){t.style.fontSize='';
+      var b=bb(t);if(!b||!b.width)return;
+      var L=vb.x+2,R=vb.x+vb.width-2,an=getComputedStyle(t).textAnchor,x=an==='middle'?b.x+b.width/2:an==='end'?b.x+b.width:b.x;
+      var room=an==='middle'?2*Math.min(x-L,R-x):an==='end'?x-L:R-x;if(room>20&&b.width>room)shrink(t,room/b.width);
+      b=bb(t);var cy=b.y+b.height/2;
+      rs.forEach(function(r){if(cy<r.y||cy>r.y+r.height||x<r.x-1||x>r.x+r.width+1)return;if(an!=='middle'&&b.width>r.width*2.2)return;
+        var w=an==='middle'?2*Math.min(x-r.x,r.x+r.width-x)-4:an==='end'?x-r.x-3:r.x+r.width-x-3;
+        if(w>r.width*0.5&&b.width>w){shrink(t,w/b.width);b=bb(t);}});
+    });
+    for(var n=0;n<3;n++){var B=ts.map(bb),hit=false;
+      for(var i=0;i<ts.length;i++)for(var j=i+1;j<ts.length;j++){var p=B[i],q=B[j];if(!p||!q)continue;
+        var oy=Math.min(p.y+p.height,q.y+q.height)-Math.max(p.y,q.y),ox=Math.min(p.x+p.width,q.x+q.width)-Math.max(p.x,q.x);
+        if(oy>Math.min(p.height,q.height)*0.5&&ox>-4&&ox<Math.min(p.width,q.width)*0.9){var k=Math.max(0.7,1-(ox+6)/(p.width+q.width));shrink(ts[i],k);shrink(ts[j],k);B[i]=bb(ts[i]);B[j]=bb(ts[j]);hit=true;}}
+      if(!hit)break;}
+  }
+  function run(){T=0;document.querySelectorAll('svg[viewBox]').forEach(function(s){if(s.querySelector('text'))one(s);});}
+  function ask(){if(!T)T=requestAnimationFrame(run);}
+  ['input','change','click'].forEach(function(e){document.addEventListener(e,ask);});
+  window.addEventListener('load',function(){ask();setTimeout(ask,400);});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ask);
+  if('IntersectionObserver' in window)document.addEventListener('DOMContentLoaded',function(){var o=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting;}))ask();});document.querySelectorAll('.panel,.scene').forEach(function(p){o.observe(p);});});
 })();

@@ -449,7 +449,7 @@ var REL={prerequisiteOf:'Нужно знать заранее',hasLimitation:'О
   implies:'Следствие',specialCaseOf:'Частный случай',equivalentTo:'Равносильно',provedBy:'Доказательство',instanceOf:'Примеры',counterexampleTo:'Контрпример'};
 function tl(t){return (TYPE[t]||[t])[0];} function tc(t){return (TYPE[t]||[0,'#9d9bb8'])[1];}
 function pn(p){return p.replace(/^lab:/,'');}
-function lab(n){return n.label?(n.label.ko||n.label.en):n.id;}
+function lab(n){return n.label?(n.label.ru||n.label.en||n.label.ko):n.id;}
 
 /* ── 변환기 ─────────────────────────────────────────── */
 var NS='urn:lab:';
@@ -697,7 +697,7 @@ function mountIndex(root){
   var lg=root.querySelector('.legend'); types.forEach(function(t){lg.insertAdjacentHTML('beforeend','<span><i style="background:'+tc(t)+'"></i>'+tl(t)+'</span>');});
   lg.insertAdjacentHTML('beforeend','<span>── Стрелка: направление связи</span>');
   inp.addEventListener('input',function(){q=inp.value.trim().toLowerCase(); render();});
-  function hay(n){return [n.id,n.label&&n.label.ko,n.label&&n.label.en,n.definition&&n.definition.ko,n.altLabel&&[].concat(n.altLabel.ko||[]).join(' ')].join(' ').toLowerCase();}
+  function hay(n){return [n.id,n.label&&n.label.ko,n.label&&n.label.en,n.definition&&(n.definition.ru||n.definition.ko),lab(n),n.altLabel&&[].concat(n.altLabel.ko||[]).join(' ')].join(' ').toLowerCase();}
   function relHtml(n){
     var h=[]; OUT[n.id].forEach(function(e){ var o=N[e.o]; var nm=o?lab(o):((KG.topicLabels||{})[e.o]||e.o.replace(/^lab:(topic|area)\//,'').replace(/-/g,' '));
       h.push('<span class="rel" data-go="'+esc(o?e.o:'')+'">'+esc(REL[pn(e.p)]||pn(e.p))+' → '+esc(nm)+'</span>');});
@@ -710,7 +710,7 @@ function mountIndex(root){
       var alt=n.altLabel&&n.altLabel.ko?' · '+[].concat(n.altLabel.ko).join(', '):'';
       var src=(n.source||[]).length?' · источник '+n.source.length:'';
       d.innerHTML='<div class="h"><span class="ty" style="background:'+tc(n.type)+'">'+tl(n.type)+'</span><span class="nm">'+esc(lab(n))+'</span><span class="en">'+esc((n.label&&n.label.en)||'')+esc(alt)+'</span></div>'+
-        (n.definition?'<p class="df">'+esc(n.definition.ko)+'</p>':'')+
+        (n.definition?'<p class="df">'+esc(n.definition.ru||n.definition.en||n.definition.ko)+'</p>':'')+
         '<div class="more">'+(n.anchor?'<a href="'+n.anchor+'">Перейти к объяснению →</a>':'')+' <span>'+esc(src)+(n.confidence&&n.confidence!=='high'?' · уверенность '+n.confidence:'')+'</span><div style="margin-top:6px">'+relHtml(n)+'</div></div>';
       d.onclick=function(ev){var g=ev.target.closest('.rel'); if(g){ if(g.dataset.go)pick(g.dataset.go,true); ev.stopPropagation(); return;}
         if(ev.target.tagName==='A')return; pick(n.id);};
@@ -777,7 +777,7 @@ function mountIndex(root){
   lad.innerHTML=html.length?html.join(''):'<span class="note">На этой странице нет цепочки понятий.</span>';
   lad.addEventListener('click',function(ev){var s=ev.target.closest('[data-go]'); if(s)pick(s.dataset.go,true);});
   var qs=root.querySelector('.qs'); KG.nodes.filter(function(n){return n.type==='Question';}).forEach(function(n){
-    var li=el('li',null,'<b>'+esc(lab(n))+'</b>'+(n.definition?' — '+esc(n.definition.ko):'')+(n.confidence==='low'?' <span class="badge no">требует проверки</span>':'')+(n.anchor?' <a href="'+n.anchor+'" style="color:var(--gfp,#13733a)">Текст</a>':''));
+    var li=el('li',null,'<b>'+esc(lab(n))+'</b>'+(n.definition?' — '+esc(n.definition.ru||n.definition.en||n.definition.ko):'')+(n.confidence==='low'?' <span class="badge no">требует проверки</span>':'')+(n.anchor?' <a href="'+n.anchor+'" style="color:var(--gfp,#13733a)">Текст</a>':''));
     qs.appendChild(li);});
   render();
 }

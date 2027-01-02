@@ -1,6 +1,6 @@
 {
- "pairs": 126,
- "volumes": 21,
+ "pairs": 132,
+ "volumes": 22,
  "repos": [
   "adminmrobo-structure_first_drawing_lab",
   "drawing_lab_05",
@@ -22,11 +22,12 @@
   "drawing_lab_09",
   "drawing_lab_12",
   "drawing_lab_08",
-  "drawing_lab_19"
+  "drawing_lab_19",
+  "drawing_lab_20"
  ],
  "result": {
-  "B": 53,
-  "=": 60,
+  "B": 55,
+  "=": 64,
   "A": 13
  },
  "examples": {
